@@ -299,6 +299,8 @@ def _import_masters(*, dry_run):
 
 
 def _import_users(*, dry_run):
+    from frappe.core.doctype.user.user import create_contact
+
     path = frappe.get_app_path(
         "yob_crm_dashboard",
         "demo_data",
@@ -376,6 +378,7 @@ def _import_users(*, dry_run):
             0,
         )
 
+        create_contact(doc, ignore_mandatory=True)
         created += 1
         print(f"Created: {email}")
 

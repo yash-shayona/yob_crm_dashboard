@@ -283,6 +283,14 @@ def _import_activities(*, dry_run, limit=None):
         )
         if dry_run:
             continue
+        if (
+            doctype == CALL_DOCTYPE
+            and spec["type"] == "Outgoing"
+            and spec["status"] == "Completed"
+        ):
+            from .ownership import require_owned
+
+            require_owned(reference.doctype, reference.name)
         doc = _insert(doctype, fields, spec["user"], created_at)
         if doctype == CALL_DOCTYPE:
             _check_call(doc, _call_fields(spec, reference))

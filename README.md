@@ -4,7 +4,7 @@
 
 ### Installation
 
-Use a dedicated Frappe v16 MariaDB demo site. Make ERPNext v16, Frappe CRM
+Use a Frappe v16 MariaDB site. Make ERPNext v16, Frappe CRM
 v16, and Insights v3 available on the bench before installing the app. Keep
 the app versions compatible with the bench's Frappe version. Run from the
 bench directory after getting the app with Bench.
@@ -14,14 +14,17 @@ bench --site manufacturing-demo.localhost install-app yob_crm_dashboard
 ```
 
 Replace `manufacturing-demo.localhost` with your site name. Frappe installs
-the required apps in ERPNext, CRM, Insights order from the bench. Dashboard
-installation prepares the native INR company, selling defaults, CRM
-forecasting, same-site integration, statuses and fixture masters. Insights
-loads the shipped workbooks through its own app-install hook.
+the required apps in ERPNext, CRM, Insights order from the bench. On a clean site,
+dashboard installation also prepares the native INR company, selling defaults,
+CRM forecasting, same-site integration, statuses and fixture masters. On an
+existing site, installation leaves shared business settings alone. Manufacturing
+import checks the site's compatibility separately. Insights loads the shipped
+workbooks through its own app-install hook.
 
-The installer prints the site-specific command to apply the full manufacturing
-fixture set. The command also verifies or prepares the native prerequisites
-on a compatible site where this app was installed previously.
+Use the command below to apply the full manufacturing fixture set. On an
+existing site it requires compatible shared settings, including an INR company
+and selling price list, forecasting and same-site CRM integration. Any required
+change to shared settings appears as an import error for review.
 
 ```bash
 bench --site manufacturing-demo.localhost execute yob_crm_dashboard.demo_data.seed.run --kwargs '{"dry_run": False}'
@@ -38,6 +41,24 @@ For sites that previously used Demo Data Manager, run the ordinary app
 migration. Its upgrade patch takes a database backup before removing the
 manager's Desk and DocType metadata. The native migration retains the old
 manager tables on disk. Migrations do not import manufacturing data.
+
+### Remove manufacturing demo data
+
+Upgrade existing app installations with the normal site migration to sync the
+ownership DocType before using the new import or cleanup commands.
+
+```bash
+bench --site manufacturing-demo.localhost execute yob_crm_dashboard.demo_data.cleanup.preview
+bench --site manufacturing-demo.localhost execute yob_crm_dashboard.demo_data.cleanup.apply --kwargs '{"confirmation": "<value from preview>"}'
+```
+
+Preview lists the exact tracked records, counts and conflicts. Apply checks the
+confirmation for the same site and administrator, validates the plan again and
+verifies a fresh database backup before deleting. It uses native cancellation
+and deletion in dependency order. An external reference or edit blocks the
+operation, and a native error rolls back cleanup. Fixture users, their account
+infrastructure, and setup masters stay available for re-import. Earlier seed
+records without ownership evidence require individual review.
 
 ### Contributing
 

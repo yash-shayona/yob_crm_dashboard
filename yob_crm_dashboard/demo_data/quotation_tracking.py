@@ -717,6 +717,15 @@ def _make_order(plan, quote, anchor, customer):
 def _apply_case(plan, anchor, reason):
     customer = plan.customer
     if plan.order_items and not customer:
+        from .ownership import require_owned
+
+        deal = frappe.get_doc("CRM Deal", plan.deal, for_update=True)
+        require_owned("CRM Deal", deal.name)
+        for row in deal.contacts:
+            require_owned("Contact", row.contact)
+        address = get_organization_address(deal.organization)
+        if address:
+            require_owned("Address", address["name"])
         customer = check_customer_for_deal(plan.deal)
         deal = frappe.get_doc("CRM Deal", plan.deal)
         _check(

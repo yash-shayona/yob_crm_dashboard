@@ -102,6 +102,7 @@ def run(dry_run=True):
 
     _apply(seed, prepare=True)
     print(f"Manufacturing demo import complete on {frappe.local.site}.")
+    bootstrap.print_cleanup_commands()
 
 
 def run_dataset(importer, *, dry_run, profile="manufacturing", limit=None, **kwargs):
@@ -125,6 +126,24 @@ def run_dataset(importer, *, dry_run, profile="manufacturing", limit=None, **kwa
 
 
 def _apply(importer, *, prepare):
+    from frappe.utils.background_jobs import defer_enqueue_after_commit
+
+    from .ownership import record
+
+    def tracked_import():
+        # Keep queued assignment notifications out of demo imports. User
+        # Contacts are created synchronously by the fixture with the native helper.
+        with record(), defer_enqueue_after_commit() as jobs:
+            result = importer()
+            jobs.cancel()
+            return result
+
+    return write_transaction(
+        tracked_import, prepare=prepare, write_types=BUSINESS_WRITES
+    )
+
+
+def write_transaction(operation, *, prepare=False, write_types=()):
     frappe.only_for("System Manager")
     db = frappe.db
     if (
@@ -135,14 +154,14 @@ def _apply(importer, *, prepare):
         or frappe.flags.in_migrate
     ):
         frappe.throw(
-            "Apply manufacturing fixtures from Bench in a fresh MariaDB transaction."
+            "Run manufacturing import or cleanup from Bench in a fresh MariaDB transaction."
         )
 
     # MariaDB owns this lock across the setup commit and the seed transaction.
     lock = "yob_manufacturing_" + sha256(frappe.conf.db_name.encode()).hexdigest()[:32]
     if not db.sql("SELECT GET_LOCK(%s, 0)", lock)[0][0]:
         frappe.throw(
-            "Another manufacturing import is active on this site. Retry after it finishes."
+            "Another manufacturing import or cleanup is active on this site. Retry after it finishes."
         )
 
     ready = False
@@ -157,21 +176,22 @@ def _apply(importer, *, prepare):
     try:
         db.rollback()  # Refresh any snapshot opened before the site lock.
         with skip_automations():
-            check_write_environment(BUSINESS_WRITES)
+            if write_types:
+                check_write_environment(write_types)
             if prepare:
                 bootstrap.prepare()
                 # Native Custom Field updates may run DDL. Finish setup before writing business fixtures.
                 db.commit()
             phase = "business fixtures"
             db.before_commit.add(reject_early_commit)
-            result = importer()
+            result = operation()
             ready = True
             db.commit()
             return result
     except Exception as error:
         db.rollback()
         error.add_note(
-            f"Manufacturing import stopped during {phase} on {frappe.local.site}."
+            f"Manufacturing operation stopped during {phase} on {frappe.local.site}."
         )
         raise
     finally:

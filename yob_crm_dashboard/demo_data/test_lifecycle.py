@@ -1,0 +1,92 @@
+from collections import defaultdict
+from contextlib import redirect_stdout
+from io import StringIO
+from types import SimpleNamespace
+from unittest import TestCase
+from unittest.mock import patch
+
+import frappe
+
+from . import bootstrap, cleanup, seed
+
+
+class ExistingSiteInstallTest(TestCase):
+    def test_existing_items_do_not_trigger_shared_setup_during_install(self):
+        output = StringIO()
+        with (
+            patch.object(bootstrap, "_business_data", return_value="Item"),
+            patch.object(bootstrap, "prepare") as prepare,
+            patch.object(frappe.local, "site", "existing.localhost", create=True),
+            patch.object(
+                frappe.local, "conf", SimpleNamespace(insights_path=None), create=True
+            ),
+            redirect_stdout(output),
+        ):
+            bootstrap.after_sync()
+        prepare.assert_not_called()
+        for command in ("seed.run", "cleanup.preview", "cleanup.apply"):
+            self.assertIn(
+                f"bench --site existing.localhost execute yob_crm_dashboard.demo_data.{command}",
+                output.getvalue(),
+            )
+
+
+class SeedOutputTest(TestCase):
+    def test_full_apply_prints_cleanup_commands_after_success(self):
+        output = StringIO()
+        with (
+            patch.object(seed, "_apply") as apply,
+            patch.object(frappe, "only_for"),
+            patch.object(frappe, "get_installed_apps", return_value=[bootstrap.APP]),
+            patch.object(frappe.local, "site", "example.localhost", create=True),
+            redirect_stdout(output),
+        ):
+            seed.run(dry_run=False)
+
+        apply.assert_called_once()
+        rendered = output.getvalue()
+        self.assertIn(
+            "Manufacturing demo import complete on example.localhost", rendered
+        )
+        for name in ("preview", "apply"):
+            self.assertIn(
+                f"bench --site example.localhost execute yob_crm_dashboard.demo_data.cleanup.{name}",
+                rendered,
+            )
+
+
+class CleanupDependencyTest(TestCase):
+    def test_order_before_quotation_and_quotation_before_deal(self):
+        deal, quote, order = ("CRM Deal", "d"), ("Quotation", "q"), ("Sales Order", "s")
+        incoming = defaultdict(set, {deal: {quote}, quote: {order}})
+        self.assertEqual(
+            cleanup._order([deal, quote, order], incoming), ([order, quote, deal], [])
+        )
+
+    def test_cycle_leaves_records_blocked(self):
+        a, b = ("CRM Deal", "d"), ("Quotation", "q")
+        self.assertEqual(cleanup._order([a, b], {a: {b}, b: {a}}), ([], [a, b]))
+
+    def test_stale_confirmation_does_not_run_backup(self):
+        def reject(message):
+            raise frappe.ValidationError(message)
+
+        with (
+            patch.object(
+                cleanup.seed, "write_transaction", side_effect=lambda fn: fn()
+            ),
+            patch.object(
+                cleanup,
+                "_plan",
+                return_value=(
+                    {"conflicts": [], "confirmation": "new"},
+                    [],
+                    {"doc": True},
+                ),
+            ),
+            patch.object(frappe, "throw", side_effect=reject),
+            patch.object(cleanup, "_backup") as backup,
+            self.assertRaisesRegex(frappe.ValidationError, "stale"),
+        ):
+            cleanup.apply("old")
+        backup.assert_not_called()

@@ -371,6 +371,9 @@ def _import_deals(*, dry_run, limit=None):
         )
         if dry_run:
             continue
+        from .ownership import require_owned
+
+        require_owned("CRM Lead", lead.name)
         # Native API preserves Lead conversion, assignment, contact and organization links.
         name = convert_to_deal(
             lead=lead.name,

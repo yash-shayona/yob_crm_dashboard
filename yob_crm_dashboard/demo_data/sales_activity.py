@@ -153,7 +153,10 @@ def _run(dry_run):
             not missing and not conflicts,
             "Unsafe preflight. Run preview for fixture exceptions.",
         )
+        from .ownership import require_owned
+
         for name, changes in updates:
+            require_owned("CRM Task", name)
             # Document.save() / db_set() run controller or on_change hooks.
             frappe.db.set_value("CRM Task", name, changes, update_modified=False)
     return dict(

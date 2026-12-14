@@ -132,10 +132,15 @@ def _statuses(populated):
     add_default_lead_statuses()
     add_default_deal_statuses()
     if not frappe.db.exists("CRM Deal Status", "On Hold"):
-        for stage, position in (("Lost", 8), ("Won", 7)):
+        position_on_hold = 6
+        if populated:
+            position_on_hold = 1 + max(
+                frappe.get_all("CRM Deal Status", pluck="position"), default=0
+            )
+        for stage, position in (() if populated else (("Lost", 8), ("Won", 7))):
             doc = frappe.get_doc("CRM Deal Status", stage)
             if doc.position != position:
-                if populated or doc.position != position - 1:
+                if doc.position != position - 1:
                     frappe.throw(
                         f"Cannot place On Hold without changing the existing {stage} stage position."
                     )
@@ -147,18 +152,14 @@ def _statuses(populated):
                 deal_status="On Hold",
                 type="On Hold",
                 probability=25,
-                position=6,
+                position=position_on_hold,
                 color="gray",
             )
         ).insert()
 
 
-def prepare(*, installing=False):
+def prepare():
     populated = _business_data()
-    if installing and populated:
-        frappe.throw(
-            f"Install this dedicated demo app on a clean site. Existing {populated} records require review."
-        )
     check_write_environment(
         {
             "Company",
@@ -305,12 +306,37 @@ def after_sync():
 
     from frappe.automation_engine.settings import skip_automations
 
-    with skip_automations():
-        prepare(installing=True)
+    # An existing site can install the dashboards independently of demo readiness.
+    # Shared settings on such sites are only checked by the explicit import.
     site = frappe.local.site
+    if _business_data() or frappe.db.exists("Company", {}):
+        print(
+            f"{APP} on {site}: dashboards installed. Preview demo import to check compatibility."
+        )
+    else:
+        with skip_automations():
+            prepare()
+        print(
+            f"{APP} on {site}: native manufacturing setup ready. Demo import pending."
+        )
+
+    command = f"bench --site {quote(site)} execute {APP}.demo_data"
+    print("Preview demo import:")
+    print(f"  {command}.seed.run")
+    print("Import manufacturing demo data:")
+    print(f"""  {command}.seed.run --kwargs '{{"dry_run": False}}'""")
+    print_cleanup_commands()
     insights = (frappe.conf.insights_path or "insights").strip("/")
-    print(f"{APP} on {site}: native manufacturing setup ready. Demo import pending.")
+    print(f"Open /{insights} on {site} and select a YOB CRM dashboard.")
+
+
+def print_cleanup_commands():
+    from shlex import quote
+
+    command = f"bench --site {quote(frappe.local.site)} execute {APP}.demo_data"
+    print("Preview demo cleanup:")
+    print(f"  {command}.cleanup.preview")
+    print("Apply demo cleanup using the confirmation value from the preview:")
     print(
-        f"""bench --site {quote(site)} execute {APP}.demo_data.seed.run --kwargs '{{"dry_run": False}}'"""
+        f"""  {command}.cleanup.apply --kwargs '{{"confirmation": "<value from preview>"}}'"""
     )
-    print(f"Open /{insights} on {site} and select a YOB CRM dashboard after seeding.")

@@ -1,0 +1,51 @@
+{
+ "doctype": "DocType",
+ "name": "YOB Demo Ownership",
+ "module": "YOB CRM Dashboard",
+ "engine": "InnoDB",
+ "autoname": "field:identity",
+ "field_order": [
+  "identity",
+  "document_type",
+  "document_name",
+  "fingerprint"
+ ],
+ "fields": [
+  {
+   "fieldname": "identity",
+   "label": "Identity",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "document_type",
+   "label": "Document Type",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "document_name",
+   "label": "Document Name",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "read_only": 1,
+   "length": 140
+  },
+  {
+   "fieldname": "fingerprint",
+   "label": "Fingerprint",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1
+  }
+ ]
+}

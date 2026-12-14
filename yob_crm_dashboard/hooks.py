@@ -283,3 +283,5 @@ after_sync = "yob_crm_dashboard.demo_data.bootstrap.after_sync"
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
+
+doc_events = {"*": {"after_insert": "yob_crm_dashboard.demo_data.ownership.on_insert"}}

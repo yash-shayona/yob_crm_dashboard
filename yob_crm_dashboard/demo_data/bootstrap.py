@@ -33,13 +33,18 @@ BUSINESS_TYPES = (
 )
 
 
+def _first_existing(doctypes):
+    return next(
+        (doctype for doctype in doctypes if frappe.db.exists(doctype, {})), None
+    )
+
+
 def _business_data():
-    for doctype in BUSINESS_TYPES:
-        if frappe.db.exists(doctype, {}):
-            return doctype
-    if frappe.db.exists("User", {"name": ["not in", ["Administrator", "Guest"]]}):
-        return "User"
-    return None
+    return _first_existing(BUSINESS_TYPES) or (
+        "User"
+        if frappe.db.exists("User", {"name": ["not in", ["Administrator", "Guest"]]})
+        else None
+    )
 
 
 def _company():
@@ -95,11 +100,15 @@ def _price_list():
     return name
 
 
-def _save_settings(doc, values, populated):
-    changed = [field for field, value in values.items() if doc.get(field) != value]
+def _save_settings(doc, values, protected_doctypes):
+    changed = [
+        field
+        for field, value in values.items()
+        if (cint(doc.get(field)) if type(value) is int else doc.get(field)) != value
+    ]
     if not changed:
         return
-    if populated:
+    if populated := _first_existing(protected_doctypes):
         frappe.throw(
             f"Existing {populated} records prevent changing {doc.doctype} fields: {', '.join(changed)}."
         )
@@ -244,12 +253,12 @@ def prepare():
     _save_settings(
         frappe.get_single("Selling Settings"),
         {"selling_price_list": _price_list()},
-        populated,
+        ("Quotation", "Sales Order", "Sales Invoice"),
     )
     _save_settings(
         fcrm,
         dict(currency="INR", enable_forecasting=1, auto_update_expected_deal_value=0),
-        populated,
+        ("CRM Lead", "CRM Deal"),
     )
     _save_settings(
         integration,
@@ -259,12 +268,15 @@ def prepare():
             create_customer_on_status_change=0,
             sync_products=0,
         ),
-        populated,
+        # Native first-time integration can create its fields and grant Sales
+        # roles Item access. With product sync off, it doesn't reconcile the
+        # existing catalogue. Protect an established CRM product/deal workflow.
+        ("CRM Deal", "CRM Product"),
     )
     _save_settings(
         frappe.get_single("CRM Settings"),
         {"enable_frappe_crm_data_synchronization": 1},
-        populated,
+        ("CRM Deal",),
     )
 
     _statuses(populated)

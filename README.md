@@ -23,8 +23,12 @@ workbooks through its own app-install hook.
 
 Use the command below to apply the full manufacturing fixture set. On an
 existing site it requires compatible shared settings, including an INR company
-and selling price list, forecasting and same-site CRM integration. Any required
-change to shared settings appears as an import error for review.
+and selling price list. An explicit import can initialize compatible CRM settings
+for an unused CRM workflow even when ERPNext already has Items. The native
+integration adds its fields and may grant Item access to Sales roles.
+Bidirectional product synchronization remains disabled, so setup does not
+reconcile the existing catalogue. Conflicting settings for an established
+workflow appear as an import error for review.
 
 ```bash
 bench --site manufacturing-demo.localhost execute yob_crm_dashboard.demo_data.seed.run --kwargs '{"dry_run": False}'

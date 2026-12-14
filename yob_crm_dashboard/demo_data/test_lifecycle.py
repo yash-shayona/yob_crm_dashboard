@@ -90,3 +90,44 @@ class CleanupDependencyTest(TestCase):
         ):
             cleanup.apply("old")
         backup.assert_not_called()
+
+
+class ExistingCatalogueSetupTest(TestCase):
+    def test_catalogue_does_not_block_initial_same_site_integration(self):
+        from unittest.mock import Mock
+
+        settings = Mock(doctype="ERPNext CRM Settings")
+        settings.get.side_effect = {"enabled": 0, "sync_products": 1}.get
+        values = {
+            "enabled": 1,
+            "erpnext_company": "Demo INR Company",
+            "sync_products": 0,
+        }
+        with patch.object(
+            frappe.local,
+            "db",
+            SimpleNamespace(exists=lambda dt, filters: dt == "Item"),
+            create=True,
+        ):
+            bootstrap._save_settings(settings, values, ("CRM Deal", "CRM Product"))
+        settings.update.assert_called_once_with(values)
+        settings.save.assert_called_once()
+
+    def test_existing_crm_products_block_integration_changes(self):
+        from unittest.mock import Mock
+
+        settings = Mock(doctype="ERPNext CRM Settings")
+        settings.get.return_value = 0
+
+        def reject(message):
+            raise frappe.ValidationError(message)
+
+        with (
+            patch.object(bootstrap, "_first_existing", return_value="CRM Product"),
+            patch.object(frappe, "throw", side_effect=reject),
+            self.assertRaisesRegex(frappe.ValidationError, "Existing CRM Product"),
+        ):
+            bootstrap._save_settings(
+                settings, {"enabled": 1}, ("CRM Deal", "CRM Product")
+            )
+        settings.save.assert_not_called()

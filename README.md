@@ -38,8 +38,11 @@ Use Bench's Python boolean `False` to apply. Omit `--kwargs` for a read-only
 preview. Checks that need upstream fixture records are deferred until those
 records exist. Repeat the apply command to verify and reuse existing fixture
 records. Review any reported identity, configuration, or partial-data
-conflict before retrying. Open `/insights` on the site and choose a YOB CRM
-workbook.
+conflict before retrying. Activities can seed on legacy CRM without
+`last_outbound_at`. The seed only verifies the native timestamp on Lead or Deal
+tables that have that column. Workbooks that query native interaction fields
+still require a CRM release with those fields and a migrated site. Open
+`/insights` on the site and choose a YOB CRM workbook.
 
 For sites that previously used Demo Data Manager, run the ordinary app
 migration. Its upgrade patch takes a database backup before removing the

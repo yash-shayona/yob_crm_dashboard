@@ -97,9 +97,12 @@ def run(dry_run=True, hsn_codes=None):
         step("Task activity fields", sales_activity._import_fields, tasks_ready)
         step("Sales targets", sales_targets._import_sales_targets, users)
 
+    def preflight():
+        loader._product_hsn_codes(loader.load_products()["products"], hsn_codes)
+
     if dry_run:
         with frappe.db.read_only():
-            loader._product_hsn_codes(loader.load_products()["products"], hsn_codes)
+            preflight()
             bootstrap.verify(bootstrap.item_group())
             seed()
         return
@@ -107,9 +110,7 @@ def run(dry_run=True, hsn_codes=None):
     _apply(
         seed,
         prepare=True,
-        preflight=lambda: loader._product_hsn_codes(
-            loader.load_products()["products"], hsn_codes
-        ),
+        preflight=preflight,
     )
     print(f"Manufacturing demo import complete on {frappe.local.site}.")
     bootstrap.print_cleanup_commands()

@@ -131,3 +131,41 @@ class ExistingCatalogueSetupTest(TestCase):
                 settings, {"enabled": 1}, ("CRM Deal", "CRM Product")
             )
         settings.save.assert_not_called()
+
+
+class InteractionSchemaTest(TestCase):
+    def test_outgoing_calls_import_when_legacy_crm_has_no_outbound_column(self):
+        from unittest.mock import Mock
+
+        from . import activities
+
+        calls = [
+            dict(
+                id="call-01",
+                user="demo@example.com",
+                type="Outgoing",
+                status="Completed",
+            )
+        ]
+        reference = SimpleNamespace(doctype="CRM Lead", name="LEAD-1")
+        db = Mock()
+        db.has_column.return_value = False
+        with (
+            patch.object(frappe.local, "db", db, create=True),
+            patch.object(frappe, "get_meta", return_value=Mock()),
+            patch.object(activities, "_load", return_value=(calls, [])),
+            patch.object(activities, "now_datetime"),
+            patch.object(
+                activities, "_reference", return_value=(reference, "owner", "Open")
+            ),
+            patch.object(activities, "_prepare_call", return_value=(None, ({}, None))),
+            patch.object(activities, "_insert") as insert,
+            patch.object(activities, "_call_fields"),
+            patch.object(activities, "_check_call"),
+            redirect_stdout(StringIO()),
+        ):
+            result = activities._import_activities(dry_run=False)
+
+        self.assertEqual(result.created, 1)
+        insert.assert_called_once()
+        db.get_value.assert_not_called()

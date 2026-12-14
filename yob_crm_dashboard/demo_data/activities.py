@@ -255,6 +255,11 @@ def _import_activities(*, dry_run, limit=None):
             frappe.get_meta(dt).has_field("custom_last_manual_contact_at"),
             f"Missing contact field: {dt}",
         )
+    outbound_columns = {
+        dt
+        for dt in ("CRM Lead", "CRM Deal")
+        if frappe.db.has_column(dt, "last_outbound_at")
+    }
     now = now_datetime()
     cache = {}
     prepared = []
@@ -283,18 +288,20 @@ def _import_activities(*, dry_run, limit=None):
         )
         if dry_run:
             continue
-        if (
+        verify_outbound = (
             doctype == CALL_DOCTYPE
+            and reference.doctype in outbound_columns
             and spec["type"] == "Outgoing"
             and spec["status"] == "Completed"
-        ):
+        )
+        if verify_outbound:
             from .ownership import require_owned
 
             require_owned(reference.doctype, reference.name)
         doc = _insert(doctype, fields, spec["user"], created_at)
         if doctype == CALL_DOCTYPE:
             _check_call(doc, _call_fields(spec, reference))
-            if spec["type"] == "Outgoing" and spec["status"] == "Completed":
+            if verify_outbound:
                 outbound = frappe.db.get_value(
                     reference.doctype, reference.name, "last_outbound_at"
                 )

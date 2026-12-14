@@ -376,9 +376,7 @@ def _import_masters(*, dry_run):
     )
 
 
-def _import_users(*, dry_run):
-    from frappe.core.doctype.user.user import create_contact
-
+def _load_users():
     path = frappe.get_app_path(
         "yob_crm_dashboard",
         "demo_data",
@@ -387,8 +385,13 @@ def _import_users(*, dry_run):
     )
 
     with open(path, encoding="utf-8") as file:
-        users = json.load(file)
+        return json.load(file)
 
+
+def _import_users(*, dry_run):
+    from frappe.core.doctype.user.user import create_contact
+
+    users = _load_users()
     # Frappe creates a linked Contact for a new User; it may reuse and
     # update an existing Contact found by email, so refuse that collision.
     for user in users:

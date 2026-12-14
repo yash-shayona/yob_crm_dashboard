@@ -49,6 +49,16 @@ migration. Its upgrade patch takes a database backup before removing the
 manager's Desk and DocType metadata. The native migration retains the old
 manager tables on disk. Migrations do not import manufacturing data.
 
+### Demo sales hierarchy
+
+Where native CRM Sales Hierarchy is available, seeding adds reporting lines for
+the seven manufacturing users. Rajesh heads the tree. Vikram manages Amit and
+Rahul, and Neha manages Priya and Karan. The seed reuses matching reporting
+lines and reports conflicts in an existing hierarchy. The site's Sales
+Hierarchy Permissions setting is administered separately. CRM versions without
+the native DocType skip this dataset. The normal seed command also adds
+the reporting lines if the demo users already exist.
+
 ### India Compliance sites
 
 Store approved HSN/SAC classifications as optional `gst_hsn_code` strings in

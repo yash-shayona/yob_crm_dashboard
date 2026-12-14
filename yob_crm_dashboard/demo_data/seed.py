@@ -14,6 +14,7 @@ from . import (
     quotation_tracking,
     quotations,
     sales_activity,
+    sales_hierarchy,
     sales_targets,
     tasks,
 )
@@ -42,6 +43,7 @@ BUSINESS_WRITES = {
     "Address",
     "Quotation Lost Reason",
     "CRM Sales Target",
+    sales_hierarchy.DOCTYPE,
 }
 
 
@@ -72,6 +74,7 @@ def run(dry_run=True, hsn_codes=None):
 
         masters = step("Masters", loader._import_masters)
         users = step("Users", loader._import_users)
+        step("Sales hierarchy", sales_hierarchy.seed, users)
         organizations = step(
             "Organizations and contacts", loader._import_organizations, masters
         )

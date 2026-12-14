@@ -34,6 +34,10 @@ def fingerprint(doc):
     # independently checked as references by cleanup.
     columns = doc.meta.get_valid_columns()
     values = {key: doc.get(key) for key in columns}
+    if doc.doctype == "CRM Sales Hierarchy":
+        # Native nested-set positions change when unrelated nodes are added.
+        values.pop("lft", None)
+        values.pop("rgt", None)
     for field in doc.meta.get_table_fields():
         values[field.fieldname] = [
             fingerprint(row) for row in doc.get(field.fieldname) or ()

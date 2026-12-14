@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "profile": "manufacturing",
+  "currency": "INR",
+  "quotation_lost_reason": "Price",
+  "cases": [
+    {
+      "case": "full_order",
+      "lead": "CRM-LEAD-2026-00010",
+      "deal": "CRM-DEAL-2026-00010",
+      "quotation_day": -9,
+      "valid_until_day": 21
+    },
+    {
+      "case": "partial_order",
+      "lead": "CRM-LEAD-2026-00104",
+      "deal": "CRM-DEAL-2026-00104",
+      "quotation_day": -8,
+      "valid_until_day": 21,
+      "order_items": ["YOB-DEMO-MFG-M02"]
+    },
+    {
+      "case": "lost",
+      "lead": "CRM-LEAD-2026-00007",
+      "deal": "CRM-DEAL-2026-00007",
+      "quotation_day": -11,
+      "valid_until_day": 14
+    },
+    {
+      "case": "pending_approval",
+      "lead": "CRM-LEAD-2026-00103",
+      "deal": "CRM-DEAL-2026-00103",
+      "quotation_day": -3,
+      "valid_until_day": 14,
+      "pending_reason": "Awaiting approval"
+    },
+    {
+      "case": "pending_price",
+      "lead": "CRM-LEAD-2026-00115",
+      "deal": "CRM-DEAL-2026-00115",
+      "quotation_day": -9,
+      "valid_until_day": 14,
+      "pending_reason": "Price"
+    },
+    {
+      "case": "pending_blank",
+      "lead": "CRM-LEAD-2026-00119",
+      "deal": "CRM-DEAL-2026-00119",
+      "quotation_day": -2,
+      "valid_until_day": 14
+    },
+    {
+      "case": "expired",
+      "lead": "CRM-LEAD-2026-00105",
+      "deal": "CRM-DEAL-2026-00105",
+      "quotation_day": -18,
+      "valid_until_day": -3,
+      "pending_reason": "No response"
+    },
+    {
+      "case": "amended",
+      "lead": "CRM-LEAD-2026-00080",
+      "deal": "CRM-DEAL-2026-00080",
+      "quotation_day": -3,
+      "valid_until_day": 14,
+      "pending_reason": "Budget",
+      "original_quotation_day": -5,
+      "original_pending_reason": "Technical clarification"
+    }
+  ]
+}

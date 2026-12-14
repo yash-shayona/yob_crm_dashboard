@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "profile": "manufacturing",
+  "currency": "INR",
+  "quotations": [
+    {
+      "lead_id": "MFG-L-001",
+      "lead_email": "yob.mfg.c001@example.com",
+      "organization": "Aarohan Commercial Developments",
+      "kind": "pending",
+      "expected_net_total": 1130000
+    },
+    {
+      "lead_id": "MFG-L-003",
+      "lead_email": "yob.mfg.c003@example.com",
+      "organization": "Navdhara Building Blocks",
+      "kind": "pending",
+      "expected_net_total": 250000
+    },
+    {
+      "lead_id": "MFG-L-005",
+      "lead_email": "yob.mfg.c005@example.com",
+      "organization": "Vistaar Construction Traders",
+      "kind": "pending",
+      "expected_net_total": 2500000
+    },
+    {
+      "lead_id": "MFG-L-014",
+      "lead_email": "yob.mfg.c014@example.com",
+      "organization": "Pragati Material Handling",
+      "kind": "pending",
+      "expected_net_total": 1285000
+    },
+    {
+      "lead_id": "MFG-L-017",
+      "lead_email": "yob.mfg.c017@example.com",
+      "organization": "Shilpava Automation Works",
+      "kind": "pending",
+      "expected_net_total": 3350000
+    },
+    {
+      "lead_id": "MFG-L-018",
+      "lead_email": "yob.mfg.c018@example.com",
+      "organization": "Udayan Industrial Tools",
+      "kind": "pending",
+      "expected_net_total": 918000
+    },
+    {
+      "lead_id": "MFG-L-021",
+      "lead_email": "yob.mfg.c021@example.com",
+      "organization": "Sankalp Construction Equipment",
+      "kind": "pending",
+      "expected_net_total": 3600000
+    },
+    {
+      "lead_id": "MFG-L-029",
+      "lead_email": "yob.mfg.c029@example.com",
+      "organization": "Anvay Concrete Blocks",
+      "kind": "pending",
+      "expected_net_total": 2800000
+    },
+    {
+      "lead_id": "MFG-L-033",
+      "lead_email": "yob.mfg.c033@example.com",
+      "organization": "Navsrijan Concrete Equipment Works",
+      "kind": "pending",
+      "expected_net_total": 4240000
+    },
+    {
+      "lead_id": "MFG-L-043",
+      "lead_email": "yob.mfg.c043@example.com",
+      "organization": "Vistaar Precision Fabrication",
+      "kind": "pending",
+      "expected_net_total": 2258000
+    },
+    {
+      "lead_id": "MFG-L-052",
+      "lead_email": "yob.mfg.c052@example.com",
+      "organization": "Shilpava Machine Dealers",
+      "kind": "pending",
+      "expected_net_total": 4570000
+    },
+    {
+      "lead_id": "MFG-L-054",
+      "lead_email": "yob.mfg.c054@example.com",
+      "organization": "Udayan Road Builders",
+      "kind": "pending",
+      "expected_net_total": 1710000
+    },
+    {
+      "lead_id": "MFG-L-056",
+      "lead_email": "yob.mfg.c056@example.com",
+      "organization": "Avirat Engineering Projects",
+      "kind": "pending",
+      "expected_net_total": 1777250
+    },
+    {
+      "lead_id": "MFG-L-068",
+      "lead_email": "yob.mfg.c068@example.com",
+      "organization": "Navsrijan Industrial Estates",
+      "kind": "pending",
+      "expected_net_total": 2124000
+    },
+    {
+      "lead_id": "MFG-L-070",
+      "lead_email": "yob.mfg.c070@example.com",
+      "organization": "Drishant Paver Products",
+      "kind": "pending",
+      "expected_net_total": 3257500
+    },
+    {
+      "lead_id": "MFG-L-073",
+      "lead_email": "yob.mfg.c073@example.com",
+      "organization": "Aarohan Township Developers",
+      "kind": "pending",
+      "expected_net_total": 965000
+    },
+    {
+      "lead_id": "MFG-L-074",
+      "lead_email": "yob.mfg.c074@example.com",
+      "organization": "Aarohan Township Developers",
+      "kind": "pending",
+      "expected_net_total": 1795000
+    },
+    {
+      "lead_id": "MFG-L-076",
+      "lead_email": "yob.mfg.c076@example.com",
+      "organization": "Vistaar Masonry Products",
+      "kind": "pending",
+      "expected_net_total": 3640000
+    },
+    {
+      "lead_id": "MFG-L-023",
+      "lead_email": "yob.mfg.c023@example.com",
+      "organization": "Avirat Structural Projects",
+      "kind": "expired",
+      "expected_net_total": 4560000
+    },
+    {
+      "lead_id": "MFG-L-100",
+      "lead_email": "yob.mfg.c100@example.com",
+      "organization": "Yuktika Infrastructure Projects",
+      "kind": "expired",
+      "expected_net_total": 1545000
+    },
+    {
+      "lead_id": "MFG-L-088",
+      "lead_email": "yob.mfg.c088@example.com",
+      "organization": "Sankalp Plant Automation",
+      "kind": "expired",
+      "expected_net_total": 2003000
+    },
+    {
+      "lead_id": "MFG-L-062",
+      "lead_email": "yob.mfg.c062@example.com",
+      "organization": "Vistara Industrial Fabrication",
+      "kind": "expired",
+      "expected_net_total": 747000
+    },
+    {
+      "lead_id": "MFG-L-089",
+      "lead_email": "yob.mfg.c089@example.com",
+      "organization": "Avirat Civil Projects",
+      "kind": "expired",
+      "expected_net_total": 3604500
+    },
+    {
+      "lead_id": "MFG-L-032",
+      "lead_email": "yob.mfg.c032@example.com",
+      "organization": "Navsrijan Concrete Equipment Works",
+      "kind": "expired",
+      "expected_net_total": 4250000
+    },
+    {
+      "lead_id": "MFG-L-081",
+      "lead_email": "yob.mfg.c081@example.com",
+      "organization": "Vardhitek Project Services",
+      "kind": "draft",
+      "expected_net_total": 3270000
+    },
+    {
+      "lead_id": "MFG-L-082",
+      "lead_email": "yob.mfg.c082@example.com",
+      "organization": "Pragati Cement Products",
+      "kind": "draft",
+      "expected_net_total": 5120000
+    },
+    {
+      "lead_id": "MFG-L-090",
+      "lead_email": "yob.mfg.c090@example.com",
+      "organization": "Avirat Civil Projects",
+      "kind": "draft",
+      "expected_net_total": 1965000
+    },
+    {
+      "lead_id": "MFG-L-092",
+      "lead_email": "yob.mfg.c092@example.com",
+      "organization": "Kriyan Building Supply",
+      "kind": "cancelled",
+      "expected_net_total": 3500000
+    },
+    {
+      "lead_id": "MFG-L-097",
+      "lead_email": "yob.mfg.c097@example.com",
+      "organization": "Shilpayan Paver Machinery",
+      "kind": "cancelled",
+      "expected_net_total": 684000
+    },
+    {
+      "lead_id": "MFG-L-102",
+      "lead_email": "manav.chauhan.102@example.com",
+      "organization": "Navdhara Building Blocks",
+      "kind": "cancelled",
+      "expected_net_total": 1670000
+    }
+  ]
+}

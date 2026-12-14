@@ -1,0 +1,2969 @@
+{
+ "charts": {
+  "yob-sales-performance-average-sales-cycle": {
+   "chart_type": "Number",
+   "config": {
+    "filters": {
+     "filters": [
+      {
+       "column": {
+        "column_name": "outcome_date",
+        "type": "column"
+       },
+       "operator": "is_set",
+       "value": null
+      }
+     ],
+     "logical_operator": "And"
+    },
+    "limit": 100,
+    "number_column_options": [
+     {
+      "info": "Mean calendar days from creation to valid Won closure date; amount validity is independent."
+     }
+    ],
+    "number_columns": [
+     {
+      "aggregation": "avg",
+      "column_name": "won_cycle_days",
+      "data_type": "Decimal",
+      "id": "Average Sales Cycle",
+      "measure_name": "Average Sales Cycle"
+     }
+    ],
+    "number_formats": {
+     "Average Sales Cycle": {
+      "decimals": 1,
+      "shorten": false,
+      "suffix": " days"
+     }
+    },
+    "order_by": [],
+    "sparkline": false
+   },
+   "description": "Mean calendar days from creation to valid Won closure date; amount validity is independent.",
+   "folder": null,
+   "info": null,
+   "name": "yob-sales-performance-average-sales-cycle",
+   "query": "yob-sales-performance-performance-view",
+   "sort_order": 8,
+   "title": "Average Sales Cycle",
+   "workbook": "yob-sales-performance"
+  },
+  "yob-sales-performance-average-won-value": {
+   "chart_type": "Number",
+   "config": {
+    "filters": {
+     "filters": [
+      {
+       "column": {
+        "column_name": "outcome_date",
+        "type": "column"
+       },
+       "operator": "is_set",
+       "value": null
+      }
+     ],
+     "logical_operator": "And"
+    },
+    "limit": 100,
+    "number_column_options": [
+     {
+      "color": "#2563EB",
+      "info": "Mean positive INR agreed value over Won deals with valid amounts in the selected period."
+     }
+    ],
+    "number_columns": [
+     {
+      "aggregation": "avg",
+      "column_name": "won_amount",
+      "data_type": "Decimal",
+      "id": "Average Won Value",
+      "measure_name": "Average Won Value"
+     }
+    ],
+    "number_formats": {
+     "Average Won Value": {
+      "decimals": 1,
+      "prefix": "\u20b9",
+      "shorten": true
+     }
+    },
+    "order_by": [],
+    "sparkline": false
+   },
+   "description": "Mean positive INR agreed value over Won deals with valid amounts in the selected period.",
+   "folder": null,
+   "info": null,
+   "name": "yob-sales-performance-average-won-value",
+   "query": "yob-sales-performance-performance-view",
+   "sort_order": 7,
+   "title": "Average Won Value",
+   "workbook": "yob-sales-performance"
+  },
+  "yob-sales-performance-closed-deal-details": {
+   "chart_type": "Table",
+   "config": {
+    "column_widths": {
+     "Deal": 125,
+     "Lost Reason": 180,
+     "Organization": 180,
+     "Salesperson": 160
+    },
+    "columns": [],
+    "conditional_formatting": {
+     "columns": [],
+     "formats": [
+      {
+       "color": "green",
+       "column": {
+        "column_name": "Outcome",
+        "type": "column"
+       },
+       "mode": "text_rules",
+       "operator": "equals_text",
+       "value": "Won"
+      },
+      {
+       "color": "red",
+       "column": {
+        "column_name": "Outcome",
+        "type": "column"
+       },
+       "mode": "text_rules",
+       "operator": "equals_text",
+       "value": "Lost"
+      }
+     ]
+    },
+    "filters": {
+     "filters": [
+      {
+       "column": {
+        "column_name": "outcome_date",
+        "type": "column"
+       },
+       "operator": "is_set",
+       "value": null
+      }
+     ],
+     "logical_operator": "And"
+    },
+    "limit": 200,
+    "number_formats": {
+     "Confirmed Business": {
+      "decimals": 0,
+      "prefix": "\u20b9",
+      "shorten": false
+     },
+     "Lost Potential Value": {
+      "decimals": 0,
+      "prefix": "\u20b9",
+      "shorten": false
+     },
+     "Sales Cycle Days": {
+      "decimals": 0,
+      "shorten": false,
+      "suffix": " days"
+     }
+    },
+    "order_by": [
+     {
+      "column": {
+       "column_name": "Outcome Date",
+       "type": "column"
+      },
+      "direction": "desc"
+     },
+     {
+      "column": {
+       "column_name": "Deal",
+       "type": "column"
+      },
+      "direction": "asc"
+     }
+    ],
+    "rows": [
+     {
+      "column_name": "deal_id",
+      "data_type": "String",
+      "dimension_name": "Deal"
+     },
+     {
+      "column_name": "organization",
+      "data_type": "String",
+      "dimension_name": "Organization"
+     },
+     {
+      "column_name": "person_display_label",
+      "data_type": "String",
+      "dimension_name": "Salesperson"
+     },
+     {
+      "column_name": "status_type",
+      "data_type": "String",
+      "dimension_name": "Outcome"
+     },
+     {
+      "column_name": "outcome_date",
+      "data_type": "Date",
+      "dimension_name": "Outcome Date"
+     },
+     {
+      "column_name": "source",
+      "data_type": "String",
+      "dimension_name": "Source"
+     },
+     {
+      "column_name": "lost_reason",
+      "data_type": "String",
+      "dimension_name": "Lost Reason"
+     },
+     {
+      "column_name": "currency",
+      "data_type": "String",
+      "dimension_name": "Currency"
+     }
+    ],
+    "show_column_totals": false,
+    "show_row_totals": false,
+    "sticky_columns": [
+     "Deal"
+    ],
+    "text_wrap": {
+     "Lost Reason": true,
+     "Organization": true,
+     "Salesperson": true
+    },
+    "values": [
+     {
+      "aggregation": "max",
+      "column_name": "won_amount",
+      "data_type": "Decimal",
+      "measure_name": "Confirmed Business"
+     },
+     {
+      "aggregation": "max",
+      "column_name": "lost_amount",
+      "data_type": "Decimal",
+      "measure_name": "Lost Potential Value"
+     },
+     {
+      "aggregation": "max",
+      "column_name": "won_cycle_days",
+      "data_type": "Integer",
+      "measure_name": "Sales Cycle Days"
+     }
+    ]
+   },
+   "description": "One row per closed deal; Won agreed value or Lost estimate, with owner, event date and reason.",
+   "folder": null,
+   "info": null,
+   "name": "yob-sales-performance-closed-deal-details",
+   "query": "yob-sales-performance-performance-view",
+   "sort_order": 17,
+   "title": "Closed Deal Details",
+   "workbook": "yob-sales-performance"
+  },
+  "yob-sales-performance-closed-distribution": {
+   "chart_type": "Donut",
+   "config": {
+    "filters": {
+     "filters": [
+      {
+       "column": {
+        "column_name": "outcome_date",
+        "type": "column"
+       },
+       "operator": "is_set",
+       "value": null
+      }
+     ],
+     "logical_operator": "And"
+    },
+    "label_column": {
+     "column_name": "status_type",
+     "data_type": "String",
+     "dimension_name": "Outcome"
+    },
+    "limit": 100,
+    "max_slices": 2,
+    "number_formats": {
+     "Closed Outcomes": {
+      "decimals": 0,
+      "shorten": false
+     }
+    },
+    "order_by": [],
+    "show_inline_labels": true,
+    "value_column": {
+     "aggregation": "count_distinct",
+     "column_name": "closed_id",
+     "data_type": "Integer",
+     "measure_name": "Closed Outcomes"
+    }
+   },
+   "description": "Distinct Won and Lost deals in the selected closure period; includes deals with unknown amounts.",
+   "folder": null,
+   "info": null,
+   "name": "yob-sales-performance-closed-distribution",
+   "query": "yob-sales-performance-performance-view",
+   "sort_order": 10,
+   "title": "Closed Deal Distribution",
+   "workbook": "yob-sales-performance"
+  },
+  "yob-sales-performance-closed-outcomes": {
+   "chart_type": "Number",
+   "config": {
+    "filters": {
+     "filters": [
+      {
+       "column": {
+        "column_name": "outcome_date",
+        "type": "column"
+       },
+       "operator": "is_set",
+       "value": null
+      }
+     ],
+     "logical_operator": "And"
+    },
+    "limit": 100,
+    "number_column_options": [
+     {
+      "info": "Distinct current Won or Lost deals with a valid outcome date in the selected period."
+     }
+    ],
+    "number_columns": [
+     {
+      "aggregation": "count_distinct",
+      "column_name": "closed_id",
+      "data_type": "Integer",
+      "id": "Closed Outcomes",
+      "measure_name": "Closed Outcomes"
+     }
+    ],
+    "number_formats": {
+     "Closed Outcomes": {
+      "decimals": 0,
+      "shorten": false
+     }
+    },
+    "order_by": [],
+    "sparkline": false
+   },
+   "description": "Distinct current Won or Lost deals with a valid outcome date in the selected period.",
+   "folder": null,
+   "info": null,
+   "name": "yob-sales-performance-closed-outcomes",
+   "query": "yob-sales-performance-performance-view",
+   "sort_order": 6,
+   "title": "Closed Outcomes",
+   "workbook": "yob-sales-performance"
+  },
+  "yob-sales-performance-closure-exception-details": {
+   "chart_type": "Table",
+   "config": {
+    "column_widths": {
+     "Deal": 125,
+     "Input Issues": 280,
+     "Organization": 180,
+     "Salesperson": 160
+    },
+    "columns": [],
+    "conditional_formatting": {
+     "columns": [],
+     "formats": [
+      {
+       "color": "amber",
+       "column": {
+        "column_name": "Input Issues",
+        "type": "column"
+       },
+       "mode": "text_rules",
+       "operator": "is_not_empty",
+       "value": ""
+      }
+     ]
+    },
+    "filters": {
+     "filters": [
+      {
+       "column": {
+        "column_name": "is_closed_exception",
+        "type": "column"
+       },
+       "operator": "=",
+       "value": 1
+      }
+     ],
+     "logical_operator": "And"
+    },
+    "limit": 100,
+    "number_formats": {
+     "Recorded Estimate": {
+      "decimals": 0,
+      "shorten": false
+     },
+     "Recorded Won Value": {
+      "decimals": 0,
+      "shorten": false
+     }
+    },
+    "order_by": [
+     {
+      "column": {
+       "column_name": "Deal",
+       "type": "column"
+      },
+      "direction": "asc"
+     }
+    ],
+    "rows": [
+     {
+      "column_name": "deal_id",
+      "data_type": "String",
+      "dimension_name": "Deal"
+     },
+     {
+      "column_name": "organization",
+      "data_type": "String",
+      "dimension_name": "Organization"
+     },
+     {
+      "column_name": "person_display_label",
+      "data_type": "String",
+      "dimension_name": "Salesperson"
+     },
+     {
+      "column_name": "status_type",
+      "data_type": "String",
+      "dimension_name": "Outcome"
+     },
+     {
+      "column_name": "closed_date",
+      "data_type": "Date",
+      "dimension_name": "Recorded Won Date"
+     },
+     {
+      "column_name": "lost_date",
+      "data_type": "Date",
+      "dimension_name": "Derived Lost Date"
+     },
+     {
+      "column_name": "currency",
+      "data_type": "String",
+      "dimension_name": "Currency"
+     },
+     {
+      "column_name": "closure_issues",
+      "data_type": "String",
+      "dimension_name": "Input Issues"
+     }
+    ],
+    "show_column_totals": false,
+    "show_row_totals": false,
+    "sticky_columns": [
+     "Deal"
+    ],
+    "text_wrap": {
+     "Input Issues": true,
+     "Organization": true,
+     "Salesperson": true
+    },
+    "values": [
+     {
+      "aggregation": "max",
+      "column_name": "expected_deal_value",
+      "data_type": "Decimal",
+      "measure_name": "Recorded Estimate"
+     },
+     {
+      "aggregation": "max",
+      "column_name": "deal_value",
+      "data_type": "Decimal",
+      "measure_name": "Recorded Won Value"
+     }
+    ]
+   },
+   "description": "Current Won/Lost exceptions across all dates; missing dates must remain visible for correction.",
+   "folder": null,
+   "info": "Recorded amounts are raw native values, not converted INR. See the Currency column.",
+   "name": "yob-sales-performance-closure-exception-details",
+   "query": "yob-sales-performance-performance-view",
+   "sort_order": 19,
+   "title": "Closure Data Quality Exceptions",
+   "workbook": "yob-sales-performance"
+  },
+  "yob-sales-performance-closure-exceptions": {
+   "chart_type": "Number",
+   "config": {
+    "filters": {
+     "filters": [
+      {
+       "column": {
+        "column_name": "is_closed_exception",
+        "type": "column"
+       },
+       "operator": "=",
+       "value": 1
+      }
+     ],
+     "logical_operator": "And"
+    },
+    "limit": 100,
+    "number_column_options": [
+     {
+      "info": "Current Won/Lost deals with invalid event date, outcome amount or owner. Ignores Closure Period."
+     }
+    ],
+    "number_columns": [
+     {
+      "aggregation": "count_distinct",
+      "column_name": "deal_id",
+      "data_type": "Integer",
+      "id": "Closure Data Exceptions",
+      "measure_name": "Closure Data Exceptions"
+     }
+    ],
+    "number_formats": {
+     "Closure Data Exceptions": {
+      "decimals": 0,
+      "shorten": false
+     }
+    },
+    "order_by": [],
+    "sparkline": false
+   },
+   "description": "Current Won/Lost deals with invalid event date, outcome amount or owner. Ignores Closure Period.",
+   "folder": null,
+   "info": null,
+   "name": "yob-sales-performance-closure-exceptions",
+   "query": "yob-sales-performance-performance-view",
+   "sort_order": 18,
+   "title": "Closure Data Exceptions (All Dates)",
+   "workbook": "yob-sales-performance"
+  },
+  "yob-sales-performance-confirmed-business": {
+   "chart_type": "Number",
+   "config": {
+    "filters": {
+     "filters": [
+      {
+       "column": {
+        "column_name": "outcome_date",
+        "type": "column"
+       },
+       "operator": "is_set",
+       "value": null
+      }
+     ],
+     "logical_operator": "And"
+    },
+    "limit": 100,
+    "number_column_options": [
+     {
+      "info": "Current Won deals in the selected closure period; valid positive INR agreed value, not invoices or cash."
+     }
+    ],
+    "number_columns": [
+     {
+      "aggregation": "sum",
+      "column_name": "won_amount",
+      "data_type": "Decimal",
+      "id": "Confirmed Business",
+      "measure_name": "Confirmed Business"
+     }
+    ],
+    "number_formats": {
+     "Confirmed Business": {
+      "decimals": 1,
+      "prefix": "\u20b9",
+      "shorten": true
+     }
+    },
+    "order_by": [],
+    "sparkline": false
+   },
+   "description": "Current Won deals in the selected closure period; valid positive INR agreed value, not invoices or cash.",
+   "folder": null,
+   "info": null,
+   "name": "yob-sales-performance-confirmed-business",
+   "query": "yob-sales-performance-performance-view",
+   "sort_order": 1,
+   "title": "Confirmed Business",
+   "workbook": "yob-sales-performance"
+  },
+  "yob-sales-performance-current-active-deals": {
+   "chart_type": "Number",
+   "config": {
+    "filters": {
+     "filters": [
+      {
+       "column": {
+        "column_name": "is_active",
+        "type": "column"
+       },
+       "operator": "=",
+       "value": 1
+      }
+     ],
+     "logical_operator": "And"
+    },
+    "limit": 100,
+    "number_column_options": [
+     {
+      "color": "#2563EB",
+      "info": "Live distinct Open/Ongoing deals. Closure Period filter does not apply."
+     }
+    ],
+    "number_columns": [
+     {
+      "aggregation": "count_distinct",
+      "column_name": "deal_id",
+      "data_type": "Integer",
+      "id": "Active Deals",
+      "measure_name": "Active Deals"
+     }
+    ],
+    "number_formats": {
+     "Active Deals": {
+      "decimals": 0,
+      "shorten": false
+     }
+    },
+    "order_by": [],
+    "sparkline": false
+   },
+   "description": "Live distinct Open/Ongoing deals. Closure Period filter does not apply.",
+   "folder": null,
+   "info": null,
+   "name": "yob-sales-performance-current-active-deals",
+   "query": "yob-sales-performance-performance-view",
+   "sort_order": 15,
+   "title": "Active Deals (Current)",
+   "workbook": "yob-sales-performance"
+  },
+  "yob-sales-performance-current-active-pipeline": {
+   "chart_type": "Number",
+   "config": {
+    "filters": {
+     "filters": [
+      {
+       "column": {
+        "column_name": "is_active",
+        "type": "column"
+       },
+       "operator": "=",
+       "value": 1
+      }
+     ],
+     "logical_operator": "And"
+    },
+    "limit": 100,
+    "number_column_options": [
+     {
+      "color": "#2563EB",
+      "info": "Live Open/Ongoing opportunities; positive INR estimates only. Closure Period filter does not apply."
+     }
+    ],
+    "number_columns": [
+     {
+      "aggregation": "sum",
+      "column_name": "expected_value",
+      "data_type": "Decimal",
+      "id": "Active Pipeline Value",
+      "measure_name": "Active Pipeline Value"
+     }
+    ],
+    "number_formats": {
+     "Active Pipeline Value": {
+      "decimals": 1,
+      "prefix": "\u20b9",
+      "shorten": true
+     }
+    },
+    "order_by": [],
+    "sparkline": false
+   },
+   "description": "Live Open/Ongoing opportunities; positive INR estimates only. Closure Period filter does not apply.",
+   "folder": null,
+   "info": null,
+   "name": "yob-sales-performance-current-active-pipeline",
+   "query": "yob-sales-performance-performance-view",
+   "sort_order": 14,
+   "title": "Active Pipeline Value (Current)",
+   "workbook": "yob-sales-performance"
+  },
+  "yob-sales-performance-current-pipeline-by-owner": {
+   "chart_type": "Row",
+   "config": {
+    "filters": {
+     "filters": [
+      {
+       "column": {
+        "column_name": "is_active",
+        "type": "column"
+       },
+       "operator": "=",
+       "value": 1
+      }
+     ],
+     "logical_operator": "And"
+    },
+    "limit": 100,
+    "number_formats": {
+     "Active Deals": {
+      "decimals": 0,
+      "shorten": false
+     },
+     "Active Pipeline Value": {
+      "decimals": 1,
+      "prefix": "\u20b9",
+      "shorten": true
+     }
+    },
+    "order_by": [
+     {
+      "column": {
+       "column_name": "Active Pipeline Value",
+       "type": "column"
+      },
+      "direction": "desc"
+     },
+     {
+      "column": {
+       "column_name": "Salesperson",
+       "type": "column"
+      },
+      "direction": "asc"
+     }
+    ],
+    "tooltip": {
+     "measures": [
+      {
+       "aggregation": "count_distinct",
+       "column_name": "deal_id",
+       "data_type": "Integer",
+       "measure_name": "Active Deals"
+      },
+      {
+       "aggregation": "min",
+       "column_name": "deal_owner",
+       "data_type": "String",
+       "measure_name": "Owner ID"
+      }
+     ]
+    },
+    "x_axis": {
+     "dimension": {
+      "column_name": "person_display_label",
+      "data_type": "String",
+      "dimension_name": "Salesperson"
+     }
+    },
+    "y_axis": {
+     "min": 0,
+     "series": [
+      {
+       "color": [
+        "#2563EB"
+       ],
+       "measure": {
+        "aggregation": "sum",
+        "column_name": "expected_value",
+        "data_type": "Decimal",
+        "measure_name": "Active Pipeline Value"
+       },
+       "type": "bar"
+      }
+     ],
+     "stack": false
+    }
+   },
+   "description": "Current active pipeline by assigned owner, independent of the selected closure period.",
+   "folder": null,
+   "info": null,
+   "name": "yob-sales-performance-current-pipeline-by-owner",
+   "query": "yob-sales-performance-performance-view",
+   "sort_order": 16,
+   "title": "Active Pipeline by Salesperson (Current)",
+   "workbook": "yob-sales-performance"
+  },
+  "yob-sales-performance-lost-deals": {
+   "chart_type": "Number",
+   "config": {
+    "filters": {
+     "filters": [
+      {
+       "column": {
+        "column_name": "outcome_date",
+        "type": "column"
+       },
+       "operator": "is_set",
+       "value": null
+      }
+     ],
+     "logical_operator": "And"
+    },
+    "limit": 100,
+    "number_column_options": [
+     {
+      "info": "Distinct current Lost deals with a valid current Lost stage entry in the selected period."
+     }
+    ],
+    "number_columns": [
+     {
+      "aggregation": "count_distinct",
+      "column_name": "lost_id",
+      "data_type": "Integer",
+      "id": "Lost Deals",
+      "measure_name": "Lost Deals"
+     }
+    ],
+    "number_formats": {
+     "Lost Deals": {
+      "decimals": 0,
+      "shorten": false
+     }
+    },
+    "order_by": [],
+    "sparkline": false
+   },
+   "description": "Distinct current Lost deals with a valid current Lost stage entry in the selected period.",
+   "folder": null,
+   "info": null,
+   "name": "yob-sales-performance-lost-deals",
+   "query": "yob-sales-performance-performance-view",
+   "sort_order": 4,
+   "title": "Lost Deals",
+   "workbook": "yob-sales-performance"
+  },
+  "yob-sales-performance-lost-potential-value": {
+   "chart_type": "Number",
+   "config": {
+    "filters": {
+     "filters": [
+      {
+       "column": {
+        "column_name": "outcome_date",
+        "type": "column"
+       },
+       "operator": "is_set",
+       "value": null
+      }
+     ],
+     "logical_operator": "And"
+    },
+    "limit": 100,
+    "number_column_options": [
+     {
+      "info": "Current Lost deals in the selected period; valid positive INR estimate, not actual lost revenue."
+     }
+    ],
+    "number_columns": [
+     {
+      "aggregation": "sum",
+      "column_name": "lost_amount",
+      "data_type": "Decimal",
+      "id": "Lost Potential Value",
+      "measure_name": "Lost Potential Value"
+     }
+    ],
+    "number_formats": {
+     "Lost Potential Value": {
+      "decimals": 1,
+      "prefix": "\u20b9",
+      "shorten": true
+     }
+    },
+    "order_by": [],
+    "sparkline": false
+   },
+   "description": "Current Lost deals in the selected period; valid positive INR estimate, not actual lost revenue.",
+   "folder": null,
+   "info": null,
+   "name": "yob-sales-performance-lost-potential-value",
+   "query": "yob-sales-performance-performance-view",
+   "sort_order": 2,
+   "title": "Lost Potential Value",
+   "workbook": "yob-sales-performance"
+  },
+  "yob-sales-performance-monthly-outcomes": {
+   "chart_type": "Bar",
+   "config": {
+    "filters": {
+     "filters": [
+      {
+       "column": {
+        "column_name": "outcome_date",
+        "type": "column"
+       },
+       "operator": "is_set",
+       "value": null
+      }
+     ],
+     "logical_operator": "And"
+    },
+    "limit": 100,
+    "number_formats": {
+     "Confirmed Business": {
+      "decimals": 1,
+      "prefix": "\u20b9",
+      "shorten": true
+     },
+     "Lost Deals": {
+      "decimals": 0,
+      "shorten": false
+     },
+     "Lost Potential Value": {
+      "decimals": 1,
+      "prefix": "\u20b9",
+      "shorten": true
+     },
+     "Won Deals": {
+      "decimals": 0,
+      "shorten": false
+     }
+    },
+    "order_by": [
+     {
+      "column": {
+       "column_name": "Month",
+       "type": "column"
+      },
+      "direction": "asc"
+     }
+    ],
+    "tooltip": {
+     "measures": [
+      {
+       "aggregation": "count_distinct",
+       "column_name": "won_id",
+       "data_type": "Integer",
+       "measure_name": "Won Deals"
+      },
+      {
+       "aggregation": "count_distinct",
+       "column_name": "lost_id",
+       "data_type": "Integer",
+       "measure_name": "Lost Deals"
+      }
+     ]
+    },
+    "x_axis": {
+     "dimension": {
+      "column_name": "outcome_date",
+      "data_type": "Date",
+      "dimension_name": "Month",
+      "granularity": "month"
+     }
+    },
+    "y_axis": {
+     "min": 0,
+     "series": [
+      {
+       "color": [
+        "#16A34A"
+       ],
+       "measure": {
+        "aggregation": "sum",
+        "column_name": "won_amount",
+        "data_type": "Decimal",
+        "measure_name": "Confirmed Business"
+       },
+       "type": "bar"
+      },
+      {
+       "color": [
+        "#DC2626"
+       ],
+       "measure": {
+        "aggregation": "sum",
+        "column_name": "lost_amount",
+        "data_type": "Decimal",
+        "measure_name": "Lost Potential Value"
+       },
+       "type": "bar"
+      }
+     ],
+     "stack": false
+    }
+   },
+   "description": "Confirmed and lost potential value by outcome month within the selected period.",
+   "folder": null,
+   "info": "Default This Month shows one month. Select a wider closure period to compare months. Current statuses and current owners, not historical snapshots.",
+   "name": "yob-sales-performance-monthly-outcomes",
+   "query": "yob-sales-performance-performance-view",
+   "sort_order": 11,
+   "title": "Monthly Sales Performance",
+   "workbook": "yob-sales-performance"
+  },
+  "yob-sales-performance-owner-summary": {
+   "chart_type": "Table",
+   "config": {
+    "column_widths": {
+     "Owner ID": 210,
+     "Salesperson": 170
+    },
+    "columns": [],
+    "conditional_formatting": {
+     "columns": [],
+     "formats": []
+    },
+    "filters": {
+     "filters": [
+      {
+       "column": {
+        "column_name": "outcome_date",
+        "type": "column"
+       },
+       "operator": "is_set",
+       "value": null
+      }
+     ],
+     "logical_operator": "And"
+    },
+    "limit": 100,
+    "number_formats": {
+     "Average Sales Cycle": {
+      "decimals": 1,
+      "shorten": false,
+      "suffix": " days"
+     },
+     "Average Won Value": {
+      "decimals": 0,
+      "prefix": "\u20b9",
+      "shorten": false
+     },
+     "Closed Outcomes": {
+      "decimals": 0,
+      "shorten": false
+     },
+     "Confirmed Business": {
+      "decimals": 0,
+      "prefix": "\u20b9",
+      "shorten": false
+     },
+     "Lost Deals": {
+      "decimals": 0,
+      "shorten": false
+     },
+     "Lost Potential Value": {
+      "decimals": 0,
+      "prefix": "\u20b9",
+      "shorten": false
+     },
+     "Win Rate": {
+      "decimals": 1,
+      "shorten": false
+     },
+     "Won Deals": {
+      "decimals": 0,
+      "shorten": false
+     },
+     "Won with Valid Cycle": {
+      "decimals": 0,
+      "shorten": false
+     },
+     "Won with Valid Value": {
+      "decimals": 0,
+      "shorten": false
+     }
+    },
+    "order_by": [
+     {
+      "column": {
+       "column_name": "Confirmed Business",
+       "type": "column"
+      },
+      "direction": "desc"
+     },
+     {
+      "column": {
+       "column_name": "Owner ID",
+       "type": "column"
+      },
+      "direction": "asc"
+     }
+    ],
+    "rows": [
+     {
+      "column_name": "person_display_label",
+      "data_type": "String",
+      "dimension_name": "Salesperson"
+     },
+     {
+      "column_name": "deal_owner",
+      "data_type": "String",
+      "dimension_name": "Owner ID"
+     }
+    ],
+    "show_column_totals": false,
+    "show_row_totals": false,
+    "sticky_columns": [
+     "Salesperson"
+    ],
+    "text_wrap": {
+     "Salesperson": true
+    },
+    "values": [
+     {
+      "aggregation": "sum",
+      "column_name": "won_amount",
+      "data_type": "Decimal",
+      "measure_name": "Confirmed Business"
+     },
+     {
+      "aggregation": "sum",
+      "column_name": "lost_amount",
+      "data_type": "Decimal",
+      "measure_name": "Lost Potential Value"
+     },
+     {
+      "aggregation": "count_distinct",
+      "column_name": "won_id",
+      "data_type": "Integer",
+      "measure_name": "Won Deals"
+     },
+     {
+      "aggregation": "count_distinct",
+      "column_name": "lost_id",
+      "data_type": "Integer",
+      "measure_name": "Lost Deals"
+     },
+     {
+      "aggregation": "count_distinct",
+      "column_name": "closed_id",
+      "data_type": "Integer",
+      "measure_name": "Closed Outcomes"
+     },
+     {
+      "data_type": "Decimal",
+      "expression": {
+       "expression": "sum(valid_won) / null_if(sum(valid_won) + sum(valid_lost), 0)",
+       "type": "expression"
+      },
+      "format": "percent",
+      "measure_name": "Win Rate"
+     },
+     {
+      "aggregation": "avg",
+      "column_name": "won_amount",
+      "data_type": "Decimal",
+      "measure_name": "Average Won Value"
+     },
+     {
+      "aggregation": "avg",
+      "column_name": "won_cycle_days",
+      "data_type": "Decimal",
+      "measure_name": "Average Sales Cycle"
+     },
+     {
+      "aggregation": "count",
+      "column_name": "won_amount",
+      "data_type": "Integer",
+      "measure_name": "Won with Valid Value"
+     },
+     {
+      "aggregation": "count",
+      "column_name": "won_cycle_days",
+      "data_type": "Integer",
+      "measure_name": "Won with Valid Cycle"
+     }
+    ]
+   },
+   "description": "One row per current owner with closed outcomes; active pipeline is a separate current snapshot below.",
+   "folder": null,
+   "info": "The denominator is closed outcomes, not active opportunities. Owners with no selected-period outcomes appear only in the current pipeline section if active.",
+   "name": "yob-sales-performance-owner-summary",
+   "query": "yob-sales-performance-performance-view",
+   "sort_order": 13,
+   "title": "Salesperson Performance Summary",
+   "workbook": "yob-sales-performance"
+  },
+  "yob-sales-performance-value-by-owner": {
+   "chart_type": "Row",
+   "config": {
+    "filters": {
+     "filters": [
+      {
+       "column": {
+        "column_name": "outcome_date",
+        "type": "column"
+       },
+       "operator": "is_set",
+       "value": null
+      }
+     ],
+     "logical_operator": "And"
+    },
+    "limit": 100,
+    "number_formats": {
+     "Average Sales Cycle": {
+      "decimals": 1,
+      "shorten": false,
+      "suffix": " days"
+     },
+     "Average Won Value": {
+      "decimals": 1,
+      "prefix": "\u20b9",
+      "shorten": true
+     },
+     "Confirmed Business": {
+      "decimals": 1,
+      "prefix": "\u20b9",
+      "shorten": true
+     },
+     "Lost Deals": {
+      "decimals": 0,
+      "shorten": false
+     },
+     "Lost Potential Value": {
+      "decimals": 1,
+      "prefix": "\u20b9",
+      "shorten": true
+     },
+     "Won Deals": {
+      "decimals": 0,
+      "shorten": false
+     }
+    },
+    "order_by": [
+     {
+      "column": {
+       "column_name": "Confirmed Business",
+       "type": "column"
+      },
+      "direction": "desc"
+     },
+     {
+      "column": {
+       "column_name": "Salesperson",
+       "type": "column"
+      },
+      "direction": "asc"
+     }
+    ],
+    "tooltip": {
+     "measures": [
+      {
+       "aggregation": "count_distinct",
+       "column_name": "won_id",
+       "data_type": "Integer",
+       "measure_name": "Won Deals"
+      },
+      {
+       "aggregation": "count_distinct",
+       "column_name": "lost_id",
+       "data_type": "Integer",
+       "measure_name": "Lost Deals"
+      },
+      {
+       "aggregation": "avg",
+       "column_name": "won_amount",
+       "data_type": "Decimal",
+       "measure_name": "Average Won Value"
+      },
+      {
+       "aggregation": "avg",
+       "column_name": "won_cycle_days",
+       "data_type": "Decimal",
+       "measure_name": "Average Sales Cycle"
+      },
+      {
+       "aggregation": "min",
+       "column_name": "deal_owner",
+       "data_type": "String",
+       "measure_name": "Owner ID"
+      }
+     ]
+    },
+    "x_axis": {
+     "dimension": {
+      "column_name": "person_display_label",
+      "data_type": "String",
+      "dimension_name": "Salesperson"
+     }
+    },
+    "y_axis": {
+     "min": 0,
+     "series": [
+      {
+       "color": [
+        "#16A34A"
+       ],
+       "measure": {
+        "aggregation": "sum",
+        "column_name": "won_amount",
+        "data_type": "Decimal",
+        "measure_name": "Confirmed Business"
+       },
+       "type": "bar"
+      },
+      {
+       "color": [
+        "#DC2626"
+       ],
+       "measure": {
+        "aggregation": "sum",
+        "column_name": "lost_amount",
+        "data_type": "Decimal",
+        "measure_name": "Lost Potential Value"
+       },
+       "type": "bar"
+      }
+     ],
+     "stack": false
+    }
+   },
+   "description": "Confirmed agreed value and lost potential value for the selected period; do not add them.",
+   "folder": null,
+   "info": null,
+   "name": "yob-sales-performance-value-by-owner",
+   "query": "yob-sales-performance-performance-view",
+   "sort_order": 9,
+   "title": "Won vs Lost Value by Salesperson",
+   "workbook": "yob-sales-performance"
+  },
+  "yob-sales-performance-win-rate": {
+   "chart_type": "Number",
+   "config": {
+    "filters": {
+     "filters": [
+      {
+       "column": {
+        "column_name": "outcome_date",
+        "type": "column"
+       },
+       "operator": "is_set",
+       "value": null
+      }
+     ],
+     "logical_operator": "And"
+    },
+    "limit": 100,
+    "number_column_options": [
+     {
+      "info": "Won / (Won + Lost) for the selected closed cohort; no closed outcomes is N/A.",
+      "progress": true
+     }
+    ],
+    "number_columns": [
+     {
+      "data_type": "Decimal",
+      "expression": {
+       "expression": "sum(valid_won) / null_if(sum(valid_won) + sum(valid_lost), 0)",
+       "type": "expression"
+      },
+      "format": "percent",
+      "id": "Win Rate",
+      "measure_name": "Win Rate"
+     }
+    ],
+    "number_formats": {
+     "Win Rate": {
+      "decimals": 1,
+      "shorten": false
+     }
+    },
+    "order_by": [],
+    "sparkline": false
+   },
+   "description": "Won / (Won + Lost) for the selected closed cohort; no closed outcomes is N/A.",
+   "folder": null,
+   "info": null,
+   "name": "yob-sales-performance-win-rate",
+   "query": "yob-sales-performance-performance-view",
+   "sort_order": 5,
+   "title": "Win Rate",
+   "workbook": "yob-sales-performance"
+  },
+  "yob-sales-performance-win-rate-by-owner": {
+   "chart_type": "Row",
+   "config": {
+    "filters": {
+     "filters": [
+      {
+       "column": {
+        "column_name": "outcome_date",
+        "type": "column"
+       },
+       "operator": "is_set",
+       "value": null
+      }
+     ],
+     "logical_operator": "And"
+    },
+    "limit": 100,
+    "number_formats": {
+     "Closed Outcomes": {
+      "decimals": 0,
+      "shorten": false
+     },
+     "Lost Deals": {
+      "decimals": 0,
+      "shorten": false
+     },
+     "Win Rate": {
+      "decimals": 1,
+      "shorten": false
+     },
+     "Won Deals": {
+      "decimals": 0,
+      "shorten": false
+     }
+    },
+    "order_by": [
+     {
+      "column": {
+       "column_name": "Closed Outcomes",
+       "type": "column"
+      },
+      "direction": "desc"
+     },
+     {
+      "column": {
+       "column_name": "Salesperson",
+       "type": "column"
+      },
+      "direction": "asc"
+     }
+    ],
+    "tooltip": {
+     "measures": [
+      {
+       "aggregation": "count_distinct",
+       "column_name": "won_id",
+       "data_type": "Integer",
+       "measure_name": "Won Deals"
+      },
+      {
+       "aggregation": "count_distinct",
+       "column_name": "lost_id",
+       "data_type": "Integer",
+       "measure_name": "Lost Deals"
+      },
+      {
+       "aggregation": "count_distinct",
+       "column_name": "closed_id",
+       "data_type": "Integer",
+       "measure_name": "Closed Outcomes"
+      },
+      {
+       "aggregation": "min",
+       "column_name": "deal_owner",
+       "data_type": "String",
+       "measure_name": "Owner ID"
+      }
+     ]
+    },
+    "x_axis": {
+     "dimension": {
+      "column_name": "person_display_label",
+      "data_type": "String",
+      "dimension_name": "Salesperson"
+     }
+    },
+    "y_axis": {
+     "min": 0,
+     "series": [
+      {
+       "measure": {
+        "data_type": "Decimal",
+        "expression": {
+         "expression": "sum(valid_won) / null_if(sum(valid_won) + sum(valid_lost), 0)",
+         "type": "expression"
+        },
+        "format": "percent",
+        "measure_name": "Win Rate"
+       },
+       "type": "bar"
+      }
+     ],
+     "stack": false
+    }
+   },
+   "description": "Won share of valid closed outcomes by current owner, selected period; denominator shown in tooltip.",
+   "folder": null,
+   "info": null,
+   "name": "yob-sales-performance-win-rate-by-owner",
+   "query": "yob-sales-performance-performance-view",
+   "sort_order": 12,
+   "title": "Win Rate by Salesperson",
+   "workbook": "yob-sales-performance"
+  },
+  "yob-sales-performance-won-deals": {
+   "chart_type": "Number",
+   "config": {
+    "filters": {
+     "filters": [
+      {
+       "column": {
+        "column_name": "outcome_date",
+        "type": "column"
+       },
+       "operator": "is_set",
+       "value": null
+      }
+     ],
+     "logical_operator": "And"
+    },
+    "limit": 100,
+    "number_column_options": [
+     {
+      "info": "Distinct current Won deals with a valid closure date in the selected period; includes unknown amounts."
+     }
+    ],
+    "number_columns": [
+     {
+      "aggregation": "count_distinct",
+      "column_name": "won_id",
+      "data_type": "Integer",
+      "id": "Won Deals",
+      "measure_name": "Won Deals"
+     }
+    ],
+    "number_formats": {
+     "Won Deals": {
+      "decimals": 0,
+      "shorten": false
+     }
+    },
+    "order_by": [],
+    "sparkline": false
+   },
+   "description": "Distinct current Won deals with a valid closure date in the selected period; includes unknown amounts.",
+   "folder": null,
+   "info": null,
+   "name": "yob-sales-performance-won-deals",
+   "query": "yob-sales-performance-performance-view",
+   "sort_order": 3,
+   "title": "Won Deals",
+   "workbook": "yob-sales-performance"
+  }
+ },
+ "creation": "2026-12-10 14:47:32.303109",
+ "dashboards": {
+  "yob-sales-performance-sales-performance": {
+   "items": [
+    {
+     "default_operator": "within",
+     "default_value": "current month",
+     "filter_name": "Closure Period",
+     "filter_type": "Date",
+     "icon": "calendar",
+     "layout": {
+      "h": 2,
+      "i": "filter-closure-period",
+      "w": 8,
+      "x": 0,
+      "y": 0
+     },
+     "layouts": {
+      "sm": {
+       "h": 2,
+       "w": 20,
+       "x": 0,
+       "y": 0
+      }
+     },
+     "links": {
+      "yob-sales-performance-average-sales-cycle": "`yob-sales-performance-performance-view`.`outcome_date`",
+      "yob-sales-performance-average-won-value": "`yob-sales-performance-performance-view`.`outcome_date`",
+      "yob-sales-performance-closed-deal-details": "`yob-sales-performance-performance-view`.`outcome_date`",
+      "yob-sales-performance-closed-distribution": "`yob-sales-performance-performance-view`.`outcome_date`",
+      "yob-sales-performance-closed-outcomes": "`yob-sales-performance-performance-view`.`outcome_date`",
+      "yob-sales-performance-confirmed-business": "`yob-sales-performance-performance-view`.`outcome_date`",
+      "yob-sales-performance-lost-deals": "`yob-sales-performance-performance-view`.`outcome_date`",
+      "yob-sales-performance-lost-potential-value": "`yob-sales-performance-performance-view`.`outcome_date`",
+      "yob-sales-performance-monthly-outcomes": "`yob-sales-performance-performance-view`.`outcome_date`",
+      "yob-sales-performance-owner-summary": "`yob-sales-performance-performance-view`.`outcome_date`",
+      "yob-sales-performance-value-by-owner": "`yob-sales-performance-performance-view`.`outcome_date`",
+      "yob-sales-performance-win-rate": "`yob-sales-performance-performance-view`.`outcome_date`",
+      "yob-sales-performance-win-rate-by-owner": "`yob-sales-performance-performance-view`.`outcome_date`",
+      "yob-sales-performance-won-deals": "`yob-sales-performance-performance-view`.`outcome_date`"
+     },
+     "type": "filter"
+    },
+    {
+     "filter_name": "Salesperson",
+     "filter_type": "String",
+     "layout": {
+      "h": 2,
+      "i": "filter-salesperson",
+      "w": 6,
+      "x": 8,
+      "y": 0
+     },
+     "layouts": {
+      "sm": {
+       "h": 2,
+       "w": 20,
+       "x": 0,
+       "y": 2
+      }
+     },
+     "links": {
+      "yob-sales-performance-average-sales-cycle": "`yob-sales-performance-performance-view`.`person_display_label`",
+      "yob-sales-performance-average-won-value": "`yob-sales-performance-performance-view`.`person_display_label`",
+      "yob-sales-performance-closed-deal-details": "`yob-sales-performance-performance-view`.`person_display_label`",
+      "yob-sales-performance-closed-distribution": "`yob-sales-performance-performance-view`.`person_display_label`",
+      "yob-sales-performance-closed-outcomes": "`yob-sales-performance-performance-view`.`person_display_label`",
+      "yob-sales-performance-closure-exception-details": "`yob-sales-performance-performance-view`.`person_display_label`",
+      "yob-sales-performance-closure-exceptions": "`yob-sales-performance-performance-view`.`person_display_label`",
+      "yob-sales-performance-confirmed-business": "`yob-sales-performance-performance-view`.`person_display_label`",
+      "yob-sales-performance-current-active-deals": "`yob-sales-performance-performance-view`.`person_display_label`",
+      "yob-sales-performance-current-active-pipeline": "`yob-sales-performance-performance-view`.`person_display_label`",
+      "yob-sales-performance-current-pipeline-by-owner": "`yob-sales-performance-performance-view`.`person_display_label`",
+      "yob-sales-performance-lost-deals": "`yob-sales-performance-performance-view`.`person_display_label`",
+      "yob-sales-performance-lost-potential-value": "`yob-sales-performance-performance-view`.`person_display_label`",
+      "yob-sales-performance-monthly-outcomes": "`yob-sales-performance-performance-view`.`person_display_label`",
+      "yob-sales-performance-owner-summary": "`yob-sales-performance-performance-view`.`person_display_label`",
+      "yob-sales-performance-value-by-owner": "`yob-sales-performance-performance-view`.`person_display_label`",
+      "yob-sales-performance-win-rate": "`yob-sales-performance-performance-view`.`person_display_label`",
+      "yob-sales-performance-win-rate-by-owner": "`yob-sales-performance-performance-view`.`person_display_label`",
+      "yob-sales-performance-won-deals": "`yob-sales-performance-performance-view`.`person_display_label`"
+     },
+     "type": "filter"
+    },
+    {
+     "filter_name": "Source",
+     "filter_type": "String",
+     "layout": {
+      "h": 2,
+      "i": "filter-source",
+      "w": 6,
+      "x": 14,
+      "y": 0
+     },
+     "layouts": {
+      "sm": {
+       "h": 2,
+       "w": 20,
+       "x": 0,
+       "y": 4
+      }
+     },
+     "links": {
+      "yob-sales-performance-average-sales-cycle": "`yob-sales-performance-performance-view`.`source`",
+      "yob-sales-performance-average-won-value": "`yob-sales-performance-performance-view`.`source`",
+      "yob-sales-performance-closed-deal-details": "`yob-sales-performance-performance-view`.`source`",
+      "yob-sales-performance-closed-distribution": "`yob-sales-performance-performance-view`.`source`",
+      "yob-sales-performance-closed-outcomes": "`yob-sales-performance-performance-view`.`source`",
+      "yob-sales-performance-closure-exception-details": "`yob-sales-performance-performance-view`.`source`",
+      "yob-sales-performance-closure-exceptions": "`yob-sales-performance-performance-view`.`source`",
+      "yob-sales-performance-confirmed-business": "`yob-sales-performance-performance-view`.`source`",
+      "yob-sales-performance-current-active-deals": "`yob-sales-performance-performance-view`.`source`",
+      "yob-sales-performance-current-active-pipeline": "`yob-sales-performance-performance-view`.`source`",
+      "yob-sales-performance-current-pipeline-by-owner": "`yob-sales-performance-performance-view`.`source`",
+      "yob-sales-performance-lost-deals": "`yob-sales-performance-performance-view`.`source`",
+      "yob-sales-performance-lost-potential-value": "`yob-sales-performance-performance-view`.`source`",
+      "yob-sales-performance-monthly-outcomes": "`yob-sales-performance-performance-view`.`source`",
+      "yob-sales-performance-owner-summary": "`yob-sales-performance-performance-view`.`source`",
+      "yob-sales-performance-value-by-owner": "`yob-sales-performance-performance-view`.`source`",
+      "yob-sales-performance-win-rate": "`yob-sales-performance-performance-view`.`source`",
+      "yob-sales-performance-win-rate-by-owner": "`yob-sales-performance-performance-view`.`source`",
+      "yob-sales-performance-won-deals": "`yob-sales-performance-performance-view`.`source`"
+     },
+     "type": "filter"
+    },
+    {
+     "layout": {
+      "h": 3,
+      "i": "section-selected-period",
+      "w": 20,
+      "x": 0,
+      "y": 2
+     },
+     "layouts": {
+      "sm": {
+       "h": 3,
+       "w": 20,
+       "x": 0,
+       "y": 6
+      }
+     },
+     "text": "<h3>Sales outcomes \u2014 selected closure period</h3><p>Current assigned owner; confirmed CRM deals, not invoices or cash.</p>",
+     "type": "text"
+    },
+    {
+     "chart": "yob-sales-performance-confirmed-business",
+     "layout": {
+      "h": 4,
+      "i": "chart-confirmed-business",
+      "w": 5,
+      "x": 0,
+      "y": 5
+     },
+     "layouts": {
+      "sm": {
+       "h": 4,
+       "w": 10,
+       "x": 0,
+       "y": 9
+      }
+     },
+     "reading": "Confirmed Business",
+     "type": "chart"
+    },
+    {
+     "chart": "yob-sales-performance-lost-potential-value",
+     "layout": {
+      "h": 4,
+      "i": "chart-lost-potential-value",
+      "w": 5,
+      "x": 5,
+      "y": 5
+     },
+     "layouts": {
+      "sm": {
+       "h": 4,
+       "w": 10,
+       "x": 10,
+       "y": 9
+      }
+     },
+     "reading": "Lost Potential Value",
+     "type": "chart"
+    },
+    {
+     "chart": "yob-sales-performance-won-deals",
+     "layout": {
+      "h": 4,
+      "i": "chart-won-deals",
+      "w": 5,
+      "x": 10,
+      "y": 5
+     },
+     "layouts": {
+      "sm": {
+       "h": 4,
+       "w": 10,
+       "x": 0,
+       "y": 13
+      }
+     },
+     "reading": "Won Deals",
+     "type": "chart"
+    },
+    {
+     "chart": "yob-sales-performance-lost-deals",
+     "layout": {
+      "h": 4,
+      "i": "chart-lost-deals",
+      "w": 5,
+      "x": 15,
+      "y": 5
+     },
+     "layouts": {
+      "sm": {
+       "h": 4,
+       "w": 10,
+       "x": 10,
+       "y": 13
+      }
+     },
+     "reading": "Lost Deals",
+     "type": "chart"
+    },
+    {
+     "chart": "yob-sales-performance-win-rate",
+     "layout": {
+      "h": 5,
+      "i": "chart-win-rate",
+      "w": 5,
+      "x": 0,
+      "y": 9
+     },
+     "layouts": {
+      "sm": {
+       "h": 5,
+       "w": 10,
+       "x": 0,
+       "y": 17
+      }
+     },
+     "reading": "Win Rate",
+     "type": "chart"
+    },
+    {
+     "chart": "yob-sales-performance-closed-outcomes",
+     "layout": {
+      "h": 5,
+      "i": "chart-closed-outcomes",
+      "w": 5,
+      "x": 5,
+      "y": 9
+     },
+     "layouts": {
+      "sm": {
+       "h": 5,
+       "w": 10,
+       "x": 10,
+       "y": 17
+      }
+     },
+     "reading": "Closed Outcomes",
+     "type": "chart"
+    },
+    {
+     "chart": "yob-sales-performance-average-won-value",
+     "layout": {
+      "h": 5,
+      "i": "chart-average-won-value",
+      "w": 5,
+      "x": 10,
+      "y": 9
+     },
+     "layouts": {
+      "sm": {
+       "h": 5,
+       "w": 10,
+       "x": 0,
+       "y": 22
+      }
+     },
+     "reading": "Average Won Value",
+     "type": "chart"
+    },
+    {
+     "chart": "yob-sales-performance-average-sales-cycle",
+     "layout": {
+      "h": 5,
+      "i": "chart-average-sales-cycle",
+      "w": 5,
+      "x": 15,
+      "y": 9
+     },
+     "layouts": {
+      "sm": {
+       "h": 5,
+       "w": 10,
+       "x": 10,
+       "y": 22
+      }
+     },
+     "reading": "Average Sales Cycle",
+     "type": "chart"
+    },
+    {
+     "layout": {
+      "h": 2,
+      "i": "section-performance",
+      "w": 20,
+      "x": 0,
+      "y": 14
+     },
+     "layouts": {
+      "sm": {
+       "h": 2,
+       "w": 20,
+       "x": 0,
+       "y": 27
+      }
+     },
+     "text": "<h3>Performance analysis</h3>",
+     "type": "text"
+    },
+    {
+     "chart": "yob-sales-performance-value-by-owner",
+     "layout": {
+      "h": 16,
+      "i": "chart-value-by-owner",
+      "w": 12,
+      "x": 0,
+      "y": 16
+     },
+     "layouts": {
+      "sm": {
+       "h": 16,
+       "w": 20,
+       "x": 0,
+       "y": 29
+      }
+     },
+     "type": "chart"
+    },
+    {
+     "chart": "yob-sales-performance-closed-distribution",
+     "layout": {
+      "h": 16,
+      "i": "chart-closed-distribution",
+      "w": 8,
+      "x": 12,
+      "y": 16
+     },
+     "layouts": {
+      "sm": {
+       "h": 16,
+       "w": 20,
+       "x": 0,
+       "y": 45
+      }
+     },
+     "type": "chart"
+    },
+    {
+     "chart": "yob-sales-performance-monthly-outcomes",
+     "layout": {
+      "h": 15,
+      "i": "chart-monthly-outcomes",
+      "w": 10,
+      "x": 0,
+      "y": 32
+     },
+     "layouts": {
+      "sm": {
+       "h": 15,
+       "w": 20,
+       "x": 0,
+       "y": 61
+      }
+     },
+     "type": "chart"
+    },
+    {
+     "chart": "yob-sales-performance-win-rate-by-owner",
+     "layout": {
+      "h": 15,
+      "i": "chart-win-rate-by-owner",
+      "w": 10,
+      "x": 10,
+      "y": 32
+     },
+     "layouts": {
+      "sm": {
+       "h": 15,
+       "w": 20,
+       "x": 0,
+       "y": 76
+      }
+     },
+     "type": "chart"
+    },
+    {
+     "chart": "yob-sales-performance-owner-summary",
+     "layout": {
+      "h": 20,
+      "i": "chart-owner-summary",
+      "w": 20,
+      "x": 0,
+      "y": 47
+     },
+     "layouts": {
+      "sm": {
+       "h": 20,
+       "w": 20,
+       "x": 0,
+       "y": 91
+      }
+     },
+     "type": "chart"
+    },
+    {
+     "layout": {
+      "h": 3,
+      "i": "section-live-pipeline",
+      "w": 20,
+      "x": 0,
+      "y": 67
+     },
+     "layouts": {
+      "sm": {
+       "h": 3,
+       "w": 20,
+       "x": 0,
+       "y": 111
+      }
+     },
+     "text": "<h3>Current active pipeline \u2014 all closure dates</h3><p>Salesperson and Source apply. Closure Period does not apply.</p>",
+     "type": "text"
+    },
+    {
+     "chart": "yob-sales-performance-current-active-pipeline",
+     "layout": {
+      "h": 4,
+      "i": "chart-current-active-pipeline",
+      "w": 10,
+      "x": 0,
+      "y": 70
+     },
+     "layouts": {
+      "sm": {
+       "h": 4,
+       "w": 10,
+       "x": 0,
+       "y": 114
+      }
+     },
+     "reading": "Active Pipeline Value",
+     "type": "chart"
+    },
+    {
+     "chart": "yob-sales-performance-current-active-deals",
+     "layout": {
+      "h": 4,
+      "i": "chart-current-active-deals",
+      "w": 10,
+      "x": 10,
+      "y": 70
+     },
+     "layouts": {
+      "sm": {
+       "h": 4,
+       "w": 10,
+       "x": 10,
+       "y": 114
+      }
+     },
+     "reading": "Active Deals",
+     "type": "chart"
+    },
+    {
+     "chart": "yob-sales-performance-current-pipeline-by-owner",
+     "layout": {
+      "h": 13,
+      "i": "chart-current-pipeline-by-owner",
+      "w": 20,
+      "x": 0,
+      "y": 74
+     },
+     "layouts": {
+      "sm": {
+       "h": 13,
+       "w": 20,
+       "x": 0,
+       "y": 118
+      }
+     },
+     "type": "chart"
+    },
+    {
+     "layout": {
+      "h": 2,
+      "i": "section-deal-details",
+      "w": 20,
+      "x": 0,
+      "y": 87
+     },
+     "layouts": {
+      "sm": {
+       "h": 2,
+       "w": 20,
+       "x": 0,
+       "y": 131
+      }
+     },
+     "text": "<h3>Closed deal details \u2014 selected closure period</h3>",
+     "type": "text"
+    },
+    {
+     "chart": "yob-sales-performance-closed-deal-details",
+     "layout": {
+      "h": 26,
+      "i": "chart-closed-deal-details",
+      "w": 20,
+      "x": 0,
+      "y": 89
+     },
+     "layouts": {
+      "sm": {
+       "h": 26,
+       "w": 20,
+       "x": 0,
+       "y": 133
+      }
+     },
+     "type": "chart"
+    },
+    {
+     "layout": {
+      "h": 3,
+      "i": "section-data-quality",
+      "w": 20,
+      "x": 0,
+      "y": 115
+     },
+     "layouts": {
+      "sm": {
+       "h": 3,
+       "w": 20,
+       "x": 0,
+       "y": 159
+      }
+     },
+     "text": "<h3>Closure data quality \u2014 all dates</h3><p>Includes closed records with unknown or invalid event dates. Counts are distinct deals.</p>",
+     "type": "text"
+    },
+    {
+     "chart": "yob-sales-performance-closure-exceptions",
+     "layout": {
+      "h": 4,
+      "i": "chart-closure-exceptions",
+      "w": 20,
+      "x": 0,
+      "y": 118
+     },
+     "layouts": {
+      "sm": {
+       "h": 4,
+       "w": 20,
+       "x": 0,
+       "y": 162
+      }
+     },
+     "reading": "Closure Data Exceptions",
+     "type": "chart"
+    },
+    {
+     "chart": "yob-sales-performance-closure-exception-details",
+     "layout": {
+      "h": 18,
+      "i": "chart-closure-exception-details",
+      "w": 20,
+      "x": 0,
+      "y": 122
+     },
+     "layouts": {
+      "sm": {
+       "h": 18,
+       "w": 20,
+       "x": 0,
+       "y": 166
+      }
+     },
+     "type": "chart"
+    }
+   ],
+   "name": "yob-sales-performance-sales-performance",
+   "title": "Sales Performance",
+   "vertical_compact_layout": 1,
+   "visible_to_roles": [
+    {
+     "role": "CRM Business Owner"
+    },
+    {
+     "role": "Sales Manager"
+    },
+    {
+     "role": "Sales User"
+    }
+   ],
+   "workbook": "yob-sales-performance"
+  }
+ },
+ "docstatus": 0,
+ "doctype": "Insights Workbook",
+ "folders": [],
+ "idx": 0,
+ "is_standard": 1,
+ "modified": "2026-12-12 19:44:11.626094",
+ "modified_by": "Administrator",
+ "module": "YOB CRM Dashboard",
+ "name": "yob-sales-performance",
+ "owner": "Administrator",
+ "queries": {
+  "yob-sales-performance-deal-context": {
+   "folder": null,
+   "is_builder_query": 1,
+   "is_native_query": 0,
+   "is_script_query": 0,
+   "name": "yob-sales-performance-deal-context",
+   "operations": [
+    {
+     "table": {
+      "data_source": "Site DB",
+      "table_name": "tabCRM Deal",
+      "type": "table"
+     },
+     "type": "source"
+    },
+    {
+     "column_names": [
+      "name",
+      "organization",
+      "creation",
+      "status",
+      "deal_owner",
+      "source",
+      "currency",
+      "closed_date",
+      "expected_deal_value",
+      "deal_value",
+      "lost_reason"
+     ],
+     "type": "select"
+    },
+    {
+     "column": {
+      "column_name": "name",
+      "type": "column"
+     },
+     "new_name": "deal_id",
+     "type": "rename"
+    },
+    {
+     "column": {
+      "column_name": "creation",
+      "type": "column"
+     },
+     "new_name": "created_at",
+     "type": "rename"
+    },
+    {
+     "join_condition": {
+      "left_column": {
+       "column_name": "status",
+       "type": "column"
+      },
+      "right_column": {
+       "column_name": "name",
+       "type": "column"
+      }
+     },
+     "join_type": "left",
+     "select_columns": [
+      {
+       "column_name": "type",
+       "type": "column"
+      }
+     ],
+     "table": {
+      "data_source": "Site DB",
+      "table_name": "tabCRM Deal Status",
+      "type": "table"
+     },
+     "type": "join"
+    },
+    {
+     "column": {
+      "column_name": "type",
+      "type": "column"
+     },
+     "new_name": "status_type",
+     "type": "rename"
+    },
+    {
+     "column_names": [
+      "deal_id",
+      "organization",
+      "created_at",
+      "status",
+      "deal_owner",
+      "source",
+      "currency",
+      "closed_date",
+      "expected_deal_value",
+      "deal_value",
+      "lost_reason",
+      "status_type"
+     ],
+     "type": "select"
+    },
+    {
+     "join_condition": {
+      "left_column": {
+       "column_name": "deal_owner",
+       "type": "column"
+      },
+      "right_column": {
+       "column_name": "name",
+       "type": "column"
+      }
+     },
+     "join_type": "left",
+     "select_columns": [
+      {
+       "column_name": "full_name",
+       "type": "column"
+      }
+     ],
+     "table": {
+      "data_source": "Site DB",
+      "table_name": "tabUser",
+      "type": "table"
+     },
+     "type": "join"
+    },
+    {
+     "data_type": "Integer",
+     "expression": {
+      "expression": "if_else(is_not_set(deal_owner) | (deal_owner == '') | is_not_set(name), 1, 0)",
+      "type": "expression"
+     },
+     "new_name": "missing_owner",
+     "type": "mutate"
+    },
+    {
+     "data_type": "String",
+     "expression": {
+      "expression": "coalesce(null_if(full_name, ''), null_if(deal_owner, ''), 'Unassigned')",
+      "type": "expression"
+     },
+     "new_name": "salesperson",
+     "type": "mutate"
+    },
+    {
+     "data_type": "String",
+     "expression": {
+      "expression": "coalesce(null_if(deal_owner, ''), 'Unassigned')",
+      "type": "expression"
+     },
+     "new_name": "deal_owner",
+     "type": "mutate"
+    },
+    {
+     "data_type": "String",
+     "expression": {
+      "expression": "coalesce(null_if(source, ''), 'Unknown')",
+      "type": "expression"
+     },
+     "new_name": "source",
+     "type": "mutate"
+    },
+    {
+     "data_type": "String",
+     "expression": {
+      "expression": "coalesce(null_if(organization, ''), 'Not recorded')",
+      "type": "expression"
+     },
+     "new_name": "organization",
+     "type": "mutate"
+    },
+    {
+     "data_type": "String",
+     "expression": {
+      "expression": "coalesce(null_if(lost_reason, ''), 'Not recorded')",
+      "type": "expression"
+     },
+     "new_name": "lost_reason",
+     "type": "mutate"
+    },
+    {
+     "data_type": "String",
+     "expression": {
+      "expression": "coalesce(status_type, 'Unknown')",
+      "type": "expression"
+     },
+     "new_name": "status_type",
+     "type": "mutate"
+    },
+    {
+     "data_type": "Integer",
+     "expression": {
+      "expression": "if_else(is_in(status_type, 'Open', 'Ongoing'), 1, 0)",
+      "type": "expression"
+     },
+     "new_name": "is_active",
+     "type": "mutate"
+    },
+    {
+     "data_type": "Integer",
+     "expression": {
+      "expression": "if_else(status_type == 'Won', 1, 0)",
+      "type": "expression"
+     },
+     "new_name": "is_won",
+     "type": "mutate"
+    },
+    {
+     "data_type": "Integer",
+     "expression": {
+      "expression": "if_else(status_type == 'Lost', 1, 0)",
+      "type": "expression"
+     },
+     "new_name": "is_lost",
+     "type": "mutate"
+    },
+    {
+     "data_type": "Integer",
+     "expression": {
+      "expression": "if_else(is_not_set(currency) | (currency != 'INR'), 1, 0)",
+      "type": "expression"
+     },
+     "new_name": "invalid_currency",
+     "type": "mutate"
+    },
+    {
+     "column_names": [
+      "deal_id",
+      "organization",
+      "created_at",
+      "status",
+      "deal_owner",
+      "source",
+      "currency",
+      "closed_date",
+      "expected_deal_value",
+      "deal_value",
+      "lost_reason",
+      "status_type",
+      "salesperson",
+      "missing_owner",
+      "is_active",
+      "is_won",
+      "is_lost",
+      "invalid_currency"
+     ],
+     "type": "select"
+    }
+   ],
+   "sort_order": 1,
+   "title": "Deal Context - Status and Owner",
+   "use_live_connection": 0,
+   "workbook": "yob-sales-performance"
+  },
+  "yob-sales-performance-lost-history": {
+   "folder": null,
+   "is_builder_query": 1,
+   "is_native_query": 0,
+   "is_script_query": 0,
+   "name": "yob-sales-performance-lost-history",
+   "operations": [
+    {
+     "table": {
+      "data_source": "Site DB",
+      "table_name": "tabCRM Status Change Log",
+      "type": "table"
+     },
+     "type": "source"
+    },
+    {
+     "column_names": [
+      "parent",
+      "parenttype",
+      "parentfield",
+      "from",
+      "from_date",
+      "to_date",
+      "idx",
+      "name"
+     ],
+     "type": "select"
+    },
+    {
+     "filters": [
+      {
+       "column": {
+        "column_name": "parenttype",
+        "type": "column"
+       },
+       "operator": "=",
+       "value": "CRM Deal"
+      },
+      {
+       "column": {
+        "column_name": "parentfield",
+        "type": "column"
+       },
+       "operator": "=",
+       "value": "status_change_log"
+      },
+      {
+       "column": {
+        "column_name": "to_date",
+        "type": "column"
+       },
+       "operator": "is_not_set",
+       "value": null
+      },
+      {
+       "column": {
+        "column_name": "from_date",
+        "type": "column"
+       },
+       "operator": "is_set",
+       "value": null
+      }
+     ],
+     "logical_operator": "And",
+     "type": "filter_group"
+    },
+    {
+     "join_condition": {
+      "left_column": {
+       "column_name": "parent",
+       "type": "column"
+      },
+      "right_column": {
+       "column_name": "deal_id",
+       "type": "column"
+      }
+     },
+     "join_type": "inner",
+     "select_columns": [
+      {
+       "column_name": "status",
+       "type": "column"
+      },
+      {
+       "column_name": "created_at",
+       "type": "column"
+      },
+      {
+       "column_name": "is_lost",
+       "type": "column"
+      }
+     ],
+     "table": {
+      "query_name": "yob-sales-performance-deal-context",
+      "type": "query",
+      "workbook": "yob-sales-performance"
+     },
+     "type": "join"
+    },
+    {
+     "filters": [
+      {
+       "column": {
+        "column_name": "is_lost",
+        "type": "column"
+       },
+       "operator": "=",
+       "value": 1
+      },
+      {
+       "expression": {
+        "expression": "(q['from'] == status) & (from_date >= created_at) & (from_date <= now())",
+        "type": "expression"
+       }
+      }
+     ],
+     "logical_operator": "And",
+     "type": "filter_group"
+    },
+    {
+     "data_type": "Integer",
+     "expression": {
+      "expression": "is_first_row(group_by=parent, order_by=[desc(idx), desc(from_date), desc(name)])",
+      "type": "expression"
+     },
+     "new_name": "latest_interval",
+     "type": "mutate"
+    },
+    {
+     "filters": [
+      {
+       "column": {
+        "column_name": "latest_interval",
+        "type": "column"
+       },
+       "operator": "=",
+       "value": 1
+      }
+     ],
+     "logical_operator": "And",
+     "type": "filter_group"
+    },
+    {
+     "column": {
+      "column_name": "parent",
+      "type": "column"
+     },
+     "new_name": "lost_deal_id",
+     "type": "rename"
+    },
+    {
+     "column": {
+      "column_name": "from_date",
+      "type": "column"
+     },
+     "new_name": "lost_entered_at",
+     "type": "rename"
+    },
+    {
+     "column_names": [
+      "lost_deal_id",
+      "lost_entered_at"
+     ],
+     "type": "select"
+    }
+   ],
+   "sort_order": 2,
+   "title": "Current Lost Stage History",
+   "use_live_connection": 0,
+   "workbook": "yob-sales-performance"
+  },
+  "yob-sales-performance-owner-name-counts": {
+   "folder": null,
+   "is_builder_query": 1,
+   "is_native_query": 0,
+   "is_script_query": 0,
+   "name": "yob-sales-performance-owner-name-counts",
+   "operations": [
+    {
+     "table": {
+      "query_name": "yob-sales-performance-deal-context",
+      "type": "query",
+      "workbook": "yob-sales-performance"
+     },
+     "type": "source"
+    },
+    {
+     "column_names": [
+      "deal_owner",
+      "salesperson"
+     ],
+     "type": "select"
+    },
+    {
+     "dimensions": [
+      {
+       "column_name": "salesperson",
+       "data_type": "String",
+       "dimension_name": "display_name_key"
+      }
+     ],
+     "measures": [
+      {
+       "aggregation": "count_distinct",
+       "column_name": "deal_owner",
+       "data_type": "Integer",
+       "measure_name": "display_name_id_count"
+      }
+     ],
+     "type": "summarize"
+    },
+    {
+     "column_names": [
+      "display_name_key",
+      "display_name_id_count"
+     ],
+     "type": "select"
+    }
+   ],
+   "sort_order": 4,
+   "title": "Salesperson Labels - Name Counts",
+   "use_live_connection": 0,
+   "workbook": "yob-sales-performance"
+  },
+  "yob-sales-performance-performance-view": {
+   "folder": null,
+   "is_builder_query": 1,
+   "is_native_query": 0,
+   "is_script_query": 0,
+   "name": "yob-sales-performance-performance-view",
+   "operations": [
+    {
+     "table": {
+      "query_name": "yob-sales-performance-q-deals",
+      "type": "query",
+      "workbook": "yob-sales-performance"
+     },
+     "type": "source"
+    },
+    {
+     "join_condition": {
+      "left_column": {
+       "column_name": "salesperson",
+       "type": "column"
+      },
+      "right_column": {
+       "column_name": "display_name_key",
+       "type": "column"
+      }
+     },
+     "join_type": "left",
+     "select_columns": [
+      {
+       "column_name": "display_name_id_count",
+       "type": "column"
+      }
+     ],
+     "table": {
+      "query_name": "yob-sales-performance-owner-name-counts",
+      "type": "query",
+      "workbook": "yob-sales-performance"
+     },
+     "type": "join"
+    },
+    {
+     "data_type": "String",
+     "expression": {
+      "expression": "if_else(coalesce(display_name_id_count, 1) > 1, concat(salesperson, ' [ID: ', deal_owner, ']'), salesperson)",
+      "type": "expression"
+     },
+     "new_name": "person_display_label",
+     "type": "mutate"
+    },
+    {
+     "column_names": [
+      "deal_id",
+      "organization",
+      "created_at",
+      "status",
+      "deal_owner",
+      "source",
+      "currency",
+      "closed_date",
+      "expected_deal_value",
+      "deal_value",
+      "lost_reason",
+      "status_type",
+      "salesperson",
+      "missing_owner",
+      "is_active",
+      "is_won",
+      "is_lost",
+      "invalid_currency",
+      "lost_entered_at",
+      "lost_date",
+      "expected_value",
+      "confirmed_value",
+      "valid_won",
+      "valid_lost",
+      "outcome_date",
+      "won_id",
+      "lost_id",
+      "closed_id",
+      "won_amount",
+      "lost_amount",
+      "won_cycle_days",
+      "invalid_event_date",
+      "invalid_outcome_value",
+      "is_closed_exception",
+      "closure_issues",
+      "person_display_label"
+     ],
+     "type": "select"
+    }
+   ],
+   "sort_order": 5,
+   "title": "Sales Performance - Chart View",
+   "use_live_connection": 0,
+   "workbook": "yob-sales-performance"
+  },
+  "yob-sales-performance-q-deals": {
+   "folder": null,
+   "is_builder_query": 1,
+   "is_native_query": 0,
+   "is_script_query": 0,
+   "name": "yob-sales-performance-q-deals",
+   "operations": [
+    {
+     "table": {
+      "query_name": "yob-sales-performance-deal-context",
+      "type": "query",
+      "workbook": "yob-sales-performance"
+     },
+     "type": "source"
+    },
+    {
+     "join_condition": {
+      "left_column": {
+       "column_name": "deal_id",
+       "type": "column"
+      },
+      "right_column": {
+       "column_name": "lost_deal_id",
+       "type": "column"
+      }
+     },
+     "join_type": "left",
+     "select_columns": [
+      {
+       "column_name": "lost_entered_at",
+       "type": "column"
+      }
+     ],
+     "table": {
+      "query_name": "yob-sales-performance-lost-history",
+      "type": "query",
+      "workbook": "yob-sales-performance"
+     },
+     "type": "join"
+    },
+    {
+     "data_type": "Date",
+     "expression": {
+      "expression": "case(is_lost == 1, lost_entered_at.cast('date'))",
+      "type": "expression"
+     },
+     "new_name": "lost_date",
+     "type": "mutate"
+    },
+    {
+     "data_type": "Decimal",
+     "expression": {
+      "expression": "case((currency == 'INR') & (expected_deal_value > 0), expected_deal_value)",
+      "type": "expression"
+     },
+     "new_name": "expected_value",
+     "type": "mutate"
+    },
+    {
+     "data_type": "Decimal",
+     "expression": {
+      "expression": "case((is_won == 1) & (currency == 'INR') & (deal_value > 0), deal_value)",
+      "type": "expression"
+     },
+     "new_name": "confirmed_value",
+     "type": "mutate"
+    },
+    {
+     "data_type": "Integer",
+     "expression": {
+      "expression": "if_else((is_won == 1) & is_set(created_at) & (created_at <= now()) & is_set(closed_date) & (closed_date >= created_at.cast('date')) & (closed_date <= now().cast('date')), 1, 0)",
+      "type": "expression"
+     },
+     "new_name": "valid_won",
+     "type": "mutate"
+    },
+    {
+     "data_type": "Integer",
+     "expression": {
+      "expression": "if_else((is_lost == 1) & is_set(lost_date), 1, 0)",
+      "type": "expression"
+     },
+     "new_name": "valid_lost",
+     "type": "mutate"
+    },
+    {
+     "data_type": "Date",
+     "expression": {
+      "expression": "case(valid_won == 1, closed_date, valid_lost == 1, lost_date)",
+      "type": "expression"
+     },
+     "new_name": "outcome_date",
+     "type": "mutate"
+    },
+    {
+     "data_type": "String",
+     "expression": {
+      "expression": "case(valid_won == 1, deal_id)",
+      "type": "expression"
+     },
+     "new_name": "won_id",
+     "type": "mutate"
+    },
+    {
+     "data_type": "String",
+     "expression": {
+      "expression": "case(valid_lost == 1, deal_id)",
+      "type": "expression"
+     },
+     "new_name": "lost_id",
+     "type": "mutate"
+    },
+    {
+     "data_type": "String",
+     "expression": {
+      "expression": "case((valid_won == 1) | (valid_lost == 1), deal_id)",
+      "type": "expression"
+     },
+     "new_name": "closed_id",
+     "type": "mutate"
+    },
+    {
+     "data_type": "Decimal",
+     "expression": {
+      "expression": "case(valid_won == 1, confirmed_value)",
+      "type": "expression"
+     },
+     "new_name": "won_amount",
+     "type": "mutate"
+    },
+    {
+     "data_type": "Decimal",
+     "expression": {
+      "expression": "case(valid_lost == 1, expected_value)",
+      "type": "expression"
+     },
+     "new_name": "lost_amount",
+     "type": "mutate"
+    },
+    {
+     "data_type": "Integer",
+     "expression": {
+      "expression": "case(valid_won == 1, date_diff(closed_date, created_at.cast('date'), 'day'))",
+      "type": "expression"
+     },
+     "new_name": "won_cycle_days",
+     "type": "mutate"
+    },
+    {
+     "data_type": "Integer",
+     "expression": {
+      "expression": "if_else(((is_won == 1) | (is_lost == 1)) & is_not_set(outcome_date), 1, 0)",
+      "type": "expression"
+     },
+     "new_name": "invalid_event_date",
+     "type": "mutate"
+    },
+    {
+     "data_type": "Integer",
+     "expression": {
+      "expression": "if_else(((is_won == 1) & is_not_set(confirmed_value)) | ((is_lost == 1) & is_not_set(expected_value)), 1, 0)",
+      "type": "expression"
+     },
+     "new_name": "invalid_outcome_value",
+     "type": "mutate"
+    },
+    {
+     "data_type": "Integer",
+     "expression": {
+      "expression": "if_else(((is_won == 1) | (is_lost == 1)) & ((invalid_event_date == 1) | (invalid_outcome_value == 1) | (missing_owner == 1)), 1, 0)",
+      "type": "expression"
+     },
+     "new_name": "is_closed_exception",
+     "type": "mutate"
+    },
+    {
+     "data_type": "String",
+     "expression": {
+      "expression": "concat(if_else(invalid_event_date == 1, 'Missing/invalid outcome date; ', ''), if_else(invalid_outcome_value == 1, 'Missing/invalid outcome amount; ', ''), if_else(missing_owner == 1, 'Missing/invalid owner; ', ''), if_else(invalid_currency == 1, 'Missing/non-INR currency; ', ''))",
+      "type": "expression"
+     },
+     "new_name": "closure_issues",
+     "type": "mutate"
+    },
+    {
+     "column_names": [
+      "deal_id",
+      "organization",
+      "created_at",
+      "status",
+      "deal_owner",
+      "source",
+      "currency",
+      "closed_date",
+      "expected_deal_value",
+      "deal_value",
+      "lost_reason",
+      "status_type",
+      "salesperson",
+      "missing_owner",
+      "is_active",
+      "is_won",
+      "is_lost",
+      "invalid_currency",
+      "lost_entered_at",
+      "lost_date",
+      "expected_value",
+      "confirmed_value",
+      "valid_won",
+      "valid_lost",
+      "outcome_date",
+      "won_id",
+      "lost_id",
+      "closed_id",
+      "won_amount",
+      "lost_amount",
+      "won_cycle_days",
+      "invalid_event_date",
+      "invalid_outcome_value",
+      "is_closed_exception",
+      "closure_issues"
+     ],
+     "type": "select"
+    }
+   ],
+   "sort_order": 3,
+   "title": "Q_DEALS - Sales Performance",
+   "use_live_connection": 0,
+   "workbook": "yob-sales-performance"
+  }
+ },
+ "title": "Sales Performance"
+}

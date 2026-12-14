@@ -1,0 +1,51 @@
+{
+ "custom_fields": [
+  {
+   "allow_on_submit": 0,
+   "default": null,
+   "depends_on": null,
+   "dt": "Quotation",
+   "fieldname": "custom_analytics",
+   "fieldtype": "Section Break",
+   "hidden": 0,
+   "idx": 1,
+   "insert_after": "more_info_tab",
+   "is_system_generated": 0,
+   "label": "Analytics",
+   "module": "YOB CRM Dashboard",
+   "name": "Quotation-custom_analytics",
+   "permlevel": 0,
+   "read_only": 0,
+   "reqd": 0
+  },
+  {
+   "allow_on_submit": 1,
+   "default": null,
+   "depends_on": null,
+   "dt": "Quotation",
+   "fieldname": "custom_pending_reason",
+   "fieldtype": "Select",
+   "hidden": 0,
+   "idx": 2,
+   "insert_after": "custom_analytics",
+   "is_system_generated": 0,
+   "label": "Pending Reason",
+   "mandatory_depends_on": null,
+   "module": "YOB CRM Dashboard",
+   "name": "Quotation-custom_pending_reason",
+   "options": "\nAwaiting approval\nPrice\nTechnical clarification\nBudget\nCompetitor\nNo response\nOther",
+   "permlevel": 0,
+   "read_only": 0,
+   "read_only_depends_on": null,
+   "remember_last_selected_value": 0,
+   "reqd": 0,
+   "set_only_once": 0,
+   "sort_options": 0
+  }
+ ],
+ "custom_perms": [],
+ "doctype": "Quotation",
+ "links": [],
+ "property_setters": [],
+ "sync_on_migrate": 1
+}

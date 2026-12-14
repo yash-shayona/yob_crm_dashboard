@@ -1,0 +1,35 @@
+{
+    "sources": [
+        "Website",
+        "Exhibition",
+        "Reference",
+        "Existing Customer",
+        "Advertisement",
+        "Cold Calling",
+        "Email",
+        "Supplier Reference"
+    ],
+    "industries": [
+        "Manufacturing",
+        "Construction",
+        "Building Materials",
+        "Real Estate",
+        "Retail & Wholesale"
+    ],
+    "territory_root": "YOB Demo India",
+    "territories": [
+        "West India",
+        "North India",
+        "South India",
+        "East India",
+        "Central India"
+    ],
+    "lost_reasons": [
+        "Pricing",
+        "Competition",
+        "Budget Constraints",
+        "Missing Features",
+        "Long Sales Cycle",
+        "Unresponsive Prospect"
+    ]
+}

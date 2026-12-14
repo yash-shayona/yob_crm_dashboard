@@ -1,0 +1,3782 @@
+{
+  "creation": "2026-12-12 15:47:37.632298",
+  "docstatus": 0,
+  "doctype": "Insights Workbook",
+  "idx": 0,
+  "is_standard": 1,
+  "modified": "2026-12-12 19:44:11.626094",
+  "modified_by": "Administrator",
+  "module": "YOB CRM Dashboard",
+  "name": "yob-lead-source",
+  "owner": "Administrator",
+  "title": "Lead Source",
+  "queries": {
+    "yob-lead-source-name-counts": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-lead-source-name-counts",
+      "operations": [
+        {
+          "type": "source",
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabUser",
+            "type": "table"
+          }
+        },
+        {
+          "type": "select",
+          "column_names": [
+            "name",
+            "full_name"
+          ]
+        },
+        {
+          "type": "summarize",
+          "dimensions": [
+            {
+              "column_name": "full_name",
+              "dimension_name": "display_key",
+              "data_type": "String"
+            }
+          ],
+          "measures": [
+            {
+              "column_name": "name",
+              "aggregation": "count_distinct",
+              "data_type": "Integer",
+              "measure_name": "name_count"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "column_names": [
+            "display_key",
+            "name_count"
+          ]
+        }
+      ],
+      "sort_order": 1,
+      "title": "User Display Name Counts",
+      "use_live_connection": 1,
+      "workbook": "yob-lead-source"
+    },
+    "yob-lead-source-user-labels": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-lead-source-user-labels",
+      "operations": [
+        {
+          "type": "source",
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabUser",
+            "type": "table"
+          }
+        },
+        {
+          "type": "select",
+          "column_names": [
+            "name",
+            "full_name"
+          ]
+        },
+        {
+          "type": "rename",
+          "column": {
+            "column_name": "name",
+            "type": "column"
+          },
+          "new_name": "user_id"
+        },
+        {
+          "type": "join",
+          "table": {
+            "query_name": "yob-lead-source-name-counts",
+            "type": "query",
+            "workbook": "yob-lead-source"
+          },
+          "join_type": "left",
+          "join_condition": {
+            "left_column": {
+              "column_name": "full_name",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "display_key",
+              "type": "column"
+            }
+          },
+          "select_columns": [
+            {
+              "column_name": "name_count",
+              "type": "column"
+            }
+          ]
+        },
+        {
+          "type": "mutate",
+          "new_name": "user_label",
+          "expression": {
+            "type": "expression",
+            "expression": "case(is_not_set(full_name) | (full_name == ''), user_id, coalesce(name_count, 1) > 1, concat(full_name, ' [', user_id, ']'), full_name)"
+          },
+          "data_type": "String"
+        },
+        {
+          "type": "mutate",
+          "new_name": "user_exists",
+          "expression": {
+            "type": "expression",
+            "expression": "literal(1)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "select",
+          "column_names": [
+            "user_id",
+            "user_label",
+            "user_exists"
+          ]
+        }
+      ],
+      "sort_order": 2,
+      "title": "User Display Labels",
+      "use_live_connection": 1,
+      "workbook": "yob-lead-source"
+    },
+    "yob-lead-source-deal-context": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-lead-source-deal-context",
+      "operations": [
+        {
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabCRM Deal",
+            "type": "table"
+          },
+          "type": "source"
+        },
+        {
+          "column_names": [
+            "name",
+            "lead",
+            "organization",
+            "creation",
+            "status",
+            "deal_owner",
+            "source",
+            "industry",
+            "currency",
+            "closed_date",
+            "expected_deal_value",
+            "deal_value"
+          ],
+          "type": "select"
+        },
+        {
+          "column": {
+            "column_name": "name",
+            "type": "column"
+          },
+          "new_name": "deal_id",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "lead",
+            "type": "column"
+          },
+          "new_name": "lead_id",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "creation",
+            "type": "column"
+          },
+          "new_name": "created_at",
+          "type": "rename"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "status",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "name",
+              "type": "column"
+            }
+          },
+          "join_type": "left",
+          "select_columns": [
+            {
+              "column_name": "type",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabCRM Deal Status",
+            "type": "table"
+          },
+          "type": "join"
+        },
+        {
+          "column": {
+            "column_name": "type",
+            "type": "column"
+          },
+          "new_name": "status_type",
+          "type": "rename"
+        },
+        {
+          "column_names": [
+            "deal_id",
+            "lead_id",
+            "organization",
+            "created_at",
+            "status",
+            "status_type",
+            "deal_owner",
+            "source",
+            "industry",
+            "currency",
+            "closed_date",
+            "expected_deal_value",
+            "deal_value"
+          ],
+          "type": "select"
+        },
+        {
+          "type": "join",
+          "table": {
+            "type": "query",
+            "query_name": "yob-lead-source-user-labels",
+            "workbook": "yob-lead-source"
+          },
+          "join_type": "left",
+          "join_condition": {
+            "left_column": {
+              "type": "column",
+              "column_name": "deal_owner"
+            },
+            "right_column": {
+              "type": "column",
+              "column_name": "user_id"
+            }
+          },
+          "select_columns": [
+            {
+              "type": "column",
+              "column_name": "user_label"
+            }
+          ]
+        },
+        {
+          "type": "mutate",
+          "new_name": "owner_label",
+          "data_type": "String",
+          "expression": {
+            "type": "expression",
+            "expression": "coalesce(null_if(user_label, ''), null_if(deal_owner, ''), 'Unassigned')"
+          }
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(null_if(deal_owner, ''), 'Unassigned')",
+            "type": "expression"
+          },
+          "new_name": "deal_owner",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(null_if(organization, ''), 'Not recorded')",
+            "type": "expression"
+          },
+          "new_name": "organization",
+          "type": "mutate"
+        },
+        {
+          "type": "mutate",
+          "new_name": "deal_source_raw",
+          "data_type": "String",
+          "expression": {
+            "type": "expression",
+            "expression": "source"
+          }
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(null_if(source, ''), 'Unknown')",
+            "type": "expression"
+          },
+          "new_name": "source",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(null_if(industry, ''), 'Unknown')",
+            "type": "expression"
+          },
+          "new_name": "industry",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(status_type, 'Unknown')",
+            "type": "expression"
+          },
+          "new_name": "status_type",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "if_else(status_type == 'Won', 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "is_won",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "if_else(status_type == 'Lost', 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "is_lost",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "if_else(is_set(created_at) & (created_at <= now()), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "valid_created",
+          "type": "mutate"
+        },
+        {
+          "column_names": [
+            "deal_id",
+            "lead_id",
+            "organization",
+            "created_at",
+            "status",
+            "status_type",
+            "deal_owner",
+            "owner_label",
+            "source",
+            "industry",
+            "currency",
+            "closed_date",
+            "expected_deal_value",
+            "deal_value",
+            "is_won",
+            "is_lost",
+            "valid_created",
+            "deal_source_raw"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 3,
+      "title": "Deal Context - one CRM Deal",
+      "use_live_connection": 1,
+      "workbook": "yob-lead-source"
+    },
+    "yob-lead-source-lead-links": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-lead-source-lead-links",
+      "operations": [
+        {
+          "table": {
+            "query_name": "yob-lead-source-deal-context",
+            "type": "query",
+            "workbook": "yob-lead-source"
+          },
+          "type": "source"
+        },
+        {
+          "filters": [
+            {
+              "column": {
+                "column_name": "lead_id",
+                "type": "column"
+              },
+              "operator": "is_set",
+              "value": null
+            },
+            {
+              "column": {
+                "column_name": "lead_id",
+                "type": "column"
+              },
+              "operator": "!=",
+              "value": ""
+            }
+          ],
+          "logical_operator": "And",
+          "type": "filter_group"
+        },
+        {
+          "column": {
+            "column_name": "lead_id",
+            "type": "column"
+          },
+          "new_name": "linked_lead_id",
+          "type": "rename"
+        },
+        {
+          "dimensions": [
+            {
+              "column_name": "linked_lead_id",
+              "data_type": "String",
+              "dimension_name": "linked_lead_id"
+            }
+          ],
+          "measures": [
+            {
+              "aggregation": "count_distinct",
+              "column_name": "deal_id",
+              "data_type": "Integer",
+              "measure_name": "linked_deals"
+            },
+            {
+              "aggregation": "min",
+              "column_name": "created_at",
+              "data_type": "Datetime",
+              "measure_name": "first_deal_at"
+            }
+          ],
+          "type": "summarize"
+        },
+        {
+          "column_names": [
+            "linked_lead_id",
+            "linked_deals",
+            "first_deal_at"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 4,
+      "title": "Visible linked deals per lead",
+      "use_live_connection": 1,
+      "workbook": "yob-lead-source"
+    },
+    "yob-lead-source-q-leads": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-lead-source-q-leads",
+      "operations": [
+        {
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabCRM Lead",
+            "type": "table"
+          },
+          "type": "source"
+        },
+        {
+          "column_names": [
+            "name",
+            "organization",
+            "creation",
+            "lead_owner",
+            "source",
+            "industry",
+            "converted"
+          ],
+          "type": "select"
+        },
+        {
+          "column": {
+            "column_name": "name",
+            "type": "column"
+          },
+          "new_name": "lead_id",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "creation",
+            "type": "column"
+          },
+          "new_name": "lead_created_at",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "converted",
+            "type": "column"
+          },
+          "new_name": "native_converted",
+          "type": "rename"
+        },
+        {
+          "type": "join",
+          "table": {
+            "type": "query",
+            "query_name": "yob-lead-source-user-labels",
+            "workbook": "yob-lead-source"
+          },
+          "join_type": "left",
+          "join_condition": {
+            "left_column": {
+              "type": "column",
+              "column_name": "lead_owner"
+            },
+            "right_column": {
+              "type": "column",
+              "column_name": "user_id"
+            }
+          },
+          "select_columns": [
+            {
+              "type": "column",
+              "column_name": "user_label"
+            }
+          ]
+        },
+        {
+          "type": "mutate",
+          "new_name": "owner_label",
+          "data_type": "String",
+          "expression": {
+            "type": "expression",
+            "expression": "coalesce(null_if(user_label, ''), null_if(lead_owner, ''), 'Unassigned')"
+          }
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(null_if(lead_owner, ''), 'Unassigned')",
+            "type": "expression"
+          },
+          "new_name": "lead_owner",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(null_if(organization, ''), 'Not recorded')",
+            "type": "expression"
+          },
+          "new_name": "organization",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(null_if(source, ''), 'Unknown')",
+            "type": "expression"
+          },
+          "new_name": "source",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(null_if(industry, ''), 'Unknown')",
+            "type": "expression"
+          },
+          "new_name": "industry",
+          "type": "mutate"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "lead_id",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "linked_lead_id",
+              "type": "column"
+            }
+          },
+          "join_type": "left",
+          "select_columns": [
+            {
+              "column_name": "linked_deals",
+              "type": "column"
+            },
+            {
+              "column_name": "first_deal_at",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "query_name": "yob-lead-source-lead-links",
+            "type": "query",
+            "workbook": "yob-lead-source"
+          },
+          "type": "join"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "coalesce(linked_deals, 0)",
+            "type": "expression"
+          },
+          "new_name": "linked_deals",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "coalesce(native_converted, 0)",
+            "type": "expression"
+          },
+          "new_name": "native_converted",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "if_else((native_converted == 1) | (linked_deals > 0), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "is_converted",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(is_converted == 1, lead_id)",
+            "type": "expression"
+          },
+          "new_name": "converted_id",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(is_converted == 0, lead_id)",
+            "type": "expression"
+          },
+          "new_name": "unconverted_id",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "if_else(is_converted == 1, 'Converted', 'Unconverted')",
+            "type": "expression"
+          },
+          "new_name": "conversion_state",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case((native_converted == 1) & (linked_deals == 0), 'Flag only / no visible link', (native_converted != 1) & (linked_deals > 0), 'Link only / flag unset', 'Consistent')",
+            "type": "expression"
+          },
+          "new_name": "link_issue",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "if_else(is_set(lead_created_at) & (lead_created_at <= now()), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "valid_created",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case((valid_created == 1) & is_set(first_deal_at) & (first_deal_at >= lead_created_at) & (first_deal_at <= now()), date_diff(first_deal_at, lead_created_at, 'day'))",
+            "type": "expression"
+          },
+          "new_name": "conversion_days",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(is_set(conversion_days), lead_id)",
+            "type": "expression"
+          },
+          "new_name": "time_sample_id",
+          "type": "mutate"
+        },
+        {
+          "type": "mutate",
+          "new_name": "lead_quality",
+          "data_type": "String",
+          "expression": {
+            "type": "expression",
+            "expression": "case(valid_created == 0, 'Invalid creation date', link_issue != 'Consistent', link_issue, source == 'Unknown', 'Source not recorded', 'OK')"
+          }
+        },
+        {
+          "column_names": [
+            "lead_id",
+            "organization",
+            "lead_created_at",
+            "lead_owner",
+            "owner_label",
+            "source",
+            "industry",
+            "native_converted",
+            "linked_deals",
+            "first_deal_at",
+            "is_converted",
+            "converted_id",
+            "unconverted_id",
+            "link_issue",
+            "conversion_state",
+            "valid_created",
+            "conversion_days",
+            "time_sample_id",
+            "lead_quality"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 5,
+      "title": "Q_LEADS - one lead, conversion as of now",
+      "use_live_connection": 1,
+      "workbook": "yob-lead-source"
+    },
+    "yob-lead-source-q-stage": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-lead-source-q-stage",
+      "operations": [
+        {
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabCRM Status Change Log",
+            "type": "table"
+          },
+          "type": "source"
+        },
+        {
+          "column_names": [
+            "name",
+            "parent",
+            "parenttype",
+            "parentfield",
+            "idx",
+            "from",
+            "from_type",
+            "from_date",
+            "to",
+            "to_type",
+            "to_date"
+          ],
+          "type": "select"
+        },
+        {
+          "filters": [
+            {
+              "column": {
+                "column_name": "parenttype",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": "CRM Deal"
+            },
+            {
+              "column": {
+                "column_name": "parentfield",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": "status_change_log"
+            }
+          ],
+          "logical_operator": "And",
+          "type": "filter_group"
+        },
+        {
+          "column": {
+            "column_name": "name",
+            "type": "column"
+          },
+          "new_name": "history_id",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "from",
+            "type": "column"
+          },
+          "new_name": "from_stage",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "to",
+            "type": "column"
+          },
+          "new_name": "to_stage",
+          "type": "rename"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "parent",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "deal_id",
+              "type": "column"
+            }
+          },
+          "join_type": "inner",
+          "select_columns": [
+            {
+              "column_name": "created_at",
+              "type": "column"
+            },
+            {
+              "column_name": "status",
+              "type": "column"
+            },
+            {
+              "column_name": "status_type",
+              "type": "column"
+            },
+            {
+              "column_name": "is_lost",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "query_name": "yob-lead-source-deal-context",
+            "type": "query",
+            "workbook": "yob-lead-source"
+          },
+          "type": "join"
+        },
+        {
+          "column_names": [
+            "history_id",
+            "parent",
+            "idx",
+            "from_stage",
+            "from_type",
+            "from_date",
+            "to_stage",
+            "to_type",
+            "to_date",
+            "created_at",
+            "status",
+            "status_type",
+            "is_lost"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 6,
+      "title": "Q_STAGE - native deal status history",
+      "use_live_connection": 1,
+      "workbook": "yob-lead-source"
+    },
+    "yob-lead-source-current-lost-interval": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-lead-source-current-lost-interval",
+      "operations": [
+        {
+          "table": {
+            "query_name": "yob-lead-source-q-stage",
+            "type": "query",
+            "workbook": "yob-lead-source"
+          },
+          "type": "source"
+        },
+        {
+          "filters": [
+            {
+              "column": {
+                "column_name": "is_lost",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And",
+          "type": "filter_group"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "is_first_row(group_by=parent, order_by=[desc(idx), desc(from_date), desc(history_id)])",
+            "type": "expression"
+          },
+          "new_name": "latest_interval",
+          "type": "mutate"
+        },
+        {
+          "filters": [
+            {
+              "column": {
+                "column_name": "latest_interval",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            },
+            {
+              "column": {
+                "column_name": "to_date",
+                "type": "column"
+              },
+              "operator": "is_not_set",
+              "value": null
+            },
+            {
+              "expression": {
+                "expression": "(from_stage == status) & (from_type == 'Lost') & (idx > 0) & is_set(created_at) & is_set(from_date) & (from_date >= created_at) & (from_date <= now()) & (coalesce(to_stage, '') == '') & (coalesce(to_type, '') == '')",
+                "type": "expression"
+              }
+            }
+          ],
+          "logical_operator": "And",
+          "type": "filter_group"
+        },
+        {
+          "column": {
+            "column_name": "parent",
+            "type": "column"
+          },
+          "new_name": "lost_deal_id",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "from_date",
+            "type": "column"
+          },
+          "new_name": "lost_entered_at",
+          "type": "rename"
+        },
+        {
+          "column_names": [
+            "lost_deal_id",
+            "lost_entered_at"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 7,
+      "title": "Latest reliable current Lost interval",
+      "use_live_connection": 1,
+      "workbook": "yob-lead-source"
+    },
+    "yob-lead-source-q-deals": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-lead-source-q-deals",
+      "operations": [
+        {
+          "table": {
+            "query_name": "yob-lead-source-deal-context",
+            "type": "query",
+            "workbook": "yob-lead-source"
+          },
+          "type": "source"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "deal_id",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "lost_deal_id",
+              "type": "column"
+            }
+          },
+          "join_type": "left",
+          "select_columns": [
+            {
+              "column_name": "lost_entered_at",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "query_name": "yob-lead-source-current-lost-interval",
+            "type": "query",
+            "workbook": "yob-lead-source"
+          },
+          "type": "join"
+        },
+        {
+          "data_type": "Date",
+          "expression": {
+            "expression": "case(is_lost == 1, lost_entered_at.cast('date'))",
+            "type": "expression"
+          },
+          "new_name": "lost_date",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Decimal",
+          "expression": {
+            "expression": "case((currency == 'INR') & (expected_deal_value > 0), expected_deal_value)",
+            "type": "expression"
+          },
+          "new_name": "expected_value",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Decimal",
+          "expression": {
+            "expression": "case((is_won == 1) & (currency == 'INR') & (deal_value > 0), deal_value)",
+            "type": "expression"
+          },
+          "new_name": "confirmed_value",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "if_else((is_won == 1) & is_set(created_at) & (created_at <= now()) & is_set(closed_date) & (closed_date >= created_at.cast('date')) & (closed_date <= now().cast('date')), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "valid_won",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "if_else((is_lost == 1) & is_set(lost_date), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "valid_lost",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Date",
+          "expression": {
+            "expression": "case(valid_won == 1, closed_date, valid_lost == 1, lost_date)",
+            "type": "expression"
+          },
+          "new_name": "outcome_date",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(valid_won == 1, deal_id)",
+            "type": "expression"
+          },
+          "new_name": "won_id",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(valid_lost == 1, deal_id)",
+            "type": "expression"
+          },
+          "new_name": "lost_id",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case((valid_won == 1) | (valid_lost == 1), deal_id)",
+            "type": "expression"
+          },
+          "new_name": "closed_id",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Decimal",
+          "expression": {
+            "expression": "case(valid_won == 1, confirmed_value)",
+            "type": "expression"
+          },
+          "new_name": "won_amount",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Decimal",
+          "expression": {
+            "expression": "case(valid_lost == 1, expected_value)",
+            "type": "expression"
+          },
+          "new_name": "lost_amount",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case(valid_won == 1, date_diff(closed_date, created_at.cast('date'), 'day'))",
+            "type": "expression"
+          },
+          "new_name": "won_cycle_days",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "if_else(((is_won == 1) | (is_lost == 1)) & is_not_set(outcome_date), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "invalid_event_date",
+          "type": "mutate"
+        },
+        {
+          "column_names": [
+            "deal_id",
+            "lead_id",
+            "organization",
+            "created_at",
+            "status",
+            "status_type",
+            "deal_owner",
+            "owner_label",
+            "source",
+            "industry",
+            "currency",
+            "closed_date",
+            "expected_deal_value",
+            "deal_value",
+            "is_won",
+            "is_lost",
+            "valid_created",
+            "lost_entered_at",
+            "lost_date",
+            "expected_value",
+            "confirmed_value",
+            "valid_won",
+            "valid_lost",
+            "outcome_date",
+            "won_id",
+            "lost_id",
+            "closed_id",
+            "won_amount",
+            "lost_amount",
+            "won_cycle_days",
+            "invalid_event_date",
+            "deal_source_raw"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 8,
+      "title": "Q_DEALS - Current closure outcomes",
+      "use_live_connection": 1,
+      "workbook": "yob-lead-source"
+    },
+    "yob-lead-source-lead-source-map": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-lead-source-lead-source-map",
+      "operations": [
+        {
+          "type": "source",
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabCRM Lead",
+            "type": "table"
+          }
+        },
+        {
+          "type": "select",
+          "column_names": [
+            "name",
+            "source"
+          ]
+        },
+        {
+          "type": "rename",
+          "column": {
+            "type": "column",
+            "column_name": "name"
+          },
+          "new_name": "matched_lead_id"
+        },
+        {
+          "type": "rename",
+          "column": {
+            "type": "column",
+            "column_name": "source"
+          },
+          "new_name": "linked_lead_source_raw"
+        },
+        {
+          "type": "select",
+          "column_names": [
+            "matched_lead_id",
+            "linked_lead_source_raw"
+          ]
+        }
+      ],
+      "sort_order": 9,
+      "title": "Native Lead Source Map",
+      "use_live_connection": 1,
+      "workbook": "yob-lead-source"
+    },
+    "yob-lead-source-attributed-deals": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-lead-source-attributed-deals",
+      "operations": [
+        {
+          "type": "source",
+          "table": {
+            "type": "query",
+            "query_name": "yob-lead-source-q-deals",
+            "workbook": "yob-lead-source"
+          }
+        },
+        {
+          "type": "join",
+          "table": {
+            "type": "query",
+            "query_name": "yob-lead-source-lead-source-map",
+            "workbook": "yob-lead-source"
+          },
+          "join_type": "left",
+          "join_condition": {
+            "left_column": {
+              "type": "column",
+              "column_name": "lead_id"
+            },
+            "right_column": {
+              "type": "column",
+              "column_name": "matched_lead_id"
+            }
+          },
+          "select_columns": [
+            {
+              "type": "column",
+              "column_name": "matched_lead_id"
+            },
+            {
+              "type": "column",
+              "column_name": "linked_lead_source_raw"
+            }
+          ]
+        },
+        {
+          "type": "mutate",
+          "new_name": "attributed_source",
+          "data_type": "String",
+          "expression": {
+            "type": "expression",
+            "expression": "coalesce(null_if(linked_lead_source_raw, ''), null_if(deal_source_raw, ''), 'Unknown')"
+          }
+        },
+        {
+          "type": "mutate",
+          "new_name": "deal_origin",
+          "data_type": "String",
+          "expression": {
+            "type": "expression",
+            "expression": "case(is_not_set(null_if(lead_id, '')), 'Direct deal', is_not_set(matched_lead_id), 'Unverified lead link', 'Linked lead')"
+          }
+        },
+        {
+          "type": "mutate",
+          "new_name": "attribution_basis",
+          "data_type": "String",
+          "expression": {
+            "type": "expression",
+            "expression": "case(is_set(null_if(linked_lead_source_raw, '')), 'Lead source', is_set(null_if(deal_source_raw, '')), 'Deal source', 'Unknown')"
+          }
+        },
+        {
+          "type": "mutate",
+          "new_name": "source_mismatch",
+          "data_type": "Integer",
+          "expression": {
+            "type": "expression",
+            "expression": "if_else(is_set(null_if(linked_lead_source_raw, '')) & is_set(null_if(deal_source_raw, '')) & (linked_lead_source_raw != deal_source_raw), 1, 0)"
+          }
+        },
+        {
+          "type": "mutate",
+          "new_name": "source_check",
+          "data_type": "String",
+          "expression": {
+            "type": "expression",
+            "expression": "case(source_mismatch == 1, 'Source mismatch', deal_origin == 'Unverified lead link', 'Unverified lead link', is_not_set(null_if(linked_lead_source_raw, '')) & (deal_origin == 'Linked lead'), 'Linked lead source missing', is_not_set(null_if(deal_source_raw, '')), 'Deal source missing', 'OK')"
+          }
+        },
+        {
+          "type": "mutate",
+          "new_name": "direct_closed_id",
+          "data_type": "String",
+          "expression": {
+            "type": "expression",
+            "expression": "case(deal_origin == 'Direct deal', closed_id)"
+          }
+        },
+        {
+          "type": "mutate",
+          "new_name": "direct_won_amount",
+          "data_type": "Decimal",
+          "expression": {
+            "type": "expression",
+            "expression": "case(deal_origin == 'Direct deal', won_amount)"
+          }
+        },
+        {
+          "type": "mutate",
+          "new_name": "direct_id",
+          "data_type": "String",
+          "expression": {
+            "type": "expression",
+            "expression": "case(deal_origin == 'Direct deal', deal_id)"
+          }
+        },
+        {
+          "type": "mutate",
+          "new_name": "unverified_link_id",
+          "data_type": "String",
+          "expression": {
+            "type": "expression",
+            "expression": "case(deal_origin == 'Unverified lead link', deal_id)"
+          }
+        },
+        {
+          "type": "mutate",
+          "new_name": "mismatch_id",
+          "data_type": "String",
+          "expression": {
+            "type": "expression",
+            "expression": "case(source_mismatch == 1, deal_id)"
+          }
+        },
+        {
+          "type": "mutate",
+          "new_name": "unknown_date_id",
+          "data_type": "String",
+          "expression": {
+            "type": "expression",
+            "expression": "case(invalid_event_date == 1, deal_id)"
+          }
+        },
+        {
+          "type": "mutate",
+          "new_name": "invalid_won_amount_id",
+          "data_type": "String",
+          "expression": {
+            "type": "expression",
+            "expression": "case((is_won == 1) & is_not_set(confirmed_value), deal_id)"
+          }
+        },
+        {
+          "type": "mutate",
+          "new_name": "has_quality_issue",
+          "data_type": "Integer",
+          "expression": {
+            "type": "expression",
+            "expression": "if_else((source_check != 'OK') | (invalid_event_date == 1) | ((is_won == 1) & is_not_set(confirmed_value)) | (valid_created == 0) | (status_type == 'Unknown'), 1, 0)"
+          }
+        },
+        {
+          "type": "select",
+          "column_names": [
+            "deal_id",
+            "lead_id",
+            "organization",
+            "created_at",
+            "status",
+            "status_type",
+            "deal_owner",
+            "owner_label",
+            "currency",
+            "closed_date",
+            "lost_date",
+            "outcome_date",
+            "won_id",
+            "lost_id",
+            "closed_id",
+            "won_amount",
+            "lost_amount",
+            "valid_won",
+            "valid_lost",
+            "valid_created",
+            "invalid_event_date",
+            "confirmed_value",
+            "deal_value",
+            "deal_source_raw",
+            "linked_lead_source_raw",
+            "matched_lead_id",
+            "attributed_source",
+            "deal_origin",
+            "attribution_basis",
+            "source_mismatch",
+            "source_check",
+            "direct_closed_id",
+            "direct_won_amount",
+            "direct_id",
+            "unverified_link_id",
+            "mismatch_id",
+            "unknown_date_id",
+            "invalid_won_amount_id",
+            "has_quality_issue"
+          ]
+        }
+      ],
+      "sort_order": 10,
+      "title": "Q_DEALS - Attributed Source and Closure",
+      "use_live_connection": 1,
+      "workbook": "yob-lead-source"
+    }
+  },
+  "charts": {
+    "yob-lead-source-lead-kpis": {
+      "chart_type": "Number",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "type": "column",
+                "column_name": "valid_created"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_column_options": [
+          {
+            "info": "Distinct native leads created in the selected period."
+          },
+          {
+            "info": "Native converted flag OR at least one visible linked deal."
+          },
+          {
+            "info": "Neither native flag nor visible linked deal."
+          },
+          {
+            "info": "Converted leads divided by leads. No denominator means N/A."
+          },
+          {
+            "info": "Sum of distinct linked deal counts, preaggregated per cohort lead. Direct deals excluded."
+          }
+        ],
+        "number_columns": [
+          {
+            "column_name": "lead_id",
+            "measure_name": "Total Leads",
+            "aggregation": "count_distinct",
+            "data_type": "Integer",
+            "id": "Total Leads"
+          },
+          {
+            "column_name": "converted_id",
+            "measure_name": "Converted Leads",
+            "aggregation": "count_distinct",
+            "data_type": "Integer",
+            "id": "Converted Leads"
+          },
+          {
+            "column_name": "unconverted_id",
+            "measure_name": "Unconverted Leads",
+            "aggregation": "count_distinct",
+            "data_type": "Integer",
+            "id": "Unconverted Leads"
+          },
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "count(converted_id) / null_if(count(lead_id), 0)"
+            },
+            "measure_name": "Conversion Rate",
+            "data_type": "Decimal",
+            "format": "percent",
+            "id": "Conversion Rate"
+          },
+          {
+            "column_name": "linked_deals",
+            "measure_name": "Lead-Sourced Opportunities",
+            "aggregation": "sum",
+            "data_type": "Integer",
+            "id": "Lead-Sourced Opportunities"
+          }
+        ],
+        "number_formats": {
+          "Total Leads": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Converted Leads": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Unconverted Leads": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Conversion Rate": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Lead-Sourced Opportunities": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [],
+        "sparkline": false
+      },
+      "description": "Distinct enquiries and current conversions in the selected lead creation period.",
+      "folder": null,
+      "info": "Distinct enquiries and current conversions in the selected lead creation period.",
+      "name": "yob-lead-source-lead-kpis",
+      "query": "yob-lead-source-q-leads",
+      "sort_order": 1,
+      "title": "Lead Creation Cohort",
+      "workbook": "yob-lead-source"
+    },
+    "yob-lead-source-leads-by-source": {
+      "chart_type": "Row",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "type": "column",
+                "column_name": "valid_created"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_formats": {
+          "Total Leads": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Converted Leads": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "type": "column",
+              "column_name": "Total Leads"
+            },
+            "direction": "desc"
+          }
+        ],
+        "x_axis": {
+          "dimension": {
+            "column_name": "source",
+            "dimension_name": "Lead Source",
+            "data_type": "String"
+          }
+        },
+        "y_axis": {
+          "min": 0,
+          "series": [
+            {
+              "color": [
+                "#64748B"
+              ],
+              "measure": {
+                "column_name": "lead_id",
+                "measure_name": "Total Leads",
+                "aggregation": "count_distinct",
+                "data_type": "Integer"
+              },
+              "type": "bar"
+            },
+            {
+              "color": [
+                "#0891B2"
+              ],
+              "measure": {
+                "column_name": "converted_id",
+                "measure_name": "Converted Leads",
+                "aggregation": "count_distinct",
+                "data_type": "Integer"
+              },
+              "type": "bar"
+            }
+          ],
+          "stack": false
+        }
+      },
+      "description": "Lead creation cohort; converted is a subset of leads.",
+      "folder": null,
+      "info": "Lead creation cohort; converted is a subset of leads.",
+      "name": "yob-lead-source-leads-by-source",
+      "query": "yob-lead-source-q-leads",
+      "sort_order": 2,
+      "title": "Leads and Converted by Source",
+      "workbook": "yob-lead-source"
+    },
+    "yob-lead-source-opportunities-by-source": {
+      "chart_type": "Row",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "type": "column",
+                "column_name": "valid_created"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_formats": {
+          "Lead-Sourced Opportunities": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "type": "column",
+              "column_name": "Lead-Sourced Opportunities"
+            },
+            "direction": "desc"
+          }
+        ],
+        "x_axis": {
+          "dimension": {
+            "column_name": "source",
+            "dimension_name": "Lead Source",
+            "data_type": "String"
+          }
+        },
+        "y_axis": {
+          "min": 0,
+          "series": [
+            {
+              "color": [
+                "#0891B2"
+              ],
+              "measure": {
+                "column_name": "linked_deals",
+                "measure_name": "Lead-Sourced Opportunities",
+                "aggregation": "sum",
+                "data_type": "Integer"
+              },
+              "type": "bar"
+            }
+          ],
+          "stack": false
+        }
+      },
+      "description": "Linked deals of leads created in the selected period. No direct deals.",
+      "folder": null,
+      "info": "Linked deals of leads created in the selected period. No direct deals.",
+      "name": "yob-lead-source-opportunities-by-source",
+      "query": "yob-lead-source-q-leads",
+      "sort_order": 3,
+      "title": "Lead-Sourced Opportunities",
+      "workbook": "yob-lead-source"
+    },
+    "yob-lead-source-lead-source-summary": {
+      "chart_type": "Table",
+      "config": {
+        "column_widths": {
+          "Lead Source": 185,
+          "Lead-Sourced Opportunities": 180,
+          "Conversion Rate": 150
+        },
+        "columns": [],
+        "conditional_formatting": {
+          "columns": [],
+          "formats": []
+        },
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "type": "column",
+                "column_name": "valid_created"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 500,
+        "number_formats": {
+          "Total Leads": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Converted Leads": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Unconverted Leads": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Conversion Rate": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Lead-Sourced Opportunities": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "type": "column",
+              "column_name": "Total Leads"
+            },
+            "direction": "desc"
+          }
+        ],
+        "rows": [
+          {
+            "column_name": "source",
+            "dimension_name": "Lead Source",
+            "data_type": "String"
+          }
+        ],
+        "show_column_totals": false,
+        "show_row_totals": false,
+        "sticky_columns": [
+          "Lead Source"
+        ],
+        "text_wrap": {
+          "Lead Source": true
+        },
+        "values": [
+          {
+            "column_name": "lead_id",
+            "measure_name": "Total Leads",
+            "aggregation": "count_distinct",
+            "data_type": "Integer"
+          },
+          {
+            "column_name": "converted_id",
+            "measure_name": "Converted Leads",
+            "aggregation": "count_distinct",
+            "data_type": "Integer"
+          },
+          {
+            "column_name": "unconverted_id",
+            "measure_name": "Unconverted Leads",
+            "aggregation": "count_distinct",
+            "data_type": "Integer"
+          },
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "count(converted_id) / null_if(count(lead_id), 0)"
+            },
+            "measure_name": "Conversion Rate",
+            "data_type": "Decimal",
+            "format": "percent"
+          },
+          {
+            "column_name": "linked_deals",
+            "measure_name": "Lead-Sourced Opportunities",
+            "aggregation": "sum",
+            "data_type": "Integer"
+          }
+        ]
+      },
+      "description": "Lead creation period, not deal closure period.",
+      "folder": null,
+      "info": "Lead creation period, not deal closure period.",
+      "name": "yob-lead-source-lead-source-summary",
+      "query": "yob-lead-source-q-leads",
+      "sort_order": 4,
+      "title": "Lead Source Conversion Summary",
+      "workbook": "yob-lead-source"
+    },
+    "yob-lead-source-closure-kpis": {
+      "chart_type": "Number",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "type": "column",
+                "column_name": "outcome_date"
+              },
+              "operator": "is_set",
+              "value": null
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_column_options": [
+          {
+            "info": "Distinct current Won and Lost with valid outcome dates."
+          },
+          {
+            "info": "Current Won with valid native closed date."
+          },
+          {
+            "info": "Current Lost with reliable latest Lost interval start."
+          },
+          {
+            "info": "Won / (Won + Lost). No denominator means N/A."
+          },
+          {
+            "info": "Positive INR pre-tax CRM deal_value for current Won. Not invoiced revenue."
+          }
+        ],
+        "number_columns": [
+          {
+            "column_name": "closed_id",
+            "measure_name": "Closed Deals",
+            "aggregation": "count_distinct",
+            "data_type": "Integer",
+            "id": "Closed Deals"
+          },
+          {
+            "column_name": "won_id",
+            "measure_name": "Won Deals",
+            "aggregation": "count_distinct",
+            "data_type": "Integer",
+            "id": "Won Deals"
+          },
+          {
+            "column_name": "lost_id",
+            "measure_name": "Lost Deals",
+            "aggregation": "count_distinct",
+            "data_type": "Integer",
+            "id": "Lost Deals"
+          },
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "sum(valid_won) / null_if(sum(valid_won) + sum(valid_lost), 0)"
+            },
+            "measure_name": "Win Rate",
+            "data_type": "Decimal",
+            "format": "percent",
+            "id": "Win Rate"
+          },
+          {
+            "column_name": "won_amount",
+            "measure_name": "Confirmed Business",
+            "aggregation": "sum",
+            "data_type": "Decimal",
+            "format": "currency",
+            "id": "Confirmed Business"
+          }
+        ],
+        "number_formats": {
+          "Closed Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Won Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Lost Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Win Rate": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Confirmed Business": {
+            "decimals": 0,
+            "shorten": false,
+            "prefix": "₹"
+          }
+        },
+        "order_by": [],
+        "sparkline": false
+      },
+      "description": "Current Won and Lost with valid outcome dates in the selected closure period.",
+      "folder": null,
+      "info": "Current Won and Lost with valid outcome dates in the selected closure period.",
+      "name": "yob-lead-source-closure-kpis",
+      "query": "yob-lead-source-attributed-deals",
+      "sort_order": 5,
+      "title": "Closure Period - Source Attribution",
+      "workbook": "yob-lead-source"
+    },
+    "yob-lead-source-confirmed-by-source": {
+      "chart_type": "Row",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "type": "column",
+                "column_name": "outcome_date"
+              },
+              "operator": "is_set",
+              "value": null
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_formats": {
+          "Confirmed Business": {
+            "decimals": 0,
+            "shorten": false,
+            "prefix": "₹"
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "type": "column",
+              "column_name": "Confirmed Business"
+            },
+            "direction": "desc"
+          }
+        ],
+        "x_axis": {
+          "dimension": {
+            "column_name": "attributed_source",
+            "dimension_name": "Attributed Source",
+            "data_type": "String"
+          }
+        },
+        "y_axis": {
+          "min": 0,
+          "series": [
+            {
+              "color": [
+                "#0891B2"
+              ],
+              "measure": {
+                "column_name": "won_amount",
+                "measure_name": "Confirmed Business",
+                "aggregation": "sum",
+                "data_type": "Decimal",
+                "format": "currency"
+              },
+              "type": "bar"
+            }
+          ],
+          "stack": false
+        }
+      },
+      "description": "Lead source first, otherwise deal source. Current Won, valid INR amounts.",
+      "folder": null,
+      "info": "Lead source first, otherwise deal source. Current Won, valid INR amounts.",
+      "name": "yob-lead-source-confirmed-by-source",
+      "query": "yob-lead-source-attributed-deals",
+      "sort_order": 6,
+      "title": "Confirmed Business by Attributed Source",
+      "workbook": "yob-lead-source"
+    },
+    "yob-lead-source-outcomes-by-source": {
+      "chart_type": "Row",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "type": "column",
+                "column_name": "outcome_date"
+              },
+              "operator": "is_set",
+              "value": null
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_formats": {
+          "Won Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Lost Deals": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "type": "column",
+              "column_name": "Won Deals"
+            },
+            "direction": "desc"
+          }
+        ],
+        "x_axis": {
+          "dimension": {
+            "column_name": "attributed_source",
+            "dimension_name": "Attributed Source",
+            "data_type": "String"
+          }
+        },
+        "y_axis": {
+          "min": 0,
+          "series": [
+            {
+              "color": [
+                "#0891B2"
+              ],
+              "measure": {
+                "column_name": "won_id",
+                "measure_name": "Won Deals",
+                "aggregation": "count_distinct",
+                "data_type": "Integer"
+              },
+              "type": "bar"
+            },
+            {
+              "color": [
+                "#64748B"
+              ],
+              "measure": {
+                "column_name": "lost_id",
+                "measure_name": "Lost Deals",
+                "aggregation": "count_distinct",
+                "data_type": "Integer"
+              },
+              "type": "bar"
+            }
+          ],
+          "stack": false
+        }
+      },
+      "description": "Current closure outcomes, independent of lead creation date.",
+      "folder": null,
+      "info": "Current closure outcomes, independent of lead creation date.",
+      "name": "yob-lead-source-outcomes-by-source",
+      "query": "yob-lead-source-attributed-deals",
+      "sort_order": 7,
+      "title": "Won and Lost by Attributed Source",
+      "workbook": "yob-lead-source"
+    },
+    "yob-lead-source-closure-source-summary": {
+      "chart_type": "Table",
+      "config": {
+        "column_widths": {
+          "Attributed Source": 185,
+          "Confirmed Business": 175,
+          "Direct Confirmed Business": 190,
+          "Direct Closed Deals": 145
+        },
+        "columns": [],
+        "conditional_formatting": {
+          "columns": [],
+          "formats": []
+        },
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "type": "column",
+                "column_name": "outcome_date"
+              },
+              "operator": "is_set",
+              "value": null
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 500,
+        "number_formats": {
+          "Closed Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Won Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Lost Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Win Rate": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Confirmed Business": {
+            "decimals": 0,
+            "shorten": false,
+            "prefix": "₹"
+          },
+          "Direct Closed Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Direct Confirmed Business": {
+            "decimals": 0,
+            "shorten": false,
+            "prefix": "₹"
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "type": "column",
+              "column_name": "Confirmed Business"
+            },
+            "direction": "desc"
+          }
+        ],
+        "rows": [
+          {
+            "column_name": "attributed_source",
+            "dimension_name": "Attributed Source",
+            "data_type": "String"
+          }
+        ],
+        "show_column_totals": false,
+        "show_row_totals": false,
+        "sticky_columns": [
+          "Attributed Source"
+        ],
+        "text_wrap": {
+          "Attributed Source": true
+        },
+        "values": [
+          {
+            "column_name": "closed_id",
+            "measure_name": "Closed Deals",
+            "aggregation": "count_distinct",
+            "data_type": "Integer"
+          },
+          {
+            "column_name": "won_id",
+            "measure_name": "Won Deals",
+            "aggregation": "count_distinct",
+            "data_type": "Integer"
+          },
+          {
+            "column_name": "lost_id",
+            "measure_name": "Lost Deals",
+            "aggregation": "count_distinct",
+            "data_type": "Integer"
+          },
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "sum(valid_won) / null_if(sum(valid_won) + sum(valid_lost), 0)"
+            },
+            "measure_name": "Win Rate",
+            "data_type": "Decimal",
+            "format": "percent"
+          },
+          {
+            "column_name": "won_amount",
+            "measure_name": "Confirmed Business",
+            "aggregation": "sum",
+            "data_type": "Decimal",
+            "format": "currency"
+          },
+          {
+            "column_name": "direct_closed_id",
+            "measure_name": "Direct Closed Deals",
+            "aggregation": "count_distinct",
+            "data_type": "Integer"
+          },
+          {
+            "column_name": "direct_won_amount",
+            "measure_name": "Direct Confirmed Business",
+            "aggregation": "sum",
+            "data_type": "Decimal",
+            "format": "currency"
+          }
+        ]
+      },
+      "description": "Closure cohort only. Direct deals are also identified separately.",
+      "folder": null,
+      "info": "Closure cohort only. Direct deals are also identified separately.",
+      "name": "yob-lead-source-closure-source-summary",
+      "query": "yob-lead-source-attributed-deals",
+      "sort_order": 8,
+      "title": "Source-wise Closed Outcomes and Value",
+      "workbook": "yob-lead-source"
+    },
+    "yob-lead-source-direct-closure-kpis": {
+      "chart_type": "Number",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "type": "column",
+                "column_name": "outcome_date"
+              },
+              "operator": "is_set",
+              "value": null
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_column_options": [
+          {
+            "info": "Current closed deals without a lead reference."
+          },
+          {
+            "info": "Positive INR confirmed value of direct Won deals; subset of Confirmed Business."
+          }
+        ],
+        "number_columns": [
+          {
+            "column_name": "direct_closed_id",
+            "measure_name": "Direct Closed Deals",
+            "aggregation": "count_distinct",
+            "data_type": "Integer",
+            "id": "Direct Closed Deals"
+          },
+          {
+            "column_name": "direct_won_amount",
+            "measure_name": "Direct Confirmed Business",
+            "aggregation": "sum",
+            "data_type": "Decimal",
+            "format": "currency",
+            "id": "Direct Confirmed Business"
+          }
+        ],
+        "number_formats": {
+          "Direct Closed Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Direct Confirmed Business": {
+            "decimals": 0,
+            "shorten": false,
+            "prefix": "₹"
+          }
+        },
+        "order_by": [],
+        "sparkline": false
+      },
+      "description": "Direct deals have no lead link; included in closure totals only.",
+      "folder": null,
+      "info": "Direct deals have no lead link; included in closure totals only.",
+      "name": "yob-lead-source-direct-closure-kpis",
+      "query": "yob-lead-source-attributed-deals",
+      "sort_order": 9,
+      "title": "Direct Deals - Closure Period",
+      "workbook": "yob-lead-source"
+    },
+    "yob-lead-source-lead-detail": {
+      "chart_type": "Table",
+      "config": {
+        "column_widths": {
+          "Lead": 150,
+          "Organization": 200,
+          "Lead Owner": 200,
+          "Lead Source": 150,
+          "Flag / Link Check": 230
+        },
+        "columns": [],
+        "conditional_formatting": {
+          "columns": [],
+          "formats": []
+        },
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "type": "column",
+                "column_name": "valid_created"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 500,
+        "number_formats": {
+          "Native Flag": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Visible Deals": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "type": "column",
+              "column_name": "Created"
+            },
+            "direction": "desc"
+          }
+        ],
+        "rows": [
+          {
+            "column_name": "lead_id",
+            "dimension_name": "Lead",
+            "data_type": "String"
+          },
+          {
+            "column_name": "organization",
+            "dimension_name": "Organization",
+            "data_type": "String"
+          },
+          {
+            "column_name": "source",
+            "dimension_name": "Lead Source",
+            "data_type": "String"
+          },
+          {
+            "column_name": "owner_label",
+            "dimension_name": "Lead Owner",
+            "data_type": "String"
+          },
+          {
+            "column_name": "lead_created_at",
+            "dimension_name": "Created",
+            "data_type": "Datetime"
+          },
+          {
+            "column_name": "conversion_state",
+            "dimension_name": "Conversion State",
+            "data_type": "String"
+          },
+          {
+            "column_name": "link_issue",
+            "dimension_name": "Flag / Link Check",
+            "data_type": "String"
+          }
+        ],
+        "show_column_totals": false,
+        "show_row_totals": false,
+        "sticky_columns": [
+          "Lead"
+        ],
+        "text_wrap": {
+          "Lead": true,
+          "Organization": true,
+          "Lead Source": true,
+          "Lead Owner": true,
+          "Conversion State": true,
+          "Flag / Link Check": true
+        },
+        "values": [
+          {
+            "column_name": "native_converted",
+            "measure_name": "Native Flag",
+            "aggregation": "max",
+            "data_type": "Integer"
+          },
+          {
+            "column_name": "linked_deals",
+            "measure_name": "Visible Deals",
+            "aggregation": "max",
+            "data_type": "Integer"
+          }
+        ]
+      },
+      "description": "One row per lead. Flag/link differences are reconciliation evidence.",
+      "folder": null,
+      "info": "One row per lead. Flag/link differences are reconciliation evidence.",
+      "name": "yob-lead-source-lead-detail",
+      "query": "yob-lead-source-q-leads",
+      "sort_order": 10,
+      "title": "Lead Source Detail",
+      "workbook": "yob-lead-source"
+    },
+    "yob-lead-source-closure-detail": {
+      "chart_type": "Table",
+      "config": {
+        "column_widths": {
+          "Deal": 155,
+          "Organization": 200,
+          "Deal Owner": 200,
+          "Lead Reference": 155,
+          "Recorded Lead Source": 160,
+          "Recorded Deal Source": 160,
+          "Attributed Source": 165,
+          "Source Check": 215
+        },
+        "columns": [],
+        "conditional_formatting": {
+          "columns": [],
+          "formats": []
+        },
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "type": "column",
+                "column_name": "outcome_date"
+              },
+              "operator": "is_set",
+              "value": null
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 500,
+        "number_formats": {
+          "Confirmed Business": {
+            "decimals": 0,
+            "shorten": false,
+            "prefix": "₹"
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "type": "column",
+              "column_name": "Closure Date"
+            },
+            "direction": "desc"
+          }
+        ],
+        "rows": [
+          {
+            "column_name": "deal_id",
+            "dimension_name": "Deal",
+            "data_type": "String"
+          },
+          {
+            "column_name": "organization",
+            "dimension_name": "Organization",
+            "data_type": "String"
+          },
+          {
+            "column_name": "owner_label",
+            "dimension_name": "Deal Owner",
+            "data_type": "String"
+          },
+          {
+            "column_name": "lead_id",
+            "dimension_name": "Lead Reference",
+            "data_type": "String"
+          },
+          {
+            "column_name": "deal_origin",
+            "dimension_name": "Deal Origin",
+            "data_type": "String"
+          },
+          {
+            "column_name": "linked_lead_source_raw",
+            "dimension_name": "Recorded Lead Source",
+            "data_type": "String"
+          },
+          {
+            "column_name": "deal_source_raw",
+            "dimension_name": "Recorded Deal Source",
+            "data_type": "String"
+          },
+          {
+            "column_name": "attributed_source",
+            "dimension_name": "Attributed Source",
+            "data_type": "String"
+          },
+          {
+            "column_name": "attribution_basis",
+            "dimension_name": "Attribution Basis",
+            "data_type": "String"
+          },
+          {
+            "column_name": "status_type",
+            "dimension_name": "Outcome",
+            "data_type": "String"
+          },
+          {
+            "column_name": "outcome_date",
+            "dimension_name": "Closure Date",
+            "data_type": "Date"
+          },
+          {
+            "column_name": "source_check",
+            "dimension_name": "Source Check",
+            "data_type": "String"
+          },
+          {
+            "column_name": "currency",
+            "dimension_name": "Currency",
+            "data_type": "String"
+          }
+        ],
+        "show_column_totals": false,
+        "show_row_totals": false,
+        "sticky_columns": [
+          "Deal"
+        ],
+        "text_wrap": {
+          "Deal": true,
+          "Organization": true,
+          "Deal Owner": true,
+          "Lead Reference": true,
+          "Deal Origin": true,
+          "Recorded Lead Source": true,
+          "Recorded Deal Source": true,
+          "Attributed Source": true,
+          "Attribution Basis": true,
+          "Outcome": true,
+          "Source Check": true,
+          "Currency": true
+        },
+        "values": [
+          {
+            "column_name": "won_amount",
+            "measure_name": "Confirmed Business",
+            "aggregation": "sum",
+            "data_type": "Decimal",
+            "format": "currency"
+          }
+        ]
+      },
+      "description": "One row per current closed deal; actual recorded sources and attribution are visible.",
+      "folder": null,
+      "info": "One row per current closed deal; actual recorded sources and attribution are visible.",
+      "name": "yob-lead-source-closure-detail",
+      "query": "yob-lead-source-attributed-deals",
+      "sort_order": 11,
+      "title": "Attributed Closed Deal Detail",
+      "workbook": "yob-lead-source"
+    },
+    "yob-lead-source-all-date-quality-kpis": {
+      "chart_type": "Number",
+      "config": {
+        "filters": {
+          "filters": [],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_column_options": [
+          {
+            "info": "Current deals without a lead reference, across all dates and statuses."
+          },
+          {
+            "info": "Nonblank lead reference with no visible matching lead; may reflect permissions."
+          },
+          {
+            "info": "Both recorded sources nonblank and unequal."
+          },
+          {
+            "info": "Current Won or Lost missing a valid outcome date; excluded from closure KPIs."
+          },
+          {
+            "info": "Current Won with nonpositive, missing or non-INR deal value."
+          }
+        ],
+        "number_columns": [
+          {
+            "column_name": "direct_id",
+            "measure_name": "Direct Deals (All Dates)",
+            "aggregation": "count_distinct",
+            "data_type": "Integer",
+            "id": "Direct Deals (All Dates)"
+          },
+          {
+            "column_name": "unverified_link_id",
+            "measure_name": "Unverified Lead Links",
+            "aggregation": "count_distinct",
+            "data_type": "Integer",
+            "id": "Unverified Lead Links"
+          },
+          {
+            "column_name": "mismatch_id",
+            "measure_name": "Source Mismatches",
+            "aggregation": "count_distinct",
+            "data_type": "Integer",
+            "id": "Source Mismatches"
+          },
+          {
+            "column_name": "unknown_date_id",
+            "measure_name": "Unknown Closure Dates",
+            "aggregation": "count_distinct",
+            "data_type": "Integer",
+            "id": "Unknown Closure Dates"
+          },
+          {
+            "column_name": "invalid_won_amount_id",
+            "measure_name": "Invalid Won Values",
+            "aggregation": "count_distinct",
+            "data_type": "Integer",
+            "id": "Invalid Won Values"
+          }
+        ],
+        "number_formats": {
+          "Direct Deals (All Dates)": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Unverified Lead Links": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Source Mismatches": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Unknown Closure Dates": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Invalid Won Values": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [],
+        "sparkline": false
+      },
+      "description": "All current deals. Not restricted by either period filter.",
+      "folder": null,
+      "info": "All current deals. Not restricted by either period filter.",
+      "name": "yob-lead-source-all-date-quality-kpis",
+      "query": "yob-lead-source-attributed-deals",
+      "sort_order": 12,
+      "title": "All-Date Attribution and Data Quality",
+      "workbook": "yob-lead-source"
+    },
+    "yob-lead-source-lead-quality": {
+      "chart_type": "Table",
+      "config": {
+        "column_widths": {
+          "Lead": 150,
+          "Organization": 200,
+          "Lead Owner": 200,
+          "Issue": 220,
+          "Flag / Link Check": 220
+        },
+        "columns": [],
+        "conditional_formatting": {
+          "columns": [],
+          "formats": []
+        },
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "type": "column",
+                "column_name": "lead_quality"
+              },
+              "operator": "!=",
+              "value": "OK"
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 500,
+        "number_formats": {
+          "Native Flag": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Visible Deals": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "type": "column",
+              "column_name": "Created"
+            },
+            "direction": "desc"
+          }
+        ],
+        "rows": [
+          {
+            "column_name": "lead_id",
+            "dimension_name": "Lead",
+            "data_type": "String"
+          },
+          {
+            "column_name": "organization",
+            "dimension_name": "Organization",
+            "data_type": "String"
+          },
+          {
+            "column_name": "source",
+            "dimension_name": "Lead Source",
+            "data_type": "String"
+          },
+          {
+            "column_name": "owner_label",
+            "dimension_name": "Lead Owner",
+            "data_type": "String"
+          },
+          {
+            "column_name": "lead_created_at",
+            "dimension_name": "Created",
+            "data_type": "Datetime"
+          },
+          {
+            "column_name": "conversion_state",
+            "dimension_name": "Conversion State",
+            "data_type": "String"
+          },
+          {
+            "column_name": "link_issue",
+            "dimension_name": "Flag / Link Check",
+            "data_type": "String"
+          },
+          {
+            "column_name": "lead_quality",
+            "dimension_name": "Issue",
+            "data_type": "String"
+          }
+        ],
+        "show_column_totals": false,
+        "show_row_totals": false,
+        "sticky_columns": [
+          "Lead"
+        ],
+        "text_wrap": {
+          "Lead": true,
+          "Organization": true,
+          "Lead Source": true,
+          "Lead Owner": true,
+          "Conversion State": true,
+          "Flag / Link Check": true,
+          "Issue": true
+        },
+        "values": [
+          {
+            "column_name": "native_converted",
+            "measure_name": "Native Flag",
+            "aggregation": "max",
+            "data_type": "Integer"
+          },
+          {
+            "column_name": "linked_deals",
+            "measure_name": "Visible Deals",
+            "aggregation": "max",
+            "data_type": "Integer"
+          }
+        ]
+      },
+      "description": "All dates. Missing source, invalid creation or conversion flag/link discrepancies.",
+      "folder": null,
+      "info": "All dates. Missing source, invalid creation or conversion flag/link discrepancies.",
+      "name": "yob-lead-source-lead-quality",
+      "query": "yob-lead-source-q-leads",
+      "sort_order": 13,
+      "title": "Lead Source Data Quality - All Dates",
+      "workbook": "yob-lead-source"
+    },
+    "yob-lead-source-deal-quality": {
+      "chart_type": "Table",
+      "config": {
+        "column_widths": {
+          "Deal": 155,
+          "Lead Reference": 155,
+          "Deal Owner": 200,
+          "Source Check": 220,
+          "Recorded Lead Source": 160,
+          "Recorded Deal Source": 160,
+          "Attributed Source": 165
+        },
+        "columns": [],
+        "conditional_formatting": {
+          "columns": [],
+          "formats": []
+        },
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "type": "column",
+                "column_name": "has_quality_issue"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 500,
+        "number_formats": {
+          "Invalid Closure Date": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Valid Creation": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Native Deal Value": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Mismatch": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "type": "column",
+              "column_name": "Created"
+            },
+            "direction": "desc"
+          }
+        ],
+        "rows": [
+          {
+            "column_name": "deal_id",
+            "dimension_name": "Deal",
+            "data_type": "String"
+          },
+          {
+            "column_name": "lead_id",
+            "dimension_name": "Lead Reference",
+            "data_type": "String"
+          },
+          {
+            "column_name": "owner_label",
+            "dimension_name": "Deal Owner",
+            "data_type": "String"
+          },
+          {
+            "column_name": "deal_origin",
+            "dimension_name": "Deal Origin",
+            "data_type": "String"
+          },
+          {
+            "column_name": "linked_lead_source_raw",
+            "dimension_name": "Recorded Lead Source",
+            "data_type": "String"
+          },
+          {
+            "column_name": "deal_source_raw",
+            "dimension_name": "Recorded Deal Source",
+            "data_type": "String"
+          },
+          {
+            "column_name": "attributed_source",
+            "dimension_name": "Attributed Source",
+            "data_type": "String"
+          },
+          {
+            "column_name": "source_check",
+            "dimension_name": "Source Check",
+            "data_type": "String"
+          },
+          {
+            "column_name": "status_type",
+            "dimension_name": "Status Type",
+            "data_type": "String"
+          },
+          {
+            "column_name": "created_at",
+            "dimension_name": "Created",
+            "data_type": "Datetime"
+          },
+          {
+            "column_name": "outcome_date",
+            "dimension_name": "Closure Date",
+            "data_type": "Date"
+          },
+          {
+            "column_name": "currency",
+            "dimension_name": "Currency",
+            "data_type": "String"
+          }
+        ],
+        "show_column_totals": false,
+        "show_row_totals": false,
+        "sticky_columns": [
+          "Deal"
+        ],
+        "text_wrap": {
+          "Deal": true,
+          "Lead Reference": true,
+          "Deal Owner": true,
+          "Deal Origin": true,
+          "Recorded Lead Source": true,
+          "Recorded Deal Source": true,
+          "Attributed Source": true,
+          "Source Check": true,
+          "Status Type": true,
+          "Currency": true
+        },
+        "values": [
+          {
+            "column_name": "invalid_event_date",
+            "measure_name": "Invalid Closure Date",
+            "aggregation": "max",
+            "data_type": "Integer"
+          },
+          {
+            "column_name": "valid_created",
+            "measure_name": "Valid Creation",
+            "aggregation": "max",
+            "data_type": "Integer"
+          },
+          {
+            "column_name": "deal_value",
+            "measure_name": "Native Deal Value",
+            "aggregation": "max",
+            "data_type": "Decimal"
+          },
+          {
+            "column_name": "source_mismatch",
+            "measure_name": "Mismatch",
+            "aggregation": "max",
+            "data_type": "Integer"
+          }
+        ]
+      },
+      "description": "All dates. Source gaps, unverified links, bad dates or Won values; verify against CRM.",
+      "folder": null,
+      "info": "All dates. Source gaps, unverified links, bad dates or Won values; verify against CRM.",
+      "name": "yob-lead-source-deal-quality",
+      "query": "yob-lead-source-attributed-deals",
+      "sort_order": 14,
+      "title": "Deal Attribution Exceptions - All Dates",
+      "workbook": "yob-lead-source"
+    }
+  },
+  "dashboards": {
+    "yob-lead-source-lead-source": {
+      "name": "yob-lead-source-lead-source",
+      "title": "Lead Source",
+      "vertical_compact_layout": 1,
+      "visible_to_roles": [
+        {
+          "role": "CRM Business Owner"
+        },
+        {
+          "role": "Sales Manager"
+        }
+      ],
+      "workbook": "yob-lead-source",
+      "items": [
+        {
+          "type": "filter",
+          "filter_name": "Lead Creation Period",
+          "filter_type": "Date",
+          "links": {
+            "yob-lead-source-lead-kpis": "`yob-lead-source-q-leads`.`lead_created_at`",
+            "yob-lead-source-leads-by-source": "`yob-lead-source-q-leads`.`lead_created_at`",
+            "yob-lead-source-opportunities-by-source": "`yob-lead-source-q-leads`.`lead_created_at`",
+            "yob-lead-source-lead-source-summary": "`yob-lead-source-q-leads`.`lead_created_at`",
+            "yob-lead-source-lead-detail": "`yob-lead-source-q-leads`.`lead_created_at`"
+          },
+          "default_operator": "within",
+          "default_value": "last 3 months (include current)",
+          "icon": "calendar",
+          "layout": {
+            "i": "d13-item-1",
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 2
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 0,
+              "w": 20,
+              "h": 2
+            }
+          }
+        },
+        {
+          "type": "filter",
+          "filter_name": "Closure Period",
+          "filter_type": "Date",
+          "links": {
+            "yob-lead-source-closure-kpis": "`yob-lead-source-attributed-deals`.`outcome_date`",
+            "yob-lead-source-confirmed-by-source": "`yob-lead-source-attributed-deals`.`outcome_date`",
+            "yob-lead-source-outcomes-by-source": "`yob-lead-source-attributed-deals`.`outcome_date`",
+            "yob-lead-source-closure-source-summary": "`yob-lead-source-attributed-deals`.`outcome_date`",
+            "yob-lead-source-direct-closure-kpis": "`yob-lead-source-attributed-deals`.`outcome_date`",
+            "yob-lead-source-closure-detail": "`yob-lead-source-attributed-deals`.`outcome_date`"
+          },
+          "default_operator": "within",
+          "default_value": "current month",
+          "icon": "calendar",
+          "layout": {
+            "i": "d13-item-2",
+            "x": 10,
+            "y": 0,
+            "w": 10,
+            "h": 2
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 2,
+              "w": 20,
+              "h": 2
+            }
+          }
+        },
+        {
+          "type": "filter",
+          "filter_name": "Source",
+          "filter_type": "String",
+          "links": {
+            "yob-lead-source-lead-kpis": "`yob-lead-source-q-leads`.`source`",
+            "yob-lead-source-leads-by-source": "`yob-lead-source-q-leads`.`source`",
+            "yob-lead-source-opportunities-by-source": "`yob-lead-source-q-leads`.`source`",
+            "yob-lead-source-lead-source-summary": "`yob-lead-source-q-leads`.`source`",
+            "yob-lead-source-lead-detail": "`yob-lead-source-q-leads`.`source`",
+            "yob-lead-source-lead-quality": "`yob-lead-source-q-leads`.`source`",
+            "yob-lead-source-closure-kpis": "`yob-lead-source-attributed-deals`.`attributed_source`",
+            "yob-lead-source-confirmed-by-source": "`yob-lead-source-attributed-deals`.`attributed_source`",
+            "yob-lead-source-outcomes-by-source": "`yob-lead-source-attributed-deals`.`attributed_source`",
+            "yob-lead-source-closure-source-summary": "`yob-lead-source-attributed-deals`.`attributed_source`",
+            "yob-lead-source-direct-closure-kpis": "`yob-lead-source-attributed-deals`.`attributed_source`",
+            "yob-lead-source-closure-detail": "`yob-lead-source-attributed-deals`.`attributed_source`",
+            "yob-lead-source-all-date-quality-kpis": "`yob-lead-source-attributed-deals`.`attributed_source`",
+            "yob-lead-source-deal-quality": "`yob-lead-source-attributed-deals`.`attributed_source`"
+          },
+          "layout": {
+            "i": "d13-item-3",
+            "x": 0,
+            "y": 2,
+            "w": 8,
+            "h": 2
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 4,
+              "w": 20,
+              "h": 2
+            }
+          }
+        },
+        {
+          "type": "filter",
+          "filter_name": "Lead Owner",
+          "filter_type": "String",
+          "links": {
+            "yob-lead-source-lead-kpis": "`yob-lead-source-q-leads`.`owner_label`",
+            "yob-lead-source-leads-by-source": "`yob-lead-source-q-leads`.`owner_label`",
+            "yob-lead-source-opportunities-by-source": "`yob-lead-source-q-leads`.`owner_label`",
+            "yob-lead-source-lead-source-summary": "`yob-lead-source-q-leads`.`owner_label`",
+            "yob-lead-source-lead-detail": "`yob-lead-source-q-leads`.`owner_label`",
+            "yob-lead-source-lead-quality": "`yob-lead-source-q-leads`.`owner_label`"
+          },
+          "layout": {
+            "i": "d13-item-4",
+            "x": 8,
+            "y": 2,
+            "w": 6,
+            "h": 2
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 6,
+              "w": 20,
+              "h": 2
+            }
+          }
+        },
+        {
+          "type": "filter",
+          "filter_name": "Deal Owner",
+          "filter_type": "String",
+          "links": {
+            "yob-lead-source-closure-kpis": "`yob-lead-source-attributed-deals`.`owner_label`",
+            "yob-lead-source-confirmed-by-source": "`yob-lead-source-attributed-deals`.`owner_label`",
+            "yob-lead-source-outcomes-by-source": "`yob-lead-source-attributed-deals`.`owner_label`",
+            "yob-lead-source-closure-source-summary": "`yob-lead-source-attributed-deals`.`owner_label`",
+            "yob-lead-source-direct-closure-kpis": "`yob-lead-source-attributed-deals`.`owner_label`",
+            "yob-lead-source-closure-detail": "`yob-lead-source-attributed-deals`.`owner_label`",
+            "yob-lead-source-all-date-quality-kpis": "`yob-lead-source-attributed-deals`.`owner_label`",
+            "yob-lead-source-deal-quality": "`yob-lead-source-attributed-deals`.`owner_label`"
+          },
+          "layout": {
+            "i": "d13-item-5",
+            "x": 14,
+            "y": 2,
+            "w": 6,
+            "h": 2
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 8,
+              "w": 20,
+              "h": 2
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "<h3>Enquiries and lead conversion</h3><p>Lead creation cohort. Conversion is counted once per lead; linked opportunities can be multiple. Lead Owner applies here.</p>",
+          "layout": {
+            "i": "d13-item-6",
+            "x": 0,
+            "y": 4,
+            "w": 20,
+            "h": 3
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 10,
+              "w": 20,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-lead-kpis",
+          "reading": "Total Leads",
+          "layout": {
+            "i": "d13-item-7",
+            "x": 0,
+            "y": 7,
+            "w": 4,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 14,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-lead-kpis",
+          "reading": "Converted Leads",
+          "layout": {
+            "i": "d13-item-8",
+            "x": 4,
+            "y": 7,
+            "w": 4,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 10,
+              "y": 14,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-lead-kpis",
+          "reading": "Unconverted Leads",
+          "layout": {
+            "i": "d13-item-9",
+            "x": 8,
+            "y": 7,
+            "w": 4,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 18,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-lead-kpis",
+          "reading": "Conversion Rate",
+          "layout": {
+            "i": "d13-item-10",
+            "x": 12,
+            "y": 7,
+            "w": 4,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 10,
+              "y": 18,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-lead-kpis",
+          "reading": "Lead-Sourced Opportunities",
+          "layout": {
+            "i": "d13-item-11",
+            "x": 16,
+            "y": 7,
+            "w": 4,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 22,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-leads-by-source",
+          "layout": {
+            "i": "d13-item-12",
+            "x": 0,
+            "y": 11,
+            "w": 10,
+            "h": 13
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 26,
+              "w": 20,
+              "h": 13
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-opportunities-by-source",
+          "layout": {
+            "i": "d13-item-13",
+            "x": 10,
+            "y": 11,
+            "w": 10,
+            "h": 13
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 39,
+              "w": 20,
+              "h": 13
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-lead-source-summary",
+          "layout": {
+            "i": "d13-item-14",
+            "x": 0,
+            "y": 24,
+            "w": 20,
+            "h": 12
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 52,
+              "w": 20,
+              "h": 14
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "<h3>Closed business by attributed source</h3><p>Closure period, independent of lead creation. Linked lead source wins over deal source. Current deal owner; positive INR Won deal value.</p>",
+          "layout": {
+            "i": "d13-item-15",
+            "x": 0,
+            "y": 36,
+            "w": 20,
+            "h": 3
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 66,
+              "w": 20,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-closure-kpis",
+          "reading": "Closed Deals",
+          "layout": {
+            "i": "d13-item-16",
+            "x": 0,
+            "y": 39,
+            "w": 4,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 70,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-closure-kpis",
+          "reading": "Won Deals",
+          "layout": {
+            "i": "d13-item-17",
+            "x": 4,
+            "y": 39,
+            "w": 4,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 10,
+              "y": 70,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-closure-kpis",
+          "reading": "Lost Deals",
+          "layout": {
+            "i": "d13-item-18",
+            "x": 8,
+            "y": 39,
+            "w": 4,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 74,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-closure-kpis",
+          "reading": "Win Rate",
+          "layout": {
+            "i": "d13-item-19",
+            "x": 12,
+            "y": 39,
+            "w": 4,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 10,
+              "y": 74,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-closure-kpis",
+          "reading": "Confirmed Business",
+          "layout": {
+            "i": "d13-item-20",
+            "x": 16,
+            "y": 39,
+            "w": 4,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 78,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-confirmed-by-source",
+          "layout": {
+            "i": "d13-item-21",
+            "x": 0,
+            "y": 43,
+            "w": 10,
+            "h": 13
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 82,
+              "w": 20,
+              "h": 13
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-outcomes-by-source",
+          "layout": {
+            "i": "d13-item-22",
+            "x": 10,
+            "y": 43,
+            "w": 10,
+            "h": 13
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 95,
+              "w": 20,
+              "h": 13
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-closure-source-summary",
+          "layout": {
+            "i": "d13-item-23",
+            "x": 0,
+            "y": 56,
+            "w": 20,
+            "h": 13
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 108,
+              "w": 20,
+              "h": 15
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "<h3>Direct deals within closure period</h3><p>No lead reference. These are subsets of closed outcomes, never part of the lead conversion denominator.</p>",
+          "layout": {
+            "i": "d13-item-24",
+            "x": 0,
+            "y": 69,
+            "w": 20,
+            "h": 3
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 123,
+              "w": 20,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-direct-closure-kpis",
+          "reading": "Direct Closed Deals",
+          "layout": {
+            "i": "d13-item-25",
+            "x": 0,
+            "y": 72,
+            "w": 10,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 127,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-direct-closure-kpis",
+          "reading": "Direct Confirmed Business",
+          "layout": {
+            "i": "d13-item-26",
+            "x": 10,
+            "y": 72,
+            "w": 10,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 10,
+              "y": 127,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "<h3>Record details</h3><p>Lead detail follows lead creation period. Closed deal detail follows closure period; source attribution and mismatch are explicit.</p>",
+          "layout": {
+            "i": "d13-item-27",
+            "x": 0,
+            "y": 76,
+            "w": 20,
+            "h": 3
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 131,
+              "w": 20,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-lead-detail",
+          "layout": {
+            "i": "d13-item-28",
+            "x": 0,
+            "y": 79,
+            "w": 20,
+            "h": 16
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 135,
+              "w": 20,
+              "h": 18
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-closure-detail",
+          "layout": {
+            "i": "d13-item-29",
+            "x": 0,
+            "y": 95,
+            "w": 20,
+            "h": 18
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 153,
+              "w": 20,
+              "h": 20
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "<h3>All-date data quality and deal origin</h3><p>Independent of both period filters. Source and the corresponding owner filter still apply. Direct deal count includes all statuses.</p>",
+          "layout": {
+            "i": "d13-item-30",
+            "x": 0,
+            "y": 113,
+            "w": 20,
+            "h": 3
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 173,
+              "w": 20,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-all-date-quality-kpis",
+          "reading": "Direct Deals (All Dates)",
+          "layout": {
+            "i": "d13-item-31",
+            "x": 0,
+            "y": 116,
+            "w": 4,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 177,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-all-date-quality-kpis",
+          "reading": "Unverified Lead Links",
+          "layout": {
+            "i": "d13-item-32",
+            "x": 4,
+            "y": 116,
+            "w": 4,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 10,
+              "y": 177,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-all-date-quality-kpis",
+          "reading": "Source Mismatches",
+          "layout": {
+            "i": "d13-item-33",
+            "x": 8,
+            "y": 116,
+            "w": 4,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 181,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-all-date-quality-kpis",
+          "reading": "Unknown Closure Dates",
+          "layout": {
+            "i": "d13-item-34",
+            "x": 12,
+            "y": 116,
+            "w": 4,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 10,
+              "y": 181,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-all-date-quality-kpis",
+          "reading": "Invalid Won Values",
+          "layout": {
+            "i": "d13-item-35",
+            "x": 16,
+            "y": 116,
+            "w": 4,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 185,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-lead-quality",
+          "layout": {
+            "i": "d13-item-36",
+            "x": 0,
+            "y": 120,
+            "w": 20,
+            "h": 15
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 189,
+              "w": 20,
+              "h": 17
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-lead-source-deal-quality",
+          "layout": {
+            "i": "d13-item-37",
+            "x": 0,
+            "y": 135,
+            "w": 20,
+            "h": 18
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 206,
+              "w": 20,
+              "h": 20
+            }
+          }
+        }
+      ]
+    }
+  },
+  "folders": []
+}

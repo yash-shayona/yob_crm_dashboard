@@ -1,0 +1,70 @@
+{
+ "doctype": "DocType",
+ "name": "CRM Sales Target",
+ "module": "YOB CRM Dashboard",
+ "engine": "InnoDB",
+ "field_order": [
+  "salesperson",
+  "period_start",
+  "period_end",
+  "revenue_target",
+  "deal_count_target",
+  "currency"
+ ],
+ "fields": [
+  {
+   "label": "Salesperson",
+   "fieldname": "salesperson",
+   "fieldtype": "Link",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "label": "Period Start",
+   "fieldname": "period_start",
+   "fieldtype": "Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "label": "Period End",
+   "fieldname": "period_end",
+   "fieldtype": "Date",
+   "reqd": 1
+  },
+  {
+   "label": "Revenue Target",
+   "fieldname": "revenue_target",
+   "fieldtype": "Currency",
+   "reqd": 1,
+   "options": "currency",
+   "in_list_view": 1,
+   "description": "Pre-tax monthly revenue goal."
+  },
+  {
+   "label": "Deal Count Target",
+   "fieldname": "deal_count_target",
+   "fieldtype": "Int",
+   "non_negative": 1
+  },
+  {
+   "label": "Currency",
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "default": "INR",
+   "reqd": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "create": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "period_start",
+ "sort_order": "DESC"
+}

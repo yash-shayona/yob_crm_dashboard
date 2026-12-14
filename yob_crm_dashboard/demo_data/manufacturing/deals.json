@@ -1,0 +1,4195 @@
+{
+    "schema_version": 1,
+    "profile": "manufacturing",
+    "currency": "INR",
+    "deals": [
+        {
+            "lead_id": "MFG-L-001",
+            "lead_email": "yob.mfg.c001@example.com",
+            "organization": "Aarohan Commercial Developments",
+            "deal_owner": "yob.mfg.vikram@example.com",
+            "existing_contact": true,
+            "status": "Negotiation",
+            "stage_days_ago": 10,
+            "forecast_bucket": "next_month",
+            "forecast_day": 16,
+            "last_contact_days_ago": 1,
+            "hold_days_offset": null,
+            "next_step": "Discuss commercial terms and delivery schedule",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M08",
+                    "qty": 1,
+                    "rate": 780000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 1,
+                    "rate": 110000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A06",
+                    "qty": 1,
+                    "rate": 240000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1130000,
+            "expected_deal_value": 1130000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-002",
+            "lead_email": "yob.mfg.c002@example.com",
+            "organization": "Aarohan Commercial Developments",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Lost",
+            "stage_days_ago": 17,
+            "forecast_bucket": "closed",
+            "forecast_day": 19,
+            "last_contact_days_ago": 1,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": "Unresponsive Prospect",
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M07",
+                    "qty": 1,
+                    "rate": 2100000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 2,
+                    "rate": 110000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V01",
+                    "qty": 1,
+                    "rate": 150000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2470000,
+            "expected_deal_value": 2470000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-003",
+            "lead_email": "yob.mfg.c003@example.com",
+            "organization": "Navdhara Building Blocks",
+            "deal_owner": "yob.mfg.vikram@example.com",
+            "existing_contact": true,
+            "status": "Ready to Close",
+            "stage_days_ago": 10,
+            "forecast_bucket": "overdue",
+            "forecast_day": 23,
+            "last_contact_days_ago": 25,
+            "hold_days_offset": null,
+            "next_step": "Confirm purchase approval and order date",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-A01",
+                    "qty": 1,
+                    "rate": 250000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 250000,
+            "expected_deal_value": 250000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-004",
+            "lead_email": "yob.mfg.c004@example.com",
+            "organization": "Navdhara Building Blocks",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": true,
+            "status": "Demo/Making",
+            "stage_days_ago": 10,
+            "forecast_bucket": "next_month",
+            "forecast_day": 12,
+            "last_contact_days_ago": 4,
+            "hold_days_offset": null,
+            "next_step": "Arrange machine demonstration and technical review",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 1,
+                    "rate": 350000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 350000,
+            "expected_deal_value": 350000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-005",
+            "lead_email": "yob.mfg.c005@example.com",
+            "organization": "Vistaar Construction Traders",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": true,
+            "status": "Negotiation",
+            "stage_days_ago": 12,
+            "forecast_bucket": "next_month",
+            "forecast_day": 23,
+            "last_contact_days_ago": 25,
+            "hold_days_offset": null,
+            "next_step": "Discuss commercial terms and delivery schedule",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M02",
+                    "qty": 2,
+                    "rate": 1250000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2500000,
+            "expected_deal_value": 2500000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-006",
+            "lead_email": "yob.mfg.c006@example.com",
+            "organization": "Vistaar Construction Traders",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": true,
+            "status": "Lost",
+            "stage_days_ago": 0,
+            "forecast_bucket": "closed",
+            "forecast_day": 16,
+            "last_contact_days_ago": 12,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": "Missing Features",
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M08",
+                    "qty": 2,
+                    "rate": 780000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V01",
+                    "qty": 3,
+                    "rate": 150000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2010000,
+            "expected_deal_value": 2010000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-007",
+            "lead_email": "yob.mfg.c007@example.com",
+            "organization": "Setubandh Property Ventures",
+            "deal_owner": "yob.mfg.neha@example.com",
+            "existing_contact": true,
+            "status": "Lost",
+            "stage_days_ago": 52,
+            "forecast_bucket": "closed",
+            "forecast_day": 13,
+            "last_contact_days_ago": 8,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": "Unresponsive Prospect",
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M03",
+                    "qty": 1,
+                    "rate": 1800000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V01",
+                    "qty": 2,
+                    "rate": 150000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2100000,
+            "expected_deal_value": 2100000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-008",
+            "lead_email": "yob.mfg.c008@example.com",
+            "organization": "Setubandh Property Ventures",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Lost",
+            "stage_days_ago": 13,
+            "forecast_bucket": "closed",
+            "forecast_day": 10,
+            "last_contact_days_ago": 18,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": "Long Sales Cycle",
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M01",
+                    "qty": 1,
+                    "rate": 2800000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 1,
+                    "rate": 350000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A06",
+                    "qty": 1,
+                    "rate": 240000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 3390000,
+            "expected_deal_value": 3390000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-009",
+            "lead_email": "yob.mfg.c009@example.com",
+            "organization": "Nirmitek Machinery Components",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "Qualification",
+            "stage_days_ago": 5,
+            "forecast_bucket": "overdue",
+            "forecast_day": 18,
+            "last_contact_days_ago": 1,
+            "hold_days_offset": null,
+            "next_step": "Confirm project requirements and machine capacity",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M03",
+                    "qty": 1,
+                    "rate": 1800000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 2,
+                    "rate": 110000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2020000,
+            "expected_deal_value": 2020000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-010",
+            "lead_email": "yob.mfg.c010@example.com",
+            "organization": "Nirmitek Machinery Components",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 17,
+            "forecast_bucket": "closed",
+            "forecast_day": 18,
+            "last_contact_days_ago": 2,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M06",
+                    "qty": 1,
+                    "rate": 1450000,
+                    "discount_percentage": 5
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 2,
+                    "rate": 85000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A01",
+                    "qty": 2,
+                    "rate": 250000,
+                    "discount_percentage": 5
+                }
+            ],
+            "total": 2120000,
+            "expected_deal_value": 2022500,
+            "deal_value": 2022500
+        },
+        {
+            "lead_id": "MFG-L-011",
+            "lead_email": "yob.mfg.c011@example.com",
+            "organization": "Vardhitek Mechanical Works",
+            "deal_owner": "yob.mfg.neha@example.com",
+            "existing_contact": true,
+            "status": "Lost",
+            "stage_days_ago": 5,
+            "forecast_bucket": "closed",
+            "forecast_day": 11,
+            "last_contact_days_ago": 25,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": "Unresponsive Prospect",
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M01",
+                    "qty": 1,
+                    "rate": 2800000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 3,
+                    "rate": 350000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V03",
+                    "qty": 1,
+                    "rate": 75000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 3925000,
+            "expected_deal_value": 3925000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-012",
+            "lead_email": "yob.mfg.c012@example.com",
+            "organization": "Vardhitek Mechanical Works",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Lost",
+            "stage_days_ago": 28,
+            "forecast_bucket": "closed",
+            "forecast_day": 22,
+            "last_contact_days_ago": 12,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": "Budget Constraints",
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-V03",
+                    "qty": 2,
+                    "rate": 75000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 150000,
+            "expected_deal_value": 150000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-013",
+            "lead_email": "yob.mfg.c013@example.com",
+            "organization": "Pragati Material Handling",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Lost",
+            "stage_days_ago": 38,
+            "forecast_bucket": "closed",
+            "forecast_day": 10,
+            "last_contact_days_ago": 2,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": "Pricing",
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M04",
+                    "qty": 1,
+                    "rate": 4500000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 1,
+                    "rate": 85000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 4585000,
+            "expected_deal_value": 4585000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-014",
+            "lead_email": "yob.mfg.c014@example.com",
+            "organization": "Pragati Material Handling",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Ready to Close",
+            "stage_days_ago": 2,
+            "forecast_bucket": "next_month",
+            "forecast_day": 10,
+            "last_contact_days_ago": 1,
+            "hold_days_offset": null,
+            "next_step": "Confirm purchase approval and order date",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M08",
+                    "qty": 1,
+                    "rate": 780000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 3,
+                    "rate": 85000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A01",
+                    "qty": 1,
+                    "rate": 250000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1285000,
+            "expected_deal_value": 1285000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-015",
+            "lead_email": "yob.mfg.c015@example.com",
+            "organization": "Dhruvanta Mould Engineering",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "Qualification",
+            "stage_days_ago": 20,
+            "forecast_bucket": "next_month",
+            "forecast_day": 6,
+            "last_contact_days_ago": 2,
+            "hold_days_offset": null,
+            "next_step": "Confirm project requirements and machine capacity",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M08",
+                    "qty": 2,
+                    "rate": 780000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A05",
+                    "qty": 1,
+                    "rate": 185000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A06",
+                    "qty": 1,
+                    "rate": 240000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1985000,
+            "expected_deal_value": 1985000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-016",
+            "lead_email": "yob.mfg.c016@example.com",
+            "organization": "Dhruvanta Mould Engineering",
+            "deal_owner": "yob.mfg.karan@example.com",
+            "existing_contact": true,
+            "status": "Lost",
+            "stage_days_ago": 12,
+            "forecast_bucket": "closed",
+            "forecast_day": 6,
+            "last_contact_days_ago": 1,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": "Unresponsive Prospect",
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M04",
+                    "qty": 1,
+                    "rate": 4500000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A01",
+                    "qty": 1,
+                    "rate": 250000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A05",
+                    "qty": 3,
+                    "rate": 185000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 5305000,
+            "expected_deal_value": 5305000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-017",
+            "lead_email": "yob.mfg.c017@example.com",
+            "organization": "Shilpava Automation Works",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Negotiation",
+            "stage_days_ago": 6,
+            "forecast_bucket": "next_month",
+            "forecast_day": 13,
+            "last_contact_days_ago": 1,
+            "hold_days_offset": null,
+            "next_step": "Discuss commercial terms and delivery schedule",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M05",
+                    "qty": 2,
+                    "rate": 1600000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V01",
+                    "qty": 1,
+                    "rate": 150000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 3350000,
+            "expected_deal_value": 3350000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-018",
+            "lead_email": "yob.mfg.c018@example.com",
+            "organization": "Udayan Industrial Tools",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Proposal/Quotation",
+            "stage_days_ago": 0,
+            "forecast_bucket": "this_month",
+            "forecast_day": 6,
+            "last_contact_days_ago": 1,
+            "hold_days_offset": null,
+            "next_step": "Review quotation with purchase team",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-S02",
+                    "qty": 1,
+                    "rate": 48000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V01",
+                    "qty": 1,
+                    "rate": 150000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A06",
+                    "qty": 3,
+                    "rate": 240000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 918000,
+            "expected_deal_value": 918000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-019",
+            "lead_email": "yob.mfg.c019@example.com",
+            "organization": "Udayan Industrial Tools",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": true,
+            "status": "Lost",
+            "stage_days_ago": 2,
+            "forecast_bucket": "closed",
+            "forecast_day": 4,
+            "last_contact_days_ago": 8,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": "Pricing",
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M06",
+                    "qty": 1,
+                    "rate": 1450000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V01",
+                    "qty": 3,
+                    "rate": 150000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1900000,
+            "expected_deal_value": 1900000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-020",
+            "lead_email": "yob.mfg.c020@example.com",
+            "organization": "Sankalp Construction Equipment",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "Lost",
+            "stage_days_ago": 3,
+            "forecast_bucket": "closed",
+            "forecast_day": 7,
+            "last_contact_days_ago": 12,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": "Unresponsive Prospect",
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M06",
+                    "qty": 1,
+                    "rate": 1450000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 1,
+                    "rate": 85000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1535000,
+            "expected_deal_value": 1535000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-021",
+            "lead_email": "yob.mfg.c021@example.com",
+            "organization": "Sankalp Construction Equipment",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Proposal/Quotation",
+            "stage_days_ago": 13,
+            "forecast_bucket": "next_month",
+            "forecast_day": 6,
+            "last_contact_days_ago": 0,
+            "hold_days_offset": null,
+            "next_step": "Review quotation with purchase team",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M03",
+                    "qty": 2,
+                    "rate": 1800000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 3600000,
+            "expected_deal_value": 3600000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-022",
+            "lead_email": "yob.mfg.c022@example.com",
+            "organization": "Avirat Structural Projects",
+            "deal_owner": "yob.mfg.karan@example.com",
+            "existing_contact": true,
+            "status": "Demo/Making",
+            "stage_days_ago": 1,
+            "forecast_bucket": "next_month",
+            "forecast_day": 12,
+            "last_contact_days_ago": 2,
+            "hold_days_offset": null,
+            "next_step": "Arrange machine demonstration and technical review",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M07",
+                    "qty": 1,
+                    "rate": 2100000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 1,
+                    "rate": 85000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V02",
+                    "qty": 1,
+                    "rate": 35000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2220000,
+            "expected_deal_value": 2220000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-023",
+            "lead_email": "yob.mfg.c023@example.com",
+            "organization": "Avirat Structural Projects",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Proposal/Quotation",
+            "stage_days_ago": 25,
+            "forecast_bucket": "next_month",
+            "forecast_day": 11,
+            "last_contact_days_ago": 2,
+            "hold_days_offset": null,
+            "next_step": "Review quotation with purchase team",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M03",
+                    "qty": 2,
+                    "rate": 1800000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 1,
+                    "rate": 110000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 2,
+                    "rate": 350000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V01",
+                    "qty": 1,
+                    "rate": 150000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 4560000,
+            "expected_deal_value": 4560000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-024",
+            "lead_email": "yob.mfg.c024@example.com",
+            "organization": "Aarunya Machinery Traders",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 2,
+            "forecast_bucket": "closed",
+            "forecast_day": 15,
+            "last_contact_days_ago": 2,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M03",
+                    "qty": 1,
+                    "rate": 1800000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1800000,
+            "expected_deal_value": 1800000,
+            "deal_value": 1800000
+        },
+        {
+            "lead_id": "MFG-L-025",
+            "lead_email": "yob.mfg.c025@example.com",
+            "organization": "Aarunya Machinery Traders",
+            "deal_owner": "yob.mfg.vikram@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 1,
+            "forecast_bucket": "closed",
+            "forecast_day": 3,
+            "last_contact_days_ago": 0,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M08",
+                    "qty": 1,
+                    "rate": 780000,
+                    "discount_percentage": 5
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A05",
+                    "qty": 3,
+                    "rate": 185000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A06",
+                    "qty": 3,
+                    "rate": 240000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2055000,
+            "expected_deal_value": 2016000,
+            "deal_value": 2016000
+        },
+        {
+            "lead_id": "MFG-L-026",
+            "lead_email": "yob.mfg.c026@example.com",
+            "organization": "Kriyan Engineering Works",
+            "deal_owner": "yob.mfg.karan@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 4,
+            "forecast_bucket": "closed",
+            "forecast_day": 13,
+            "last_contact_days_ago": 0,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-V03",
+                    "qty": 1,
+                    "rate": 75000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 2,
+                    "rate": 350000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A06",
+                    "qty": 3,
+                    "rate": 240000,
+                    "discount_percentage": 10
+                }
+            ],
+            "total": 1495000,
+            "expected_deal_value": 1423000,
+            "deal_value": 1423000
+        },
+        {
+            "lead_id": "MFG-L-027",
+            "lead_email": "yob.mfg.c027@example.com",
+            "organization": "Vistara Concrete Tiles",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 21,
+            "forecast_bucket": "closed",
+            "forecast_day": 16,
+            "last_contact_days_ago": 12,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M04",
+                    "qty": 1,
+                    "rate": 4500000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 4500000,
+            "expected_deal_value": 4500000,
+            "deal_value": 4500000
+        },
+        {
+            "lead_id": "MFG-L-028",
+            "lead_email": "yob.mfg.c028@example.com",
+            "organization": "Anvay Concrete Blocks",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 4,
+            "forecast_bucket": "closed",
+            "forecast_day": 5,
+            "last_contact_days_ago": 25,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M06",
+                    "qty": 1,
+                    "rate": 1450000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 3,
+                    "rate": 350000,
+                    "discount_percentage": 10
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A06",
+                    "qty": 2,
+                    "rate": 240000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V01",
+                    "qty": 1,
+                    "rate": 150000,
+                    "discount_percentage": 5
+                }
+            ],
+            "total": 3130000,
+            "expected_deal_value": 3017500,
+            "deal_value": 3017500
+        },
+        {
+            "lead_id": "MFG-L-029",
+            "lead_email": "yob.mfg.c029@example.com",
+            "organization": "Anvay Concrete Blocks",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "Proposal/Quotation",
+            "stage_days_ago": 3,
+            "forecast_bucket": "next_month",
+            "forecast_day": 12,
+            "last_contact_days_ago": 0,
+            "hold_days_offset": null,
+            "next_step": "Review quotation with purchase team",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M01",
+                    "qty": 1,
+                    "rate": 2800000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2800000,
+            "expected_deal_value": 2800000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-030",
+            "lead_email": "yob.mfg.c030@example.com",
+            "organization": "Shilpayan Buildcon Projects",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": true,
+            "status": "Lost",
+            "stage_days_ago": 38,
+            "forecast_bucket": "closed",
+            "forecast_day": 4,
+            "last_contact_days_ago": 2,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": "Long Sales Cycle",
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 3,
+                    "rate": 350000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V01",
+                    "qty": 3,
+                    "rate": 150000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-S01",
+                    "qty": 3,
+                    "rate": 65000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1695000,
+            "expected_deal_value": 1695000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-031",
+            "lead_email": "yob.mfg.c031@example.com",
+            "organization": "Shilpayan Buildcon Projects",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 14,
+            "forecast_bucket": "closed",
+            "forecast_day": 7,
+            "last_contact_days_ago": 12,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-S03",
+                    "qty": 1,
+                    "rate": 55000,
+                    "discount_percentage": 5
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A05",
+                    "qty": 1,
+                    "rate": 185000,
+                    "discount_percentage": 10
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A01",
+                    "qty": 3,
+                    "rate": 250000,
+                    "discount_percentage": 5
+                }
+            ],
+            "total": 990000,
+            "expected_deal_value": 931250,
+            "deal_value": 931250
+        },
+        {
+            "lead_id": "MFG-L-032",
+            "lead_email": "yob.mfg.c032@example.com",
+            "organization": "Navsrijan Concrete Equipment Works",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Proposal/Quotation",
+            "stage_days_ago": 17,
+            "forecast_bucket": "next_month",
+            "forecast_day": 8,
+            "last_contact_days_ago": 2,
+            "hold_days_offset": null,
+            "next_step": "Review quotation with purchase team",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M05",
+                    "qty": 2,
+                    "rate": 1600000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 3,
+                    "rate": 350000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 4250000,
+            "expected_deal_value": 4250000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-033",
+            "lead_email": "yob.mfg.c033@example.com",
+            "organization": "Navsrijan Concrete Equipment Works",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": true,
+            "status": "Proposal/Quotation",
+            "stage_days_ago": 1,
+            "forecast_bucket": "next_month",
+            "forecast_day": 20,
+            "last_contact_days_ago": 18,
+            "hold_days_offset": null,
+            "next_step": "Review quotation with purchase team",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M06",
+                    "qty": 2,
+                    "rate": 1450000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A05",
+                    "qty": 3,
+                    "rate": 185000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A01",
+                    "qty": 3,
+                    "rate": 250000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V02",
+                    "qty": 1,
+                    "rate": 35000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 4240000,
+            "expected_deal_value": 4240000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-034",
+            "lead_email": "yob.mfg.c034@example.com",
+            "organization": "Drishant Hydraulic Systems",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 46,
+            "forecast_bucket": "closed",
+            "forecast_day": 19,
+            "last_contact_days_ago": 2,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M05",
+                    "qty": 1,
+                    "rate": 1600000,
+                    "discount_percentage": 5
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 1,
+                    "rate": 350000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1950000,
+            "expected_deal_value": 1870000,
+            "deal_value": 1870000
+        },
+        {
+            "lead_id": "MFG-L-035",
+            "lead_email": "yob.mfg.c035@example.com",
+            "organization": "Drishant Hydraulic Systems",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 25,
+            "forecast_bucket": "closed",
+            "forecast_day": 8,
+            "last_contact_days_ago": 18,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M01",
+                    "qty": 1,
+                    "rate": 2800000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V01",
+                    "qty": 3,
+                    "rate": 150000,
+                    "discount_percentage": 5
+                }
+            ],
+            "total": 3250000,
+            "expected_deal_value": 3227500,
+            "deal_value": 3227500
+        },
+        {
+            "lead_id": "MFG-L-036",
+            "lead_email": "yob.mfg.c036@example.com",
+            "organization": "Yuktika Precast Systems",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 19,
+            "forecast_bucket": "closed",
+            "forecast_day": 11,
+            "last_contact_days_ago": 18,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M07",
+                    "qty": 2,
+                    "rate": 2100000,
+                    "discount_percentage": 10
+                }
+            ],
+            "total": 4200000,
+            "expected_deal_value": 3780000,
+            "deal_value": 3780000
+        },
+        {
+            "lead_id": "MFG-L-037",
+            "lead_email": "yob.mfg.c037@example.com",
+            "organization": "Yuktika Precast Systems",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 55,
+            "forecast_bucket": "closed",
+            "forecast_day": 6,
+            "last_contact_days_ago": 18,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-V03",
+                    "qty": 1,
+                    "rate": 75000,
+                    "discount_percentage": 10
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 1,
+                    "rate": 85000,
+                    "discount_percentage": 10
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-S03",
+                    "qty": 1,
+                    "rate": 55000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 215000,
+            "expected_deal_value": 199000,
+            "deal_value": 199000
+        },
+        {
+            "lead_id": "MFG-L-038",
+            "lead_email": "yob.mfg.c038@example.com",
+            "organization": "Aarohan Civil Contractors",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": true,
+            "status": "Qualification",
+            "stage_days_ago": 34,
+            "forecast_bucket": "overdue",
+            "forecast_day": 18,
+            "last_contact_days_ago": 18,
+            "hold_days_offset": null,
+            "next_step": "Confirm project requirements and machine capacity",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-S02",
+                    "qty": 3,
+                    "rate": 48000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-S01",
+                    "qty": 3,
+                    "rate": 65000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 339000,
+            "expected_deal_value": 339000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-039",
+            "lead_email": "yob.mfg.c039@example.com",
+            "organization": "Aarohan Civil Contractors",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 26,
+            "forecast_bucket": "closed",
+            "forecast_day": 20,
+            "last_contact_days_ago": 8,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 2,
+                    "rate": 350000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 700000,
+            "expected_deal_value": 700000,
+            "deal_value": 700000
+        },
+        {
+            "lead_id": "MFG-L-040",
+            "lead_email": "yob.mfg.c040@example.com",
+            "organization": "Navdhara Infrastructure Works",
+            "deal_owner": "yob.mfg.vikram@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 41,
+            "forecast_bucket": "closed",
+            "forecast_day": 11,
+            "last_contact_days_ago": 18,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M05",
+                    "qty": 1,
+                    "rate": 1600000,
+                    "discount_percentage": 5
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 2,
+                    "rate": 85000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A05",
+                    "qty": 1,
+                    "rate": 185000,
+                    "discount_percentage": 5
+                }
+            ],
+            "total": 1955000,
+            "expected_deal_value": 1865750,
+            "deal_value": 1865750
+        },
+        {
+            "lead_id": "MFG-L-041",
+            "lead_email": "yob.mfg.c041@example.com",
+            "organization": "Navdhara Infrastructure Works",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": true,
+            "status": "Demo/Making",
+            "stage_days_ago": 5,
+            "forecast_bucket": "overdue",
+            "forecast_day": 20,
+            "last_contact_days_ago": 25,
+            "hold_days_offset": null,
+            "next_step": "Arrange machine demonstration and technical review",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M05",
+                    "qty": 1,
+                    "rate": 1600000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 3,
+                    "rate": 85000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V01",
+                    "qty": 1,
+                    "rate": 150000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2005000,
+            "expected_deal_value": 2005000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-042",
+            "lead_email": "yob.mfg.c042@example.com",
+            "organization": "Vistaar Precision Fabrication",
+            "deal_owner": "yob.mfg.karan@example.com",
+            "existing_contact": true,
+            "status": "Lost",
+            "stage_days_ago": 3,
+            "forecast_bucket": "closed",
+            "forecast_day": 3,
+            "last_contact_days_ago": 2,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": "Missing Features",
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M08",
+                    "qty": 1,
+                    "rate": 780000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 1,
+                    "rate": 350000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A06",
+                    "qty": 2,
+                    "rate": 240000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V01",
+                    "qty": 1,
+                    "rate": 150000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1760000,
+            "expected_deal_value": 1760000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-043",
+            "lead_email": "yob.mfg.c043@example.com",
+            "organization": "Vistaar Precision Fabrication",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "Ready to Close",
+            "stage_days_ago": 1,
+            "forecast_bucket": "this_month",
+            "forecast_day": 10,
+            "last_contact_days_ago": 25,
+            "hold_days_offset": null,
+            "next_step": "Confirm purchase approval and order date",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M03",
+                    "qty": 1,
+                    "rate": 1800000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 2,
+                    "rate": 110000,
+                    "discount_percentage": 10
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A05",
+                    "qty": 1,
+                    "rate": 185000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V03",
+                    "qty": 1,
+                    "rate": 75000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2280000,
+            "expected_deal_value": 2258000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-044",
+            "lead_email": "yob.mfg.c044@example.com",
+            "organization": "Setubandh Precast Materials",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 48,
+            "forecast_bucket": "closed",
+            "forecast_day": 22,
+            "last_contact_days_ago": 12,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M05",
+                    "qty": 1,
+                    "rate": 1600000,
+                    "discount_percentage": 5
+                }
+            ],
+            "total": 1600000,
+            "expected_deal_value": 1520000,
+            "deal_value": 1520000
+        },
+        {
+            "lead_id": "MFG-L-045",
+            "lead_email": "yob.mfg.c045@example.com",
+            "organization": "Nirmitek Urban Developers",
+            "deal_owner": "yob.mfg.karan@example.com",
+            "existing_contact": true,
+            "status": "Demo/Making",
+            "stage_days_ago": 2,
+            "forecast_bucket": "next_month",
+            "forecast_day": 16,
+            "last_contact_days_ago": 1,
+            "hold_days_offset": null,
+            "next_step": "Arrange machine demonstration and technical review",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M01",
+                    "qty": 1,
+                    "rate": 2800000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 1,
+                    "rate": 110000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2910000,
+            "expected_deal_value": 2910000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-046",
+            "lead_email": "yob.mfg.c046@example.com",
+            "organization": "Vardhitek Highway Projects",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Lost",
+            "stage_days_ago": 13,
+            "forecast_bucket": "closed",
+            "forecast_day": 7,
+            "last_contact_days_ago": 4,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": "Competition",
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M01",
+                    "qty": 1,
+                    "rate": 2800000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 3,
+                    "rate": 110000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 3130000,
+            "expected_deal_value": 3130000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-047",
+            "lead_email": "yob.mfg.c047@example.com",
+            "organization": "Vardhitek Highway Projects",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 89,
+            "forecast_bucket": "closed",
+            "forecast_day": 19,
+            "last_contact_days_ago": 1,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M05",
+                    "qty": 1,
+                    "rate": 1600000,
+                    "discount_percentage": 10
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 2,
+                    "rate": 350000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A05",
+                    "qty": 1,
+                    "rate": 185000,
+                    "discount_percentage": 10
+                }
+            ],
+            "total": 2485000,
+            "expected_deal_value": 2306500,
+            "deal_value": 2306500
+        },
+        {
+            "lead_id": "MFG-L-048",
+            "lead_email": "yob.mfg.c048@example.com",
+            "organization": "Pragati Site Development",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 4,
+            "forecast_bucket": "closed",
+            "forecast_day": 19,
+            "last_contact_days_ago": 8,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M06",
+                    "qty": 1,
+                    "rate": 1450000,
+                    "discount_percentage": 10
+                }
+            ],
+            "total": 1450000,
+            "expected_deal_value": 1305000,
+            "deal_value": 1305000
+        },
+        {
+            "lead_id": "MFG-L-049",
+            "lead_email": "yob.mfg.c049@example.com",
+            "organization": "Dhruvanta Industrial Distributors",
+            "deal_owner": "yob.mfg.vikram@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 53,
+            "forecast_bucket": "closed",
+            "forecast_day": 14,
+            "last_contact_days_ago": 1,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M07",
+                    "qty": 1,
+                    "rate": 2100000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A06",
+                    "qty": 1,
+                    "rate": 240000,
+                    "discount_percentage": 5
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 1,
+                    "rate": 350000,
+                    "discount_percentage": 10
+                }
+            ],
+            "total": 2690000,
+            "expected_deal_value": 2643000,
+            "deal_value": 2643000
+        },
+        {
+            "lead_id": "MFG-L-050",
+            "lead_email": "yob.mfg.c050@example.com",
+            "organization": "Dhruvanta Industrial Distributors",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 60,
+            "forecast_bucket": "closed",
+            "forecast_day": 10,
+            "last_contact_days_ago": 8,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M05",
+                    "qty": 1,
+                    "rate": 1600000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A01",
+                    "qty": 1,
+                    "rate": 250000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 1,
+                    "rate": 110000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1960000,
+            "expected_deal_value": 1960000,
+            "deal_value": 1960000
+        },
+        {
+            "lead_id": "MFG-L-051",
+            "lead_email": "yob.mfg.c051@example.com",
+            "organization": "Shilpava Machine Dealers",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Lost",
+            "stage_days_ago": 35,
+            "forecast_bucket": "closed",
+            "forecast_day": 17,
+            "last_contact_days_ago": 18,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": "Competition",
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M03",
+                    "qty": 1,
+                    "rate": 1800000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 3,
+                    "rate": 85000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 1,
+                    "rate": 110000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V02",
+                    "qty": 2,
+                    "rate": 35000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2235000,
+            "expected_deal_value": 2235000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-052",
+            "lead_email": "yob.mfg.c052@example.com",
+            "organization": "Shilpava Machine Dealers",
+            "deal_owner": "yob.mfg.karan@example.com",
+            "existing_contact": true,
+            "status": "Ready to Close",
+            "stage_days_ago": 2,
+            "forecast_bucket": "next_month",
+            "forecast_day": 13,
+            "last_contact_days_ago": 4,
+            "hold_days_offset": null,
+            "next_step": "Confirm purchase approval and order date",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M04",
+                    "qty": 1,
+                    "rate": 4500000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V02",
+                    "qty": 2,
+                    "rate": 35000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 4570000,
+            "expected_deal_value": 4570000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-053",
+            "lead_email": "yob.mfg.c053@example.com",
+            "organization": "Udayan Road Builders",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 14,
+            "forecast_bucket": "closed",
+            "forecast_day": 18,
+            "last_contact_days_ago": 25,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M04",
+                    "qty": 1,
+                    "rate": 4500000,
+                    "discount_percentage": 10
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A05",
+                    "qty": 1,
+                    "rate": 185000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 1,
+                    "rate": 110000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 4795000,
+            "expected_deal_value": 4345000,
+            "deal_value": 4345000
+        },
+        {
+            "lead_id": "MFG-L-054",
+            "lead_email": "yob.mfg.c054@example.com",
+            "organization": "Udayan Road Builders",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "Ready to Close",
+            "stage_days_ago": 6,
+            "forecast_bucket": "overdue",
+            "forecast_day": 6,
+            "last_contact_days_ago": 18,
+            "hold_days_offset": null,
+            "next_step": "Confirm purchase approval and order date",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M03",
+                    "qty": 1,
+                    "rate": 1800000,
+                    "discount_percentage": 5
+                }
+            ],
+            "total": 1800000,
+            "expected_deal_value": 1710000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-055",
+            "lead_email": "yob.mfg.c055@example.com",
+            "organization": "Sankalp Equipment Supply",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "Qualification",
+            "stage_days_ago": 20,
+            "forecast_bucket": "next_month",
+            "forecast_day": 4,
+            "last_contact_days_ago": 2,
+            "hold_days_offset": null,
+            "next_step": "Confirm project requirements and machine capacity",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M08",
+                    "qty": 1,
+                    "rate": 780000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A01",
+                    "qty": 1,
+                    "rate": 250000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 1,
+                    "rate": 350000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V03",
+                    "qty": 1,
+                    "rate": 75000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1455000,
+            "expected_deal_value": 1455000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-056",
+            "lead_email": "yob.mfg.c056@example.com",
+            "organization": "Avirat Engineering Projects",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": true,
+            "status": "Ready to Close",
+            "stage_days_ago": 5,
+            "forecast_bucket": "overdue",
+            "forecast_day": 11,
+            "last_contact_days_ago": 1,
+            "hold_days_offset": null,
+            "next_step": "Confirm purchase approval and order date",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M02",
+                    "qty": 1,
+                    "rate": 1250000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A05",
+                    "qty": 3,
+                    "rate": 185000,
+                    "discount_percentage": 5
+                }
+            ],
+            "total": 1805000,
+            "expected_deal_value": 1777250,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-057",
+            "lead_email": "yob.mfg.c057@example.com",
+            "organization": "Aarunya Batching Systems",
+            "deal_owner": "yob.mfg.karan@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 5,
+            "forecast_bucket": "closed",
+            "forecast_day": 22,
+            "last_contact_days_ago": 1,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-S03",
+                    "qty": 2,
+                    "rate": 55000,
+                    "discount_percentage": 5
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 3,
+                    "rate": 85000,
+                    "discount_percentage": 10
+                }
+            ],
+            "total": 365000,
+            "expected_deal_value": 334000,
+            "deal_value": 334000
+        },
+        {
+            "lead_id": "MFG-L-058",
+            "lead_email": "yob.mfg.c058@example.com",
+            "organization": "Aarunya Batching Systems",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Lost",
+            "stage_days_ago": 4,
+            "forecast_bucket": "closed",
+            "forecast_day": 18,
+            "last_contact_days_ago": 1,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": "Competition",
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M05",
+                    "qty": 1,
+                    "rate": 1600000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A06",
+                    "qty": 1,
+                    "rate": 240000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1840000,
+            "expected_deal_value": 1840000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-059",
+            "lead_email": "yob.mfg.c059@example.com",
+            "organization": "Kriyan Block Equipment",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 1,
+            "forecast_bucket": "closed",
+            "forecast_day": 18,
+            "last_contact_days_ago": 12,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M07",
+                    "qty": 1,
+                    "rate": 2100000,
+                    "discount_percentage": 10
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 1,
+                    "rate": 350000,
+                    "discount_percentage": 5
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A05",
+                    "qty": 1,
+                    "rate": 185000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2635000,
+            "expected_deal_value": 2407500,
+            "deal_value": 2407500
+        },
+        {
+            "lead_id": "MFG-L-060",
+            "lead_email": "yob.mfg.c060@example.com",
+            "organization": "Kriyan Block Equipment",
+            "deal_owner": "yob.mfg.vikram@example.com",
+            "existing_contact": true,
+            "status": "Qualification",
+            "stage_days_ago": 9,
+            "forecast_bucket": "overdue",
+            "forecast_day": 23,
+            "last_contact_days_ago": 8,
+            "hold_days_offset": null,
+            "next_step": "Confirm project requirements and machine capacity",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M03",
+                    "qty": 1,
+                    "rate": 1800000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 2,
+                    "rate": 110000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2020000,
+            "expected_deal_value": 2020000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-061",
+            "lead_email": "yob.mfg.c061@example.com",
+            "organization": "Vistara Industrial Fabrication",
+            "deal_owner": "yob.mfg.karan@example.com",
+            "existing_contact": true,
+            "status": "Qualification",
+            "stage_days_ago": 7,
+            "forecast_bucket": "this_month",
+            "forecast_day": 19,
+            "last_contact_days_ago": 8,
+            "hold_days_offset": null,
+            "next_step": "Confirm project requirements and machine capacity",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M03",
+                    "qty": 1,
+                    "rate": 1800000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A01",
+                    "qty": 1,
+                    "rate": 250000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A05",
+                    "qty": 2,
+                    "rate": 185000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2420000,
+            "expected_deal_value": 2420000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-062",
+            "lead_email": "yob.mfg.c062@example.com",
+            "organization": "Vistara Industrial Fabrication",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "Negotiation",
+            "stage_days_ago": 18,
+            "forecast_bucket": "next_month",
+            "forecast_day": 14,
+            "last_contact_days_ago": 12,
+            "hold_days_offset": null,
+            "next_step": "Discuss commercial terms and delivery schedule",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 1,
+                    "rate": 110000,
+                    "discount_percentage": 10
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A06",
+                    "qty": 3,
+                    "rate": 240000,
+                    "discount_percentage": 10
+                }
+            ],
+            "total": 830000,
+            "expected_deal_value": 747000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-063",
+            "lead_email": "yob.mfg.c063@example.com",
+            "organization": "Anvay Housing Projects",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": true,
+            "status": "Demo/Making",
+            "stage_days_ago": 1,
+            "forecast_bucket": "this_month",
+            "forecast_day": 9,
+            "last_contact_days_ago": 1,
+            "hold_days_offset": null,
+            "next_step": "Arrange machine demonstration and technical review",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M03",
+                    "qty": 2,
+                    "rate": 1800000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 3,
+                    "rate": 350000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 3,
+                    "rate": 85000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 4905000,
+            "expected_deal_value": 4905000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-064",
+            "lead_email": "yob.mfg.c064@example.com",
+            "organization": "Anvay Housing Projects",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": true,
+            "status": "Lost",
+            "stage_days_ago": 16,
+            "forecast_bucket": "closed",
+            "forecast_day": 8,
+            "last_contact_days_ago": 0,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": "Pricing",
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M06",
+                    "qty": 1,
+                    "rate": 1450000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 2,
+                    "rate": 85000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A01",
+                    "qty": 3,
+                    "rate": 250000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V01",
+                    "qty": 1,
+                    "rate": 150000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2520000,
+            "expected_deal_value": 2520000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-065",
+            "lead_email": "yob.mfg.c065@example.com",
+            "organization": "Shilpayan Industrial Construction",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 27,
+            "forecast_bucket": "closed",
+            "forecast_day": 14,
+            "last_contact_days_ago": 25,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M07",
+                    "qty": 1,
+                    "rate": 2100000,
+                    "discount_percentage": 5
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 1,
+                    "rate": 350000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2450000,
+            "expected_deal_value": 2345000,
+            "deal_value": 2345000
+        },
+        {
+            "lead_id": "MFG-L-066",
+            "lead_email": "yob.mfg.c066@example.com",
+            "organization": "Shilpayan Industrial Construction",
+            "deal_owner": "yob.mfg.karan@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 17,
+            "forecast_bucket": "closed",
+            "forecast_day": 20,
+            "last_contact_days_ago": 8,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M03",
+                    "qty": 1,
+                    "rate": 1800000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1800000,
+            "expected_deal_value": 1800000,
+            "deal_value": 1800000
+        },
+        {
+            "lead_id": "MFG-L-067",
+            "lead_email": "yob.mfg.c067@example.com",
+            "organization": "Navsrijan Industrial Estates",
+            "deal_owner": "yob.mfg.karan@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 84,
+            "forecast_bucket": "closed",
+            "forecast_day": 17,
+            "last_contact_days_ago": 8,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M08",
+                    "qty": 1,
+                    "rate": 780000,
+                    "discount_percentage": 5
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 1,
+                    "rate": 350000,
+                    "discount_percentage": 10
+                }
+            ],
+            "total": 1130000,
+            "expected_deal_value": 1056000,
+            "deal_value": 1056000
+        },
+        {
+            "lead_id": "MFG-L-068",
+            "lead_email": "yob.mfg.c068@example.com",
+            "organization": "Navsrijan Industrial Estates",
+            "deal_owner": "yob.mfg.karan@example.com",
+            "existing_contact": true,
+            "status": "Negotiation",
+            "stage_days_ago": 14,
+            "forecast_bucket": "next_month",
+            "forecast_day": 15,
+            "last_contact_days_ago": 1,
+            "hold_days_offset": null,
+            "next_step": "Discuss commercial terms and delivery schedule",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M08",
+                    "qty": 2,
+                    "rate": 780000,
+                    "discount_percentage": 10
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A06",
+                    "qty": 3,
+                    "rate": 240000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2280000,
+            "expected_deal_value": 2124000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-069",
+            "lead_email": "yob.mfg.c069@example.com",
+            "organization": "Drishant Paver Products",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "Qualification",
+            "stage_days_ago": 3,
+            "forecast_bucket": "next_month",
+            "forecast_day": 22,
+            "last_contact_days_ago": 12,
+            "hold_days_offset": null,
+            "next_step": "Confirm project requirements and machine capacity",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M03",
+                    "qty": 2,
+                    "rate": 1800000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A05",
+                    "qty": 3,
+                    "rate": 185000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A06",
+                    "qty": 1,
+                    "rate": 240000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V03",
+                    "qty": 1,
+                    "rate": 75000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 4470000,
+            "expected_deal_value": 4470000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-070",
+            "lead_email": "yob.mfg.c070@example.com",
+            "organization": "Drishant Paver Products",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": true,
+            "status": "Ready to Close",
+            "stage_days_ago": 1,
+            "forecast_bucket": "next_month",
+            "forecast_day": 5,
+            "last_contact_days_ago": 1,
+            "hold_days_offset": null,
+            "next_step": "Confirm purchase approval and order date",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M01",
+                    "qty": 1,
+                    "rate": 2800000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A01",
+                    "qty": 1,
+                    "rate": 250000,
+                    "discount_percentage": 5
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 2,
+                    "rate": 110000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 3270000,
+            "expected_deal_value": 3257500,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-071",
+            "lead_email": "yob.mfg.c071@example.com",
+            "organization": "Yuktika Cement Machinery",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Qualification",
+            "stage_days_ago": 14,
+            "forecast_bucket": "overdue",
+            "forecast_day": 14,
+            "last_contact_days_ago": 18,
+            "hold_days_offset": null,
+            "next_step": "Confirm project requirements and machine capacity",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M02",
+                    "qty": 2,
+                    "rate": 1250000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A01",
+                    "qty": 1,
+                    "rate": 250000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 1,
+                    "rate": 85000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2835000,
+            "expected_deal_value": 2835000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-072",
+            "lead_email": "yob.mfg.c072@example.com",
+            "organization": "Yuktika Cement Machinery",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "Demo/Making",
+            "stage_days_ago": 19,
+            "forecast_bucket": "next_month",
+            "forecast_day": 12,
+            "last_contact_days_ago": 4,
+            "hold_days_offset": null,
+            "next_step": "Arrange machine demonstration and technical review",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M02",
+                    "qty": 1,
+                    "rate": 1250000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 3,
+                    "rate": 110000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 1,
+                    "rate": 85000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1665000,
+            "expected_deal_value": 1665000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-073",
+            "lead_email": "yob.mfg.c073@example.com",
+            "organization": "Aarohan Township Developers",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Proposal/Quotation",
+            "stage_days_ago": 1,
+            "forecast_bucket": "this_month",
+            "forecast_day": 4,
+            "last_contact_days_ago": 18,
+            "hold_days_offset": null,
+            "next_step": "Review quotation with purchase team",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M08",
+                    "qty": 1,
+                    "rate": 780000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A05",
+                    "qty": 1,
+                    "rate": 185000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 965000,
+            "expected_deal_value": 965000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-074",
+            "lead_email": "yob.mfg.c074@example.com",
+            "organization": "Aarohan Township Developers",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Ready to Close",
+            "stage_days_ago": 4,
+            "forecast_bucket": "this_month",
+            "forecast_day": 4,
+            "last_contact_days_ago": 4,
+            "hold_days_offset": null,
+            "next_step": "Confirm purchase approval and order date",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M03",
+                    "qty": 1,
+                    "rate": 1800000,
+                    "discount_percentage": 5
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 1,
+                    "rate": 85000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1885000,
+            "expected_deal_value": 1795000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-075",
+            "lead_email": "yob.mfg.c075@example.com",
+            "organization": "Navdhara Ready Mix Concrete",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "Lost",
+            "stage_days_ago": 25,
+            "forecast_bucket": "closed",
+            "forecast_day": 12,
+            "last_contact_days_ago": 2,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": "Pricing",
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M04",
+                    "qty": 1,
+                    "rate": 4500000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 1,
+                    "rate": 350000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A06",
+                    "qty": 3,
+                    "rate": 240000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V02",
+                    "qty": 1,
+                    "rate": 35000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 5605000,
+            "expected_deal_value": 5605000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-076",
+            "lead_email": "yob.mfg.c076@example.com",
+            "organization": "Vistaar Masonry Products",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "Proposal/Quotation",
+            "stage_days_ago": 2,
+            "forecast_bucket": "this_month",
+            "forecast_day": 18,
+            "last_contact_days_ago": 25,
+            "hold_days_offset": null,
+            "next_step": "Review quotation with purchase team",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M05",
+                    "qty": 2,
+                    "rate": 1600000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A05",
+                    "qty": 2,
+                    "rate": 185000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V02",
+                    "qty": 2,
+                    "rate": 35000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 3640000,
+            "expected_deal_value": 3640000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-077",
+            "lead_email": "yob.mfg.c077@example.com",
+            "organization": "Vistaar Masonry Products",
+            "deal_owner": "yob.mfg.vikram@example.com",
+            "existing_contact": true,
+            "status": "Lost",
+            "stage_days_ago": 4,
+            "forecast_bucket": "closed",
+            "forecast_day": 10,
+            "last_contact_days_ago": 0,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": "Pricing",
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M03",
+                    "qty": 1,
+                    "rate": 1800000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A06",
+                    "qty": 1,
+                    "rate": 240000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2040000,
+            "expected_deal_value": 2040000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-078",
+            "lead_email": "yob.mfg.c078@example.com",
+            "organization": "Setubandh Paving Materials",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Lost",
+            "stage_days_ago": 70,
+            "forecast_bucket": "closed",
+            "forecast_day": 19,
+            "last_contact_days_ago": 4,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": "Missing Features",
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M03",
+                    "qty": 1,
+                    "rate": 1800000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1800000,
+            "expected_deal_value": 1800000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-079",
+            "lead_email": "yob.mfg.c079@example.com",
+            "organization": "Nirmitek Fly Ash Blocks",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Lost",
+            "stage_days_ago": 82,
+            "forecast_bucket": "closed",
+            "forecast_day": 13,
+            "last_contact_days_ago": 0,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": "Missing Features",
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M02",
+                    "qty": 1,
+                    "rate": 1250000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 3,
+                    "rate": 85000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A05",
+                    "qty": 1,
+                    "rate": 185000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1690000,
+            "expected_deal_value": 1690000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-080",
+            "lead_email": "yob.mfg.c080@example.com",
+            "organization": "Vardhitek Project Services",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "On Hold",
+            "stage_days_ago": 3,
+            "forecast_bucket": "next_month",
+            "forecast_day": 22,
+            "last_contact_days_ago": 1,
+            "hold_days_offset": 18,
+            "next_step": "Review project budget and restart date",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M05",
+                    "qty": 1,
+                    "rate": 1600000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V02",
+                    "qty": 2,
+                    "rate": 35000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1670000,
+            "expected_deal_value": 1670000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-081",
+            "lead_email": "yob.mfg.c081@example.com",
+            "organization": "Vardhitek Project Services",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": true,
+            "status": "Proposal/Quotation",
+            "stage_days_ago": 3,
+            "forecast_bucket": "this_month",
+            "forecast_day": 10,
+            "last_contact_days_ago": 4,
+            "hold_days_offset": null,
+            "next_step": "Review quotation with purchase team",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M03",
+                    "qty": 1,
+                    "rate": 1800000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A01",
+                    "qty": 3,
+                    "rate": 250000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A06",
+                    "qty": 3,
+                    "rate": 240000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 3270000,
+            "expected_deal_value": 3270000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-082",
+            "lead_email": "yob.mfg.c082@example.com",
+            "organization": "Pragati Cement Products",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": true,
+            "status": "Proposal/Quotation",
+            "stage_days_ago": 15,
+            "forecast_bucket": "this_month",
+            "forecast_day": 7,
+            "last_contact_days_ago": 0,
+            "hold_days_offset": null,
+            "next_step": "Review quotation with purchase team",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M07",
+                    "qty": 2,
+                    "rate": 2100000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 2,
+                    "rate": 350000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 2,
+                    "rate": 110000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 5120000,
+            "expected_deal_value": 5120000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-083",
+            "lead_email": "yob.mfg.c083@example.com",
+            "organization": "Pragati Cement Products",
+            "deal_owner": "yob.mfg.karan@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 3,
+            "forecast_bucket": "closed",
+            "forecast_day": 23,
+            "last_contact_days_ago": 18,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M08",
+                    "qty": 2,
+                    "rate": 780000,
+                    "discount_percentage": 10
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 1,
+                    "rate": 85000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1645000,
+            "expected_deal_value": 1489000,
+            "deal_value": 1489000
+        },
+        {
+            "lead_id": "MFG-L-084",
+            "lead_email": "yob.mfg.c084@example.com",
+            "organization": "Dhruvanta Process Equipment",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Qualification",
+            "stage_days_ago": 2,
+            "forecast_bucket": "next_month",
+            "forecast_day": 23,
+            "last_contact_days_ago": 25,
+            "hold_days_offset": null,
+            "next_step": "Confirm project requirements and machine capacity",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M04",
+                    "qty": 1,
+                    "rate": 4500000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A06",
+                    "qty": 1,
+                    "rate": 240000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 2,
+                    "rate": 350000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V03",
+                    "qty": 1,
+                    "rate": 75000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 5515000,
+            "expected_deal_value": 5515000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-085",
+            "lead_email": "yob.mfg.c085@example.com",
+            "organization": "Shilpava Contracting Works",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": true,
+            "status": "On Hold",
+            "stage_days_ago": 15,
+            "forecast_bucket": "next_month",
+            "forecast_day": 17,
+            "last_contact_days_ago": 1,
+            "hold_days_offset": 10,
+            "next_step": "Review project budget and restart date",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M06",
+                    "qty": 2,
+                    "rate": 1450000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 2,
+                    "rate": 350000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A01",
+                    "qty": 3,
+                    "rate": 250000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V03",
+                    "qty": 1,
+                    "rate": 75000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 4425000,
+            "expected_deal_value": 4425000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-086",
+            "lead_email": "yob.mfg.c086@example.com",
+            "organization": "Shilpava Contracting Works",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 69,
+            "forecast_bucket": "closed",
+            "forecast_day": 21,
+            "last_contact_days_ago": 18,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-V01",
+                    "qty": 3,
+                    "rate": 150000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 450000,
+            "expected_deal_value": 450000,
+            "deal_value": 450000
+        },
+        {
+            "lead_id": "MFG-L-087",
+            "lead_email": "yob.mfg.c087@example.com",
+            "organization": "Udayan Aggregate Supply",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": true,
+            "status": "On Hold",
+            "stage_days_ago": 4,
+            "forecast_bucket": "next_month",
+            "forecast_day": 4,
+            "last_contact_days_ago": 18,
+            "hold_days_offset": 25,
+            "next_step": "Review project budget and restart date",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M08",
+                    "qty": 1,
+                    "rate": 780000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 2,
+                    "rate": 350000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V02",
+                    "qty": 1,
+                    "rate": 35000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1515000,
+            "expected_deal_value": 1515000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-088",
+            "lead_email": "yob.mfg.c088@example.com",
+            "organization": "Sankalp Plant Automation",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": true,
+            "status": "Negotiation",
+            "stage_days_ago": 19,
+            "forecast_bucket": "next_month",
+            "forecast_day": 22,
+            "last_contact_days_ago": 12,
+            "hold_days_offset": null,
+            "next_step": "Discuss commercial terms and delivery schedule",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M06",
+                    "qty": 1,
+                    "rate": 1450000,
+                    "discount_percentage": 5
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 3,
+                    "rate": 110000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A06",
+                    "qty": 1,
+                    "rate": 240000,
+                    "discount_percentage": 5
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V03",
+                    "qty": 1,
+                    "rate": 75000,
+                    "discount_percentage": 10
+                }
+            ],
+            "total": 2095000,
+            "expected_deal_value": 2003000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-089",
+            "lead_email": "yob.mfg.c089@example.com",
+            "organization": "Avirat Civil Projects",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "Negotiation",
+            "stage_days_ago": 18,
+            "forecast_bucket": "next_month",
+            "forecast_day": 3,
+            "last_contact_days_ago": 1,
+            "hold_days_offset": null,
+            "next_step": "Discuss commercial terms and delivery schedule",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M01",
+                    "qty": 1,
+                    "rate": 2800000,
+                    "discount_percentage": 5
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A06",
+                    "qty": 2,
+                    "rate": 240000,
+                    "discount_percentage": 10
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A05",
+                    "qty": 2,
+                    "rate": 185000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V03",
+                    "qty": 2,
+                    "rate": 75000,
+                    "discount_percentage": 5
+                }
+            ],
+            "total": 3800000,
+            "expected_deal_value": 3604500,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-090",
+            "lead_email": "yob.mfg.c090@example.com",
+            "organization": "Avirat Civil Projects",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "Negotiation",
+            "stage_days_ago": 5,
+            "forecast_bucket": "this_month",
+            "forecast_day": 5,
+            "last_contact_days_ago": 0,
+            "hold_days_offset": null,
+            "next_step": "Discuss commercial terms and delivery schedule",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M08",
+                    "qty": 2,
+                    "rate": 780000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V01",
+                    "qty": 3,
+                    "rate": 150000,
+                    "discount_percentage": 10
+                }
+            ],
+            "total": 2010000,
+            "expected_deal_value": 1965000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-091",
+            "lead_email": "yob.mfg.c091@example.com",
+            "organization": "Aarunya Urban Construction",
+            "deal_owner": "yob.mfg.karan@example.com",
+            "existing_contact": true,
+            "status": "Qualification",
+            "stage_days_ago": 3,
+            "forecast_bucket": "next_month",
+            "forecast_day": 14,
+            "last_contact_days_ago": 12,
+            "hold_days_offset": null,
+            "next_step": "Confirm project requirements and machine capacity",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 3,
+                    "rate": 350000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A01",
+                    "qty": 1,
+                    "rate": 250000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1300000,
+            "expected_deal_value": 1300000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-092",
+            "lead_email": "yob.mfg.c092@example.com",
+            "organization": "Kriyan Building Supply",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "Proposal/Quotation",
+            "stage_days_ago": 6,
+            "forecast_bucket": "next_month",
+            "forecast_day": 5,
+            "last_contact_days_ago": 0,
+            "hold_days_offset": null,
+            "next_step": "Review quotation with purchase team",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M01",
+                    "qty": 1,
+                    "rate": 2800000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A01",
+                    "qty": 1,
+                    "rate": 250000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V01",
+                    "qty": 3,
+                    "rate": 150000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 3500000,
+            "expected_deal_value": 3500000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-093",
+            "lead_email": "yob.mfg.c093@example.com",
+            "organization": "Vistara Estate Developers",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 57,
+            "forecast_bucket": "closed",
+            "forecast_day": 4,
+            "last_contact_days_ago": 8,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M08",
+                    "qty": 1,
+                    "rate": 780000,
+                    "discount_percentage": 10
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 3,
+                    "rate": 110000,
+                    "discount_percentage": 5
+                }
+            ],
+            "total": 1110000,
+            "expected_deal_value": 1015500,
+            "deal_value": 1015500
+        },
+        {
+            "lead_id": "MFG-L-094",
+            "lead_email": "yob.mfg.c094@example.com",
+            "organization": "Vistara Estate Developers",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": true,
+            "status": "Demo/Making",
+            "stage_days_ago": 10,
+            "forecast_bucket": "next_month",
+            "forecast_day": 23,
+            "last_contact_days_ago": 8,
+            "hold_days_offset": null,
+            "next_step": "Arrange machine demonstration and technical review",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M06",
+                    "qty": 1,
+                    "rate": 1450000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 3,
+                    "rate": 85000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A05",
+                    "qty": 1,
+                    "rate": 185000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V01",
+                    "qty": 3,
+                    "rate": 150000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2340000,
+            "expected_deal_value": 2340000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-095",
+            "lead_email": "yob.mfg.c095@example.com",
+            "organization": "Anvay Concrete Contractors",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": true,
+            "status": "Demo/Making",
+            "stage_days_ago": 15,
+            "forecast_bucket": "overdue",
+            "forecast_day": 21,
+            "last_contact_days_ago": 0,
+            "hold_days_offset": null,
+            "next_step": "Arrange machine demonstration and technical review",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M06",
+                    "qty": 1,
+                    "rate": 1450000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A06",
+                    "qty": 1,
+                    "rate": 240000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1690000,
+            "expected_deal_value": 1690000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-096",
+            "lead_email": "yob.mfg.c096@example.com",
+            "organization": "Shilpayan Paver Machinery",
+            "deal_owner": "yob.mfg.karan@example.com",
+            "existing_contact": true,
+            "status": "Lost",
+            "stage_days_ago": 0,
+            "forecast_bucket": "closed",
+            "forecast_day": 14,
+            "last_contact_days_ago": 8,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": "Missing Features",
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M03",
+                    "qty": 2,
+                    "rate": 1800000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 2,
+                    "rate": 85000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 1,
+                    "rate": 110000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V03",
+                    "qty": 3,
+                    "rate": 75000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 4105000,
+            "expected_deal_value": 4105000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-097",
+            "lead_email": "yob.mfg.c097@example.com",
+            "organization": "Shilpayan Paver Machinery",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": true,
+            "status": "Negotiation",
+            "stage_days_ago": 2,
+            "forecast_bucket": "next_month",
+            "forecast_day": 9,
+            "last_contact_days_ago": 25,
+            "hold_days_offset": null,
+            "next_step": "Discuss commercial terms and delivery schedule",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-A06",
+                    "qty": 3,
+                    "rate": 240000,
+                    "discount_percentage": 5
+                }
+            ],
+            "total": 720000,
+            "expected_deal_value": 684000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-098",
+            "lead_email": "yob.mfg.c098@example.com",
+            "organization": "Navsrijan Construction Materials",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 74,
+            "forecast_bucket": "closed",
+            "forecast_day": 22,
+            "last_contact_days_ago": 1,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M02",
+                    "qty": 1,
+                    "rate": 1250000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A05",
+                    "qty": 3,
+                    "rate": 185000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 2,
+                    "rate": 85000,
+                    "discount_percentage": 5
+                }
+            ],
+            "total": 1975000,
+            "expected_deal_value": 1966500,
+            "deal_value": 1966500
+        },
+        {
+            "lead_id": "MFG-L-099",
+            "lead_email": "yob.mfg.c099@example.com",
+            "organization": "Drishant Concrete Products",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": true,
+            "status": "Won",
+            "stage_days_ago": 0,
+            "forecast_bucket": "closed",
+            "forecast_day": 11,
+            "last_contact_days_ago": 4,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M07",
+                    "qty": 1,
+                    "rate": 2100000,
+                    "discount_percentage": 5
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 2,
+                    "rate": 110000,
+                    "discount_percentage": 10
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 1,
+                    "rate": 85000,
+                    "discount_percentage": 10
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V03",
+                    "qty": 3,
+                    "rate": 75000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2630000,
+            "expected_deal_value": 2494500,
+            "deal_value": 2494500
+        },
+        {
+            "lead_id": "MFG-L-100",
+            "lead_email": "yob.mfg.c100@example.com",
+            "organization": "Yuktika Infrastructure Projects",
+            "deal_owner": "yob.mfg.vikram@example.com",
+            "existing_contact": true,
+            "status": "Negotiation",
+            "stage_days_ago": 20,
+            "forecast_bucket": "this_month",
+            "forecast_day": 13,
+            "last_contact_days_ago": 4,
+            "hold_days_offset": null,
+            "next_step": "Discuss commercial terms and delivery schedule",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M05",
+                    "qty": 1,
+                    "rate": 1600000,
+                    "discount_percentage": 10
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V02",
+                    "qty": 3,
+                    "rate": 35000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1705000,
+            "expected_deal_value": 1545000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-101",
+            "lead_email": "kavya.bhat.101@example.com",
+            "organization": "Aarohan Commercial Developments",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": false,
+            "status": "Lost",
+            "stage_days_ago": 0,
+            "forecast_bucket": "closed",
+            "forecast_day": 22,
+            "last_contact_days_ago": 1,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": "Pricing",
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M01",
+                    "qty": 1,
+                    "rate": 2800000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2800000,
+            "expected_deal_value": 2800000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-102",
+            "lead_email": "manav.chauhan.102@example.com",
+            "organization": "Navdhara Building Blocks",
+            "deal_owner": "yob.mfg.vikram@example.com",
+            "existing_contact": false,
+            "status": "Proposal/Quotation",
+            "stage_days_ago": 2,
+            "forecast_bucket": "next_month",
+            "forecast_day": 22,
+            "last_contact_days_ago": 4,
+            "hold_days_offset": null,
+            "next_step": "Review quotation with purchase team",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M02",
+                    "qty": 1,
+                    "rate": 1250000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 1,
+                    "rate": 85000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 1,
+                    "rate": 110000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V03",
+                    "qty": 3,
+                    "rate": 75000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1670000,
+            "expected_deal_value": 1670000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-103",
+            "lead_email": "meera.sethi.103@example.com",
+            "organization": "Vistaar Construction Traders",
+            "deal_owner": "yob.mfg.vikram@example.com",
+            "existing_contact": false,
+            "status": "Negotiation",
+            "stage_days_ago": 2,
+            "forecast_bucket": "this_month",
+            "forecast_day": 11,
+            "last_contact_days_ago": 18,
+            "hold_days_offset": null,
+            "next_step": "Discuss commercial terms and delivery schedule",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M03",
+                    "qty": 1,
+                    "rate": 1800000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A06",
+                    "qty": 2,
+                    "rate": 240000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V01",
+                    "qty": 1,
+                    "rate": 150000,
+                    "discount_percentage": 5
+                }
+            ],
+            "total": 2430000,
+            "expected_deal_value": 2422500,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-104",
+            "lead_email": "manav.sethi.104@example.com",
+            "organization": "Setubandh Property Ventures",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": false,
+            "status": "Negotiation",
+            "stage_days_ago": 15,
+            "forecast_bucket": "this_month",
+            "forecast_day": 15,
+            "last_contact_days_ago": 18,
+            "hold_days_offset": null,
+            "next_step": "Discuss commercial terms and delivery schedule",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M02",
+                    "qty": 2,
+                    "rate": 1250000,
+                    "discount_percentage": 10
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 2,
+                    "rate": 350000,
+                    "discount_percentage": 5
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 1,
+                    "rate": 110000,
+                    "discount_percentage": 10
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V03",
+                    "qty": 1,
+                    "rate": 75000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 3385000,
+            "expected_deal_value": 3089000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-105",
+            "lead_email": "ananya.sethi.105@example.com",
+            "organization": "Nirmitek Machinery Components",
+            "deal_owner": "yob.mfg.karan@example.com",
+            "existing_contact": false,
+            "status": "On Hold",
+            "stage_days_ago": 18,
+            "forecast_bucket": "next_month",
+            "forecast_day": 19,
+            "last_contact_days_ago": 4,
+            "hold_days_offset": -3,
+            "next_step": "Review project budget and restart date",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M08",
+                    "qty": 1,
+                    "rate": 780000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 2,
+                    "rate": 85000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 950000,
+            "expected_deal_value": 950000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-106",
+            "lead_email": "nikhil.sethi.106@example.com",
+            "organization": "Vardhitek Mechanical Works",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": false,
+            "status": "On Hold",
+            "stage_days_ago": 7,
+            "forecast_bucket": "next_month",
+            "forecast_day": 10,
+            "last_contact_days_ago": 1,
+            "hold_days_offset": -2,
+            "next_step": "Review project budget and restart date",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M06",
+                    "qty": 1,
+                    "rate": 1450000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 3,
+                    "rate": 110000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1780000,
+            "expected_deal_value": 1780000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-107",
+            "lead_email": "kavya.saxena.107@example.com",
+            "organization": "Pragati Material Handling",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": false,
+            "status": "Lost",
+            "stage_days_ago": 2,
+            "forecast_bucket": "closed",
+            "forecast_day": 8,
+            "last_contact_days_ago": 12,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": "Missing Features",
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M07",
+                    "qty": 1,
+                    "rate": 2100000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 3,
+                    "rate": 110000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2430000,
+            "expected_deal_value": 2430000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-108",
+            "lead_email": "riya.kulkarni.108@example.com",
+            "organization": "Dhruvanta Mould Engineering",
+            "deal_owner": "yob.mfg.karan@example.com",
+            "existing_contact": false,
+            "status": "Lost",
+            "stage_days_ago": 55,
+            "forecast_bucket": "closed",
+            "forecast_day": 12,
+            "last_contact_days_ago": 8,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": "Unresponsive Prospect",
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M05",
+                    "qty": 1,
+                    "rate": 1600000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1600000,
+            "expected_deal_value": 1600000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-109",
+            "lead_email": "meera.menon.109@example.com",
+            "organization": "Shilpava Automation Works",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": false,
+            "status": "Won",
+            "stage_days_ago": 21,
+            "forecast_bucket": "closed",
+            "forecast_day": 10,
+            "last_contact_days_ago": 18,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M06",
+                    "qty": 1,
+                    "rate": 1450000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 1,
+                    "rate": 85000,
+                    "discount_percentage": 5
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A01",
+                    "qty": 1,
+                    "rate": 250000,
+                    "discount_percentage": 5
+                }
+            ],
+            "total": 1785000,
+            "expected_deal_value": 1768250,
+            "deal_value": 1768250
+        },
+        {
+            "lead_id": "MFG-L-110",
+            "lead_email": "ananya.reddy.110@example.com",
+            "organization": "Udayan Industrial Tools",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": false,
+            "status": "Won",
+            "stage_days_ago": 22,
+            "forecast_bucket": "closed",
+            "forecast_day": 9,
+            "last_contact_days_ago": 0,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M07",
+                    "qty": 1,
+                    "rate": 2100000,
+                    "discount_percentage": 10
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V02",
+                    "qty": 3,
+                    "rate": 35000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2205000,
+            "expected_deal_value": 1995000,
+            "deal_value": 1995000
+        },
+        {
+            "lead_id": "MFG-L-111",
+            "lead_email": "saanvi.bhat.111@example.com",
+            "organization": "Sankalp Construction Equipment",
+            "deal_owner": "yob.mfg.vikram@example.com",
+            "existing_contact": false,
+            "status": "Demo/Making",
+            "stage_days_ago": 11,
+            "forecast_bucket": "overdue",
+            "forecast_day": 10,
+            "last_contact_days_ago": 18,
+            "hold_days_offset": null,
+            "next_step": "Arrange machine demonstration and technical review",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M04",
+                    "qty": 2,
+                    "rate": 4500000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A05",
+                    "qty": 1,
+                    "rate": 185000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 1,
+                    "rate": 85000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 9270000,
+            "expected_deal_value": 9270000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-112",
+            "lead_email": "aarav.menon.112@example.com",
+            "organization": "Avirat Structural Projects",
+            "deal_owner": "yob.mfg.karan@example.com",
+            "existing_contact": false,
+            "status": "Won",
+            "stage_days_ago": 21,
+            "forecast_bucket": "closed",
+            "forecast_day": 22,
+            "last_contact_days_ago": 25,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-S02",
+                    "qty": 1,
+                    "rate": 48000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 48000,
+            "expected_deal_value": 48000,
+            "deal_value": 48000
+        },
+        {
+            "lead_id": "MFG-L-113",
+            "lead_email": "rohan.bhat.113@example.com",
+            "organization": "Aarunya Machinery Traders",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": false,
+            "status": "Won",
+            "stage_days_ago": 6,
+            "forecast_bucket": "closed",
+            "forecast_day": 16,
+            "last_contact_days_ago": 4,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M05",
+                    "qty": 1,
+                    "rate": 1600000,
+                    "discount_percentage": 10
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A03",
+                    "qty": 1,
+                    "rate": 85000,
+                    "discount_percentage": 5
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 1,
+                    "rate": 110000,
+                    "discount_percentage": 10
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V03",
+                    "qty": 3,
+                    "rate": 75000,
+                    "discount_percentage": 10
+                }
+            ],
+            "total": 2020000,
+            "expected_deal_value": 1822250,
+            "deal_value": 1822250
+        },
+        {
+            "lead_id": "MFG-L-114",
+            "lead_email": "siddharth.bhat.114@example.com",
+            "organization": "Kriyan Engineering Works",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": false,
+            "status": "On Hold",
+            "stage_days_ago": 6,
+            "forecast_bucket": "next_month",
+            "forecast_day": 23,
+            "last_contact_days_ago": 2,
+            "hold_days_offset": -3,
+            "next_step": "Review project budget and restart date",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M07",
+                    "qty": 2,
+                    "rate": 2100000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 1,
+                    "rate": 110000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 4310000,
+            "expected_deal_value": 4310000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-115",
+            "lead_email": "tanya.bhat.115@example.com",
+            "organization": "Vistara Concrete Tiles",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": false,
+            "status": "Proposal/Quotation",
+            "stage_days_ago": 9,
+            "forecast_bucket": "this_month",
+            "forecast_day": 20,
+            "last_contact_days_ago": 18,
+            "hold_days_offset": null,
+            "next_step": "Review quotation with purchase team",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M08",
+                    "qty": 1,
+                    "rate": 780000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 1,
+                    "rate": 350000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A06",
+                    "qty": 3,
+                    "rate": 240000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1850000,
+            "expected_deal_value": 1850000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-116",
+            "lead_email": "avni.menon.116@example.com",
+            "organization": "Anvay Concrete Blocks",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": false,
+            "status": "Won",
+            "stage_days_ago": 52,
+            "forecast_bucket": "closed",
+            "forecast_day": 22,
+            "last_contact_days_ago": 18,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M02",
+                    "qty": 1,
+                    "rate": 1250000,
+                    "discount_percentage": 5
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A04",
+                    "qty": 3,
+                    "rate": 110000,
+                    "discount_percentage": 10
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A05",
+                    "qty": 1,
+                    "rate": 185000,
+                    "discount_percentage": 10
+                }
+            ],
+            "total": 1765000,
+            "expected_deal_value": 1651000,
+            "deal_value": 1651000
+        },
+        {
+            "lead_id": "MFG-L-117",
+            "lead_email": "kunal.chauhan.117@example.com",
+            "organization": "Shilpayan Buildcon Projects",
+            "deal_owner": "yob.mfg.rahul@example.com",
+            "existing_contact": false,
+            "status": "Demo/Making",
+            "stage_days_ago": 8,
+            "forecast_bucket": "next_month",
+            "forecast_day": 12,
+            "last_contact_days_ago": 12,
+            "hold_days_offset": null,
+            "next_step": "Arrange machine demonstration and technical review",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M05",
+                    "qty": 1,
+                    "rate": 1600000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V01",
+                    "qty": 2,
+                    "rate": 150000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1900000,
+            "expected_deal_value": 1900000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-118",
+            "lead_email": "saanvi.sethi.118@example.com",
+            "organization": "Navsrijan Concrete Equipment Works",
+            "deal_owner": "yob.mfg.amit@example.com",
+            "existing_contact": false,
+            "status": "Won",
+            "stage_days_ago": 6,
+            "forecast_bucket": "closed",
+            "forecast_day": 20,
+            "last_contact_days_ago": 4,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M04",
+                    "qty": 1,
+                    "rate": 4500000,
+                    "discount_percentage": 10
+                }
+            ],
+            "total": 4500000,
+            "expected_deal_value": 4050000,
+            "deal_value": 4050000
+        },
+        {
+            "lead_id": "MFG-L-119",
+            "lead_email": "meera.kulkarni.119@example.com",
+            "organization": "Drishant Hydraulic Systems",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": false,
+            "status": "Proposal/Quotation",
+            "stage_days_ago": 0,
+            "forecast_bucket": "next_month",
+            "forecast_day": 19,
+            "last_contact_days_ago": 1,
+            "hold_days_offset": null,
+            "next_step": "Review quotation with purchase team",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M02",
+                    "qty": 2,
+                    "rate": 1250000,
+                    "discount_percentage": 0
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-A02",
+                    "qty": 1,
+                    "rate": 350000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 2850000,
+            "expected_deal_value": 2850000,
+            "deal_value": 0
+        },
+        {
+            "lead_id": "MFG-L-120",
+            "lead_email": "saanvi.saxena.120@example.com",
+            "organization": "Yuktika Precast Systems",
+            "deal_owner": "yob.mfg.priya@example.com",
+            "existing_contact": false,
+            "status": "Won",
+            "stage_days_ago": 0,
+            "forecast_bucket": "closed",
+            "forecast_day": 14,
+            "last_contact_days_ago": 25,
+            "hold_days_offset": null,
+            "next_step": "",
+            "lost_reason": null,
+            "products": [
+                {
+                    "item_code": "YOB-DEMO-MFG-M08",
+                    "qty": 1,
+                    "rate": 780000,
+                    "discount_percentage": 10
+                },
+                {
+                    "item_code": "YOB-DEMO-MFG-V01",
+                    "qty": 2,
+                    "rate": 150000,
+                    "discount_percentage": 0
+                }
+            ],
+            "total": 1080000,
+            "expected_deal_value": 1002000,
+            "deal_value": 1002000
+        }
+    ]
+}

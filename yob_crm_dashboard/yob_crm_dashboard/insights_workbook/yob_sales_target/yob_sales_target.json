@@ -1,0 +1,3229 @@
+{
+  "creation": "2026-12-12 15:15:17.187691",
+  "docstatus": 0,
+  "doctype": "Insights Workbook",
+  "idx": 0,
+  "is_standard": 1,
+  "modified": "2026-12-12 19:44:11.626094",
+  "modified_by": "Administrator",
+  "module": "YOB CRM Dashboard",
+  "name": "yob-sales-target",
+  "owner": "Administrator",
+  "title": "Sales Target",
+  "queries": {
+    "yob-sales-target-name-counts": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-target-name-counts",
+      "operations": [
+        {
+          "type": "source",
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabUser",
+            "type": "table"
+          }
+        },
+        {
+          "type": "select",
+          "column_names": [
+            "name",
+            "full_name"
+          ]
+        },
+        {
+          "type": "summarize",
+          "dimensions": [
+            {
+              "column_name": "full_name",
+              "dimension_name": "display_key",
+              "data_type": "String"
+            }
+          ],
+          "measures": [
+            {
+              "column_name": "name",
+              "aggregation": "count_distinct",
+              "data_type": "Integer",
+              "measure_name": "name_count"
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "column_names": [
+            "display_key",
+            "name_count"
+          ]
+        }
+      ],
+      "sort_order": 1,
+      "title": "User Display Name Counts",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-target"
+    },
+    "yob-sales-target-user-labels": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-target-user-labels",
+      "operations": [
+        {
+          "type": "source",
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabUser",
+            "type": "table"
+          }
+        },
+        {
+          "type": "select",
+          "column_names": [
+            "name",
+            "full_name"
+          ]
+        },
+        {
+          "type": "rename",
+          "column": {
+            "column_name": "name",
+            "type": "column"
+          },
+          "new_name": "user_id"
+        },
+        {
+          "type": "join",
+          "table": {
+            "query_name": "yob-sales-target-name-counts",
+            "type": "query",
+            "workbook": "yob-sales-target"
+          },
+          "join_type": "left",
+          "join_condition": {
+            "left_column": {
+              "column_name": "full_name",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "display_key",
+              "type": "column"
+            }
+          },
+          "select_columns": [
+            {
+              "column_name": "name_count",
+              "type": "column"
+            }
+          ]
+        },
+        {
+          "type": "mutate",
+          "new_name": "user_label",
+          "expression": {
+            "type": "expression",
+            "expression": "case(is_not_set(full_name) | (full_name == ''), user_id, coalesce(name_count, 1) > 1, concat(full_name, ' [', user_id, ']'), full_name)"
+          },
+          "data_type": "String"
+        },
+        {
+          "type": "mutate",
+          "new_name": "user_exists",
+          "expression": {
+            "type": "expression",
+            "expression": "literal(1)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "select",
+          "column_names": [
+            "user_id",
+            "user_label",
+            "user_exists"
+          ]
+        }
+      ],
+      "sort_order": 2,
+      "title": "User Display Labels",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-target"
+    },
+    "yob-sales-target-target-rows": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-target-target-rows",
+      "operations": [
+        {
+          "type": "source",
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabCRM Sales Target",
+            "type": "table"
+          }
+        },
+        {
+          "type": "select",
+          "column_names": [
+            "name",
+            "salesperson",
+            "period_start",
+            "period_end",
+            "revenue_target",
+            "deal_count_target",
+            "currency"
+          ]
+        },
+        {
+          "type": "rename",
+          "column": {
+            "column_name": "name",
+            "type": "column"
+          },
+          "new_name": "target_id"
+        },
+        {
+          "type": "rename",
+          "column": {
+            "column_name": "salesperson",
+            "type": "column"
+          },
+          "new_name": "owner_id"
+        },
+        {
+          "type": "mutate",
+          "new_name": "owner_id",
+          "expression": {
+            "type": "expression",
+            "expression": "coalesce(null_if(owner_id, ''), 'Unassigned')"
+          },
+          "data_type": "String"
+        },
+        {
+          "type": "join",
+          "table": {
+            "query_name": "yob-sales-target-user-labels",
+            "type": "query",
+            "workbook": "yob-sales-target"
+          },
+          "join_type": "left",
+          "join_condition": {
+            "left_column": {
+              "column_name": "owner_id",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "user_id",
+              "type": "column"
+            }
+          },
+          "select_columns": [
+            {
+              "column_name": "user_label",
+              "type": "column"
+            },
+            {
+              "column_name": "user_exists",
+              "type": "column"
+            }
+          ]
+        },
+        {
+          "type": "mutate",
+          "new_name": "person_display_label",
+          "expression": {
+            "type": "expression",
+            "expression": "coalesce(user_label, owner_id)"
+          },
+          "data_type": "String"
+        },
+        {
+          "type": "mutate",
+          "new_name": "month_start",
+          "expression": {
+            "type": "expression",
+            "expression": "format_date(period_start, '%Y-%m-01').cast('date')"
+          },
+          "data_type": "Date"
+        },
+        {
+          "type": "mutate",
+          "new_name": "month_days",
+          "expression": {
+            "type": "expression",
+            "expression": "case(is_in(month(period_start), 1, 3, 5, 7, 8, 10, 12), 31, is_in(month(period_start), 4, 6, 9, 11), 30, (month(period_start) == 2) & ((year(period_start) - floor(year(period_start) / 400) * 400 == 0) | ((year(period_start) - floor(year(period_start) / 4) * 4 == 0) & (year(period_start) - floor(year(period_start) / 100) * 100 != 0))), 29, month(period_start) == 2, 28)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "bad_owner",
+          "expression": {
+            "type": "expression",
+            "expression": "if_else(coalesce(user_exists, 0) == 1, 0, 1)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "bad_period",
+          "expression": {
+            "type": "expression",
+            "expression": "case(is_set(period_start) & is_set(period_end) & (day(period_start) == 1) & (year(period_end) == year(period_start)) & (month(period_end) == month(period_start)) & (day(period_end) == month_days), 0, 1)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "bad_revenue",
+          "expression": {
+            "type": "expression",
+            "expression": "case(revenue_target > 0, 0, 1)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "bad_currency",
+          "expression": {
+            "type": "expression",
+            "expression": "case(currency == 'INR', 0, 1)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "bad_count",
+          "expression": {
+            "type": "expression",
+            "expression": "case((coalesce(deal_count_target, 0) >= 0) & (floor(coalesce(deal_count_target, 0)) == coalesce(deal_count_target, 0)), 0, 1)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "valid_target",
+          "expression": {
+            "type": "expression",
+            "expression": "if_else((bad_owner + bad_period + bad_revenue + bad_currency + bad_count) == 0, 1, 0)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "target_value",
+          "expression": {
+            "type": "expression",
+            "expression": "case(valid_target == 1, revenue_target)"
+          },
+          "data_type": "Decimal"
+        },
+        {
+          "type": "mutate",
+          "new_name": "count_goal",
+          "expression": {
+            "type": "expression",
+            "expression": "case(valid_target == 1, coalesce(deal_count_target, 0), 0)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "target_days",
+          "expression": {
+            "type": "expression",
+            "expression": "case(valid_target == 1, month_days, 0)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "target_key",
+          "expression": {
+            "type": "expression",
+            "expression": "concat(owner_id, '|', coalesce(month_start.cast('string'), 'No date'))"
+          },
+          "data_type": "String"
+        },
+        {
+          "type": "mutate",
+          "new_name": "quality_reason",
+          "expression": {
+            "type": "expression",
+            "expression": "concat(if_else(bad_owner == 1, 'Invalid salesperson; ', ''), if_else(bad_period == 1, 'Invalid month bounds; ', ''), if_else(bad_revenue == 1, 'Nonpositive revenue target; ', ''), if_else(bad_currency == 1, 'Non-INR currency; ', ''), if_else(bad_count == 1, 'Invalid count target; ', ''))"
+          },
+          "data_type": "String"
+        },
+        {
+          "type": "select",
+          "column_names": [
+            "target_id",
+            "owner_id",
+            "person_display_label",
+            "period_start",
+            "period_end",
+            "month_start",
+            "currency",
+            "revenue_target",
+            "deal_count_target",
+            "month_days",
+            "bad_owner",
+            "bad_period",
+            "bad_revenue",
+            "bad_currency",
+            "bad_count",
+            "valid_target",
+            "target_value",
+            "count_goal",
+            "target_days",
+            "target_key",
+            "quality_reason"
+          ]
+        }
+      ],
+      "sort_order": 3,
+      "title": "Q_TARGET - Target Records and Validation",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-target"
+    },
+    "yob-sales-target-target-months": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-target-target-months",
+      "operations": [
+        {
+          "type": "source",
+          "table": {
+            "query_name": "yob-sales-target-target-rows",
+            "type": "query",
+            "workbook": "yob-sales-target"
+          }
+        },
+        {
+          "type": "summarize",
+          "dimensions": [
+            {
+              "column_name": "owner_id",
+              "dimension_name": "owner_id",
+              "data_type": "String"
+            },
+            {
+              "column_name": "person_display_label",
+              "dimension_name": "person_display_label",
+              "data_type": "String"
+            },
+            {
+              "column_name": "month_start",
+              "dimension_name": "month_start",
+              "data_type": "Date"
+            },
+            {
+              "column_name": "target_key",
+              "dimension_name": "target_key",
+              "data_type": "String"
+            }
+          ],
+          "measures": [
+            {
+              "column_name": "target_id",
+              "aggregation": "count_distinct",
+              "data_type": "Integer",
+              "measure_name": "target_rows"
+            },
+            {
+              "column_name": "valid_target",
+              "aggregation": "sum",
+              "data_type": "Integer",
+              "measure_name": "valid_rows"
+            },
+            {
+              "column_name": "target_value",
+              "aggregation": "sum",
+              "data_type": "Decimal",
+              "measure_name": "target_sum"
+            },
+            {
+              "column_name": "count_goal",
+              "aggregation": "sum",
+              "data_type": "Integer",
+              "measure_name": "count_target_sum"
+            },
+            {
+              "column_name": "target_days",
+              "aggregation": "max",
+              "data_type": "Integer",
+              "measure_name": "target_month_days"
+            }
+          ]
+        },
+        {
+          "type": "mutate",
+          "new_name": "won_amount",
+          "expression": {
+            "type": "expression",
+            "expression": "literal(0.0)"
+          },
+          "data_type": "Decimal"
+        },
+        {
+          "type": "mutate",
+          "new_name": "won_count",
+          "expression": {
+            "type": "expression",
+            "expression": "literal(0)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "bad_amount_count",
+          "expression": {
+            "type": "expression",
+            "expression": "literal(0)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "target_rows",
+          "expression": {
+            "type": "expression",
+            "expression": "coalesce(target_rows, 0).cast('int64')"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "valid_rows",
+          "expression": {
+            "type": "expression",
+            "expression": "coalesce(valid_rows, 0).cast('int64')"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "target_sum",
+          "expression": {
+            "type": "expression",
+            "expression": "coalesce(target_sum, 0).cast('decimal(38,9)')"
+          },
+          "data_type": "Decimal"
+        },
+        {
+          "type": "mutate",
+          "new_name": "count_target_sum",
+          "expression": {
+            "type": "expression",
+            "expression": "coalesce(count_target_sum, 0).cast('int64')"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "target_month_days",
+          "expression": {
+            "type": "expression",
+            "expression": "coalesce(target_month_days, 0).cast('int64')"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "won_amount",
+          "expression": {
+            "type": "expression",
+            "expression": "coalesce(won_amount, 0).cast('decimal(38,9)')"
+          },
+          "data_type": "Decimal"
+        },
+        {
+          "type": "mutate",
+          "new_name": "won_count",
+          "expression": {
+            "type": "expression",
+            "expression": "coalesce(won_count, 0).cast('int64')"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "bad_amount_count",
+          "expression": {
+            "type": "expression",
+            "expression": "coalesce(bad_amount_count, 0).cast('int64')"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "select",
+          "column_names": [
+            "owner_id",
+            "person_display_label",
+            "month_start",
+            "target_rows",
+            "valid_rows",
+            "target_sum",
+            "count_target_sum",
+            "target_month_days",
+            "won_amount",
+            "won_count",
+            "bad_amount_count",
+            "target_key"
+          ]
+        }
+      ],
+      "sort_order": 4,
+      "title": "Targets by Salesperson and Month",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-target"
+    },
+    "yob-sales-target-won-rows": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-target-won-rows",
+      "operations": [
+        {
+          "type": "source",
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabCRM Deal",
+            "type": "table"
+          }
+        },
+        {
+          "type": "select",
+          "column_names": [
+            "name",
+            "organization",
+            "creation",
+            "status",
+            "deal_owner",
+            "currency",
+            "closed_date",
+            "deal_value"
+          ]
+        },
+        {
+          "type": "rename",
+          "column": {
+            "column_name": "name",
+            "type": "column"
+          },
+          "new_name": "deal_id"
+        },
+        {
+          "type": "rename",
+          "column": {
+            "column_name": "creation",
+            "type": "column"
+          },
+          "new_name": "created_at"
+        },
+        {
+          "type": "rename",
+          "column": {
+            "column_name": "deal_owner",
+            "type": "column"
+          },
+          "new_name": "owner_id"
+        },
+        {
+          "type": "join",
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabCRM Deal Status",
+            "type": "table"
+          },
+          "join_type": "left",
+          "join_condition": {
+            "left_column": {
+              "column_name": "status",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "name",
+              "type": "column"
+            }
+          },
+          "select_columns": [
+            {
+              "column_name": "type",
+              "type": "column"
+            }
+          ]
+        },
+        {
+          "type": "rename",
+          "column": {
+            "column_name": "type",
+            "type": "column"
+          },
+          "new_name": "status_type"
+        },
+        {
+          "type": "select",
+          "column_names": [
+            "deal_id",
+            "organization",
+            "created_at",
+            "status",
+            "owner_id",
+            "currency",
+            "closed_date",
+            "deal_value",
+            "status_type"
+          ]
+        },
+        {
+          "type": "filter_group",
+          "logical_operator": "And",
+          "filters": [
+            {
+              "column": {
+                "column_name": "status_type",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": "Won"
+            }
+          ]
+        },
+        {
+          "type": "mutate",
+          "new_name": "owner_id",
+          "expression": {
+            "type": "expression",
+            "expression": "coalesce(null_if(owner_id, ''), 'Unassigned')"
+          },
+          "data_type": "String"
+        },
+        {
+          "type": "join",
+          "table": {
+            "query_name": "yob-sales-target-user-labels",
+            "type": "query",
+            "workbook": "yob-sales-target"
+          },
+          "join_type": "left",
+          "join_condition": {
+            "left_column": {
+              "column_name": "owner_id",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "user_id",
+              "type": "column"
+            }
+          },
+          "select_columns": [
+            {
+              "column_name": "user_label",
+              "type": "column"
+            },
+            {
+              "column_name": "user_exists",
+              "type": "column"
+            }
+          ]
+        },
+        {
+          "type": "mutate",
+          "new_name": "person_display_label",
+          "expression": {
+            "type": "expression",
+            "expression": "coalesce(user_label, owner_id)"
+          },
+          "data_type": "String"
+        },
+        {
+          "type": "mutate",
+          "new_name": "closed_day",
+          "expression": {
+            "type": "expression",
+            "expression": "closed_date.cast('date')"
+          },
+          "data_type": "Date"
+        },
+        {
+          "type": "mutate",
+          "new_name": "valid_won",
+          "expression": {
+            "type": "expression",
+            "expression": "case(is_set(created_at) & (created_at <= now()) & is_set(closed_day) & (closed_day >= created_at.cast('date')) & (closed_day <= now().cast('date')), 1, 0)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "month_start",
+          "expression": {
+            "type": "expression",
+            "expression": "format_date(closed_day, '%Y-%m-01').cast('date')"
+          },
+          "data_type": "Date"
+        },
+        {
+          "type": "mutate",
+          "new_name": "valid_amount",
+          "expression": {
+            "type": "expression",
+            "expression": "case((currency == 'INR') & (deal_value > 0), 1, 0)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "won_value",
+          "expression": {
+            "type": "expression",
+            "expression": "case(valid_amount == 1, deal_value)"
+          },
+          "data_type": "Decimal"
+        },
+        {
+          "type": "mutate",
+          "new_name": "bad_amount",
+          "expression": {
+            "type": "expression",
+            "expression": "1 - valid_amount"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "bad_owner",
+          "expression": {
+            "type": "expression",
+            "expression": "case(coalesce(user_exists, 0) == 1, 0, 1)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "quality_reason",
+          "expression": {
+            "type": "expression",
+            "expression": "concat(if_else(valid_won == 0, 'Invalid closed date; ', ''), if_else(valid_amount == 0, 'Missing/nonpositive or non-INR value; ', ''), if_else(bad_owner == 1, 'Unassigned or missing owner; ', ''))"
+          },
+          "data_type": "String"
+        },
+        {
+          "type": "select",
+          "column_names": [
+            "deal_id",
+            "organization",
+            "created_at",
+            "status",
+            "owner_id",
+            "person_display_label",
+            "closed_day",
+            "month_start",
+            "currency",
+            "deal_value",
+            "valid_won",
+            "valid_amount",
+            "won_value",
+            "bad_amount",
+            "bad_owner",
+            "quality_reason"
+          ]
+        }
+      ],
+      "sort_order": 5,
+      "title": "Q_DEALS - Current Won Deal Records",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-target"
+    },
+    "yob-sales-target-won-months": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-target-won-months",
+      "operations": [
+        {
+          "type": "source",
+          "table": {
+            "query_name": "yob-sales-target-won-rows",
+            "type": "query",
+            "workbook": "yob-sales-target"
+          }
+        },
+        {
+          "type": "filter_group",
+          "logical_operator": "And",
+          "filters": [
+            {
+              "column": {
+                "column_name": "valid_won",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "summarize",
+          "dimensions": [
+            {
+              "column_name": "owner_id",
+              "dimension_name": "owner_id",
+              "data_type": "String"
+            },
+            {
+              "column_name": "person_display_label",
+              "dimension_name": "person_display_label",
+              "data_type": "String"
+            },
+            {
+              "column_name": "month_start",
+              "dimension_name": "month_start",
+              "data_type": "Date"
+            }
+          ],
+          "measures": [
+            {
+              "column_name": "won_value",
+              "aggregation": "sum",
+              "data_type": "Decimal",
+              "measure_name": "won_amount"
+            },
+            {
+              "column_name": "deal_id",
+              "aggregation": "count_distinct",
+              "data_type": "Integer",
+              "measure_name": "won_count"
+            },
+            {
+              "column_name": "bad_amount",
+              "aggregation": "sum",
+              "data_type": "Integer",
+              "measure_name": "bad_amount_count"
+            }
+          ]
+        },
+        {
+          "type": "mutate",
+          "new_name": "target_rows",
+          "expression": {
+            "type": "expression",
+            "expression": "literal(0)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "valid_rows",
+          "expression": {
+            "type": "expression",
+            "expression": "literal(0)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "target_sum",
+          "expression": {
+            "type": "expression",
+            "expression": "literal(0.0)"
+          },
+          "data_type": "Decimal"
+        },
+        {
+          "type": "mutate",
+          "new_name": "count_target_sum",
+          "expression": {
+            "type": "expression",
+            "expression": "literal(0)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "target_month_days",
+          "expression": {
+            "type": "expression",
+            "expression": "literal(0)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "target_rows",
+          "expression": {
+            "type": "expression",
+            "expression": "coalesce(target_rows, 0).cast('int64')"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "valid_rows",
+          "expression": {
+            "type": "expression",
+            "expression": "coalesce(valid_rows, 0).cast('int64')"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "target_sum",
+          "expression": {
+            "type": "expression",
+            "expression": "coalesce(target_sum, 0).cast('decimal(38,9)')"
+          },
+          "data_type": "Decimal"
+        },
+        {
+          "type": "mutate",
+          "new_name": "count_target_sum",
+          "expression": {
+            "type": "expression",
+            "expression": "coalesce(count_target_sum, 0).cast('int64')"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "target_month_days",
+          "expression": {
+            "type": "expression",
+            "expression": "coalesce(target_month_days, 0).cast('int64')"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "won_amount",
+          "expression": {
+            "type": "expression",
+            "expression": "coalesce(won_amount, 0).cast('decimal(38,9)')"
+          },
+          "data_type": "Decimal"
+        },
+        {
+          "type": "mutate",
+          "new_name": "won_count",
+          "expression": {
+            "type": "expression",
+            "expression": "coalesce(won_count, 0).cast('int64')"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "bad_amount_count",
+          "expression": {
+            "type": "expression",
+            "expression": "coalesce(bad_amount_count, 0).cast('int64')"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "select",
+          "column_names": [
+            "owner_id",
+            "person_display_label",
+            "month_start",
+            "target_rows",
+            "valid_rows",
+            "target_sum",
+            "count_target_sum",
+            "target_month_days",
+            "won_amount",
+            "won_count",
+            "bad_amount_count"
+          ]
+        }
+      ],
+      "sort_order": 6,
+      "title": "Won Deals by Salesperson and Month",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-target"
+    },
+    "yob-sales-target-owner-month": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-target-owner-month",
+      "operations": [
+        {
+          "type": "source",
+          "table": {
+            "query_name": "yob-sales-target-target-months",
+            "type": "query",
+            "workbook": "yob-sales-target"
+          }
+        },
+        {
+          "type": "select",
+          "column_names": [
+            "owner_id",
+            "person_display_label",
+            "month_start",
+            "target_rows",
+            "valid_rows",
+            "target_sum",
+            "count_target_sum",
+            "target_month_days",
+            "won_amount",
+            "won_count",
+            "bad_amount_count"
+          ]
+        },
+        {
+          "type": "union",
+          "table": {
+            "query_name": "yob-sales-target-won-months",
+            "type": "query",
+            "workbook": "yob-sales-target"
+          },
+          "distinct": false
+        },
+        {
+          "type": "summarize",
+          "dimensions": [
+            {
+              "column_name": "owner_id",
+              "dimension_name": "owner_id",
+              "data_type": "String"
+            },
+            {
+              "column_name": "person_display_label",
+              "dimension_name": "person_display_label",
+              "data_type": "String"
+            },
+            {
+              "column_name": "month_start",
+              "dimension_name": "month_start",
+              "data_type": "Date"
+            }
+          ],
+          "measures": [
+            {
+              "column_name": "target_rows",
+              "aggregation": "sum",
+              "data_type": "Integer",
+              "measure_name": "target_rows"
+            },
+            {
+              "column_name": "valid_rows",
+              "aggregation": "sum",
+              "data_type": "Integer",
+              "measure_name": "valid_rows"
+            },
+            {
+              "column_name": "target_sum",
+              "aggregation": "sum",
+              "data_type": "Decimal",
+              "measure_name": "target_sum"
+            },
+            {
+              "column_name": "count_target_sum",
+              "aggregation": "sum",
+              "data_type": "Integer",
+              "measure_name": "count_target_sum"
+            },
+            {
+              "column_name": "target_month_days",
+              "aggregation": "max",
+              "data_type": "Integer",
+              "measure_name": "target_month_days"
+            },
+            {
+              "column_name": "won_amount",
+              "aggregation": "sum",
+              "data_type": "Decimal",
+              "measure_name": "won_amount"
+            },
+            {
+              "column_name": "won_count",
+              "aggregation": "sum",
+              "data_type": "Integer",
+              "measure_name": "won_count"
+            },
+            {
+              "column_name": "bad_amount_count",
+              "aggregation": "sum",
+              "data_type": "Integer",
+              "measure_name": "bad_amount_count"
+            }
+          ]
+        },
+        {
+          "type": "mutate",
+          "new_name": "has_target",
+          "expression": {
+            "type": "expression",
+            "expression": "case((target_rows == 1) & (valid_rows == 1), 1, 0)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "target_status",
+          "expression": {
+            "type": "expression",
+            "expression": "case(target_rows > 1, 'Duplicate targets', (target_rows == 1) & (valid_rows != 1), 'Invalid target', has_target == 1, 'Valid target', 'No target')"
+          },
+          "data_type": "String"
+        },
+        {
+          "type": "mutate",
+          "new_name": "revenue_goal",
+          "expression": {
+            "type": "expression",
+            "expression": "case(has_target == 1, target_sum)"
+          },
+          "data_type": "Decimal"
+        },
+        {
+          "type": "mutate",
+          "new_name": "deal_goal",
+          "expression": {
+            "type": "expression",
+            "expression": "case((has_target == 1) & (count_target_sum > 0), count_target_sum)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "targeted_won",
+          "expression": {
+            "type": "expression",
+            "expression": "case(has_target == 1, won_amount, 0.0)"
+          },
+          "data_type": "Decimal"
+        },
+        {
+          "type": "mutate",
+          "new_name": "targeted_count",
+          "expression": {
+            "type": "expression",
+            "expression": "case(has_target == 1, won_count, 0)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "count_eligible_won",
+          "expression": {
+            "type": "expression",
+            "expression": "case(is_set(deal_goal), won_count, 0)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "uncovered_won",
+          "expression": {
+            "type": "expression",
+            "expression": "case(has_target == 0, won_amount, 0.0)"
+          },
+          "data_type": "Decimal"
+        },
+        {
+          "type": "mutate",
+          "new_name": "uncovered_count",
+          "expression": {
+            "type": "expression",
+            "expression": "case(has_target == 0, won_count, 0)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "owner_gap",
+          "expression": {
+            "type": "expression",
+            "expression": "case(has_target == 1, if_else(revenue_goal > won_amount, revenue_goal - won_amount, 0.0))"
+          },
+          "data_type": "Decimal"
+        },
+        {
+          "type": "mutate",
+          "new_name": "is_current_month",
+          "expression": {
+            "type": "expression",
+            "expression": "case(is_set(month_start) & (year(month_start) == year(now().cast('date'))) & (month(month_start) == month(now().cast('date'))), 1, 0)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "remaining_days",
+          "expression": {
+            "type": "expression",
+            "expression": "case((has_target == 1) & (is_current_month == 1), target_month_days - day(now().cast('date')) + 1)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "current_goal",
+          "expression": {
+            "type": "expression",
+            "expression": "case((has_target == 1) & (is_current_month == 1), revenue_goal, 0.0)"
+          },
+          "data_type": "Decimal"
+        },
+        {
+          "type": "mutate",
+          "new_name": "current_won",
+          "expression": {
+            "type": "expression",
+            "expression": "case((has_target == 1) & (is_current_month == 1), won_amount, 0.0)"
+          },
+          "data_type": "Decimal"
+        },
+        {
+          "type": "mutate",
+          "new_name": "period_state",
+          "expression": {
+            "type": "expression",
+            "expression": "case(is_not_set(month_start), 'Unknown month', is_current_month == 1, 'Current', month_start > now().cast('date'), 'Future', 'Ended')"
+          },
+          "data_type": "String"
+        },
+        {
+          "type": "mutate",
+          "new_name": "overdue_gap",
+          "expression": {
+            "type": "expression",
+            "expression": "case((has_target == 1) & (period_state == 'Ended'), owner_gap, 0.0)"
+          },
+          "data_type": "Decimal"
+        },
+        {
+          "type": "mutate",
+          "new_name": "achievement_state",
+          "expression": {
+            "type": "expression",
+            "expression": "case(has_target == 0, target_status, won_amount >= revenue_goal, 'Achieved', period_state == 'Ended', 'Overdue gap', period_state == 'Future', 'Future target', 'In progress')"
+          },
+          "data_type": "String"
+        },
+        {
+          "type": "select",
+          "column_names": [
+            "owner_id",
+            "person_display_label",
+            "month_start",
+            "target_rows",
+            "valid_rows",
+            "target_sum",
+            "count_target_sum",
+            "target_month_days",
+            "won_amount",
+            "won_count",
+            "bad_amount_count",
+            "has_target",
+            "target_status",
+            "revenue_goal",
+            "deal_goal",
+            "targeted_won",
+            "targeted_count",
+            "count_eligible_won",
+            "uncovered_won",
+            "uncovered_count",
+            "owner_gap",
+            "is_current_month",
+            "remaining_days",
+            "current_goal",
+            "current_won",
+            "period_state",
+            "overdue_gap",
+            "achievement_state"
+          ]
+        }
+      ],
+      "sort_order": 7,
+      "title": "Salesperson-Month Target and Won Totals",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-target"
+    },
+    "yob-sales-target-valid-targets": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-target-valid-targets",
+      "operations": [
+        {
+          "type": "source",
+          "table": {
+            "query_name": "yob-sales-target-owner-month",
+            "type": "query",
+            "workbook": "yob-sales-target"
+          }
+        },
+        {
+          "type": "filter_group",
+          "logical_operator": "And",
+          "filters": [
+            {
+              "column": {
+                "column_name": "has_target",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "column_names": [
+            "owner_id",
+            "person_display_label",
+            "month_start",
+            "target_rows",
+            "valid_rows",
+            "target_sum",
+            "count_target_sum",
+            "target_month_days",
+            "won_amount",
+            "won_count",
+            "bad_amount_count",
+            "has_target",
+            "target_status",
+            "revenue_goal",
+            "deal_goal",
+            "targeted_won",
+            "targeted_count",
+            "count_eligible_won",
+            "uncovered_won",
+            "uncovered_count",
+            "owner_gap",
+            "is_current_month",
+            "remaining_days",
+            "current_goal",
+            "current_won",
+            "period_state",
+            "overdue_gap",
+            "achievement_state"
+          ]
+        }
+      ],
+      "sort_order": 8,
+      "title": "Valid Salesperson-Month Targets",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-target"
+    },
+    "yob-sales-target-uncovered": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-target-uncovered",
+      "operations": [
+        {
+          "type": "source",
+          "table": {
+            "query_name": "yob-sales-target-owner-month",
+            "type": "query",
+            "workbook": "yob-sales-target"
+          }
+        },
+        {
+          "type": "filter_group",
+          "logical_operator": "And",
+          "filters": [
+            {
+              "column": {
+                "column_name": "has_target",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "type": "filter_group",
+          "logical_operator": "And",
+          "filters": [
+            {
+              "column": {
+                "column_name": "won_count",
+                "type": "column"
+              },
+              "operator": ">",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "column_names": [
+            "owner_id",
+            "person_display_label",
+            "month_start",
+            "target_rows",
+            "valid_rows",
+            "target_sum",
+            "count_target_sum",
+            "target_month_days",
+            "won_amount",
+            "won_count",
+            "bad_amount_count",
+            "has_target",
+            "target_status",
+            "revenue_goal",
+            "deal_goal",
+            "targeted_won",
+            "targeted_count",
+            "count_eligible_won",
+            "uncovered_won",
+            "uncovered_count",
+            "owner_gap",
+            "is_current_month",
+            "remaining_days",
+            "current_goal",
+            "current_won",
+            "period_state",
+            "overdue_gap",
+            "achievement_state"
+          ]
+        }
+      ],
+      "sort_order": 9,
+      "title": "Won Without a Valid Target",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-target"
+    },
+    "yob-sales-target-target-quality": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-target-target-quality",
+      "operations": [
+        {
+          "type": "source",
+          "table": {
+            "query_name": "yob-sales-target-target-rows",
+            "type": "query",
+            "workbook": "yob-sales-target"
+          }
+        },
+        {
+          "type": "join",
+          "table": {
+            "query_name": "yob-sales-target-target-months",
+            "type": "query",
+            "workbook": "yob-sales-target"
+          },
+          "join_type": "left",
+          "join_condition": {
+            "left_column": {
+              "column_name": "target_key",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "target_key",
+              "type": "column"
+            }
+          },
+          "select_columns": [
+            {
+              "column_name": "target_rows",
+              "type": "column"
+            }
+          ]
+        },
+        {
+          "type": "mutate",
+          "new_name": "duplicate_target",
+          "expression": {
+            "type": "expression",
+            "expression": "case(coalesce(target_rows, 0) > 1, 1, 0)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "mutate",
+          "new_name": "has_issue",
+          "expression": {
+            "type": "expression",
+            "expression": "case((valid_target == 0) | (duplicate_target == 1), 1, 0)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "filter_group",
+          "logical_operator": "And",
+          "filters": [
+            {
+              "column": {
+                "column_name": "has_issue",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "mutate",
+          "new_name": "issues",
+          "expression": {
+            "type": "expression",
+            "expression": "concat(quality_reason, if_else(duplicate_target == 1, 'Duplicate salesperson/month; ', ''))"
+          },
+          "data_type": "String"
+        },
+        {
+          "type": "select",
+          "column_names": [
+            "target_id",
+            "owner_id",
+            "person_display_label",
+            "period_start",
+            "period_end",
+            "month_start",
+            "currency",
+            "revenue_target",
+            "deal_count_target",
+            "month_days",
+            "bad_owner",
+            "bad_period",
+            "bad_revenue",
+            "bad_currency",
+            "bad_count",
+            "valid_target",
+            "target_value",
+            "count_goal",
+            "target_days",
+            "target_key",
+            "quality_reason",
+            "target_rows",
+            "duplicate_target",
+            "issues"
+          ]
+        }
+      ],
+      "sort_order": 10,
+      "title": "Target Data Quality - All Dates",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-target"
+    },
+    "yob-sales-target-won-quality": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-target-won-quality",
+      "operations": [
+        {
+          "type": "source",
+          "table": {
+            "query_name": "yob-sales-target-won-rows",
+            "type": "query",
+            "workbook": "yob-sales-target"
+          }
+        },
+        {
+          "type": "mutate",
+          "new_name": "has_issue",
+          "expression": {
+            "type": "expression",
+            "expression": "case((valid_won == 0) | (valid_amount == 0) | (bad_owner == 1), 1, 0)"
+          },
+          "data_type": "Integer"
+        },
+        {
+          "type": "filter_group",
+          "logical_operator": "And",
+          "filters": [
+            {
+              "column": {
+                "column_name": "has_issue",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "type": "select",
+          "column_names": [
+            "deal_id",
+            "organization",
+            "created_at",
+            "status",
+            "owner_id",
+            "person_display_label",
+            "closed_day",
+            "month_start",
+            "currency",
+            "deal_value",
+            "valid_won",
+            "valid_amount",
+            "won_value",
+            "bad_amount",
+            "bad_owner",
+            "quality_reason"
+          ]
+        }
+      ],
+      "sort_order": 11,
+      "title": "Won Deal Data Quality - All Dates",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-target"
+    }
+  },
+  "charts": {
+    "yob-sales-target-revenue-kpis": {
+      "chart_type": "Number",
+      "config": {
+        "filters": {
+          "filters": [],
+          "logical_operator": "And"
+        },
+        "limit": 200,
+        "order_by": [],
+        "number_columns": [
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "coalesce(sum(revenue_goal), 0)"
+            },
+            "data_type": "Decimal",
+            "measure_name": "Revenue Target",
+            "id": "Revenue Target"
+          },
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "coalesce(sum(targeted_won), 0)"
+            },
+            "data_type": "Decimal",
+            "measure_name": "Achieved Business",
+            "id": "Achieved Business"
+          },
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "sum(targeted_won) / null_if(sum(revenue_goal), 0)"
+            },
+            "data_type": "Decimal",
+            "measure_name": "Achievement Rate",
+            "format": "percent",
+            "id": "Achievement Rate"
+          },
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "case(sum(revenue_goal) > 0, if_else(sum(revenue_goal) > sum(targeted_won), sum(revenue_goal) - sum(targeted_won), 0.0))"
+            },
+            "data_type": "Decimal",
+            "measure_name": "Remaining Team Target",
+            "id": "Remaining Team Target"
+          },
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "case(sum(current_goal) > 0, if_else(sum(current_goal) > sum(current_won), sum(current_goal) - sum(current_won), 0.0) / null_if(max(remaining_days), 0))"
+            },
+            "data_type": "Decimal",
+            "measure_name": "Daily Required (Current)",
+            "id": "Daily Required (Current)"
+          }
+        ],
+        "number_column_options": [
+          {
+            "info": "Sum of valid positive INR monthly targets."
+          },
+          {
+            "info": "Current Won business of owners with valid targets, using deal_value."
+          },
+          {
+            "info": "Ratio of team achieved to target; not capped; N/A with no target."
+          },
+          {
+            "info": "Positive difference of total target minus total achieved; team overachievement offsets gaps."
+          },
+          {
+            "info": "Current month only: team gap divided by remaining calendar days, including today."
+          }
+        ],
+        "number_formats": {
+          "Revenue Target": {
+            "decimals": 0,
+            "shorten": false,
+            "prefix": "₹"
+          },
+          "Achieved Business": {
+            "decimals": 0,
+            "shorten": false,
+            "prefix": "₹"
+          },
+          "Achievement Rate": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Remaining Team Target": {
+            "decimals": 0,
+            "shorten": false,
+            "prefix": "₹"
+          },
+          "Daily Required (Current)": {
+            "decimals": 0,
+            "shorten": false,
+            "prefix": "₹"
+          }
+        },
+        "sparkline": false
+      },
+      "description": "Team revenue KPIs use only valid target-owner months. Current-month daily requirement is N/A outside the current month.",
+      "folder": null,
+      "info": null,
+      "name": "yob-sales-target-revenue-kpis",
+      "query": "yob-sales-target-valid-targets",
+      "sort_order": 1,
+      "title": "Revenue Target KPIs",
+      "workbook": "yob-sales-target"
+    },
+    "yob-sales-target-count-kpis": {
+      "chart_type": "Number",
+      "config": {
+        "filters": {
+          "filters": [],
+          "logical_operator": "And"
+        },
+        "limit": 200,
+        "order_by": [],
+        "number_columns": [
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "sum(deal_goal)"
+            },
+            "data_type": "Integer",
+            "measure_name": "Deal Count Target",
+            "id": "Deal Count Target"
+          },
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "coalesce(sum(targeted_count), 0)"
+            },
+            "data_type": "Integer",
+            "measure_name": "Won Deals",
+            "id": "Won Deals"
+          },
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "sum(count_eligible_won) / null_if(sum(deal_goal), 0)"
+            },
+            "data_type": "Decimal",
+            "measure_name": "Deal Count Achievement",
+            "format": "percent",
+            "id": "Deal Count Achievement"
+          },
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "coalesce(sum(overdue_gap), 0)"
+            },
+            "data_type": "Decimal",
+            "measure_name": "Overdue Owner Gaps",
+            "id": "Overdue Owner Gaps"
+          }
+        ],
+        "number_column_options": [
+          {
+            "info": "Positive count goals only; zero or blank means no count goal."
+          },
+          {
+            "info": "Distinct Won deals of valid target owners, regardless of amount validity."
+          },
+          {
+            "info": "Won count only for owner-months with positive count goals / positive count goals."
+          },
+          {
+            "info": "Sum of individual remaining gaps in ended months."
+          }
+        ],
+        "number_formats": {
+          "Deal Count Target": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Won Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Deal Count Achievement": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Overdue Owner Gaps": {
+            "decimals": 0,
+            "shorten": false,
+            "prefix": "₹"
+          }
+        },
+        "sparkline": false
+      },
+      "description": "Deal count is independent of amount; no target count gives N/A. Overdue gap is the sum of ended owner-month gaps.",
+      "folder": null,
+      "info": null,
+      "name": "yob-sales-target-count-kpis",
+      "query": "yob-sales-target-valid-targets",
+      "sort_order": 2,
+      "title": "Deal Count and Overdue Gap",
+      "workbook": "yob-sales-target"
+    },
+    "yob-sales-target-uncovered-kpis": {
+      "chart_type": "Number",
+      "config": {
+        "filters": {
+          "filters": [],
+          "logical_operator": "And"
+        },
+        "limit": 200,
+        "order_by": [],
+        "number_columns": [
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "coalesce(sum(uncovered_won), 0)"
+            },
+            "data_type": "Decimal",
+            "measure_name": "Won Business Without Target",
+            "id": "Won Business Without Target"
+          },
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "coalesce(sum(uncovered_count), 0)"
+            },
+            "data_type": "Integer",
+            "measure_name": "Won Deals Without Target",
+            "id": "Won Deals Without Target"
+          }
+        ],
+        "number_column_options": [
+          {
+            "info": "Won INR business for absent, invalid or duplicate targets; excluded from team achievement."
+          },
+          {
+            "info": "Won deals without a valid target, including unassigned."
+          }
+        ],
+        "number_formats": {
+          "Won Business Without Target": {
+            "decimals": 0,
+            "shorten": false,
+            "prefix": "₹"
+          },
+          "Won Deals Without Target": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "sparkline": false
+      },
+      "description": "Won deals of owners without a valid target are excluded from team target KPIs and shown separately.",
+      "folder": null,
+      "info": null,
+      "name": "yob-sales-target-uncovered-kpis",
+      "query": "yob-sales-target-uncovered",
+      "sort_order": 3,
+      "title": "Won Without Valid Target",
+      "workbook": "yob-sales-target"
+    },
+    "yob-sales-target-target-vs-achieved": {
+      "chart_type": "Row",
+      "config": {
+        "filters": {
+          "filters": [],
+          "logical_operator": "And"
+        },
+        "limit": 200,
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Revenue Target",
+              "type": "column"
+            },
+            "direction": "desc"
+          }
+        ],
+        "x_axis": {
+          "dimension": {
+            "column_name": "person_display_label",
+            "dimension_name": "Salesperson",
+            "data_type": "String"
+          }
+        },
+        "y_axis": {
+          "min": 0,
+          "series": [
+            {
+              "measure": {
+                "expression": {
+                  "type": "expression",
+                  "expression": "coalesce(sum(revenue_goal), 0)"
+                },
+                "data_type": "Decimal",
+                "measure_name": "Revenue Target"
+              },
+              "type": "bar",
+              "color": [
+                "#64748B"
+              ]
+            },
+            {
+              "measure": {
+                "expression": {
+                  "type": "expression",
+                  "expression": "coalesce(sum(targeted_won), 0)"
+                },
+                "data_type": "Decimal",
+                "measure_name": "Achieved Business"
+              },
+              "type": "bar",
+              "color": [
+                "#2563EB"
+              ]
+            }
+          ],
+          "stack": false
+        },
+        "number_formats": {
+          "Revenue Target": {
+            "decimals": 0,
+            "shorten": false,
+            "prefix": "₹"
+          },
+          "Achieved Business": {
+            "decimals": 0,
+            "shorten": false,
+            "prefix": "₹"
+          }
+        }
+      },
+      "description": "Current-owner confirmed business against valid selected targets.",
+      "folder": null,
+      "info": null,
+      "name": "yob-sales-target-target-vs-achieved",
+      "query": "yob-sales-target-valid-targets",
+      "sort_order": 4,
+      "title": "Revenue Target vs Achieved by Salesperson",
+      "workbook": "yob-sales-target"
+    },
+    "yob-sales-target-monthly-comparison": {
+      "chart_type": "Bar",
+      "config": {
+        "filters": {
+          "filters": [],
+          "logical_operator": "And"
+        },
+        "limit": 200,
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Month",
+              "type": "column"
+            },
+            "direction": "asc"
+          }
+        ],
+        "x_axis": {
+          "dimension": {
+            "column_name": "month_start",
+            "dimension_name": "Month",
+            "data_type": "Date",
+            "granularity": "month"
+          }
+        },
+        "y_axis": {
+          "min": 0,
+          "series": [
+            {
+              "measure": {
+                "expression": {
+                  "type": "expression",
+                  "expression": "coalesce(sum(revenue_goal), 0)"
+                },
+                "data_type": "Decimal",
+                "measure_name": "Revenue Target"
+              },
+              "type": "bar",
+              "color": [
+                "#64748B"
+              ]
+            },
+            {
+              "measure": {
+                "expression": {
+                  "type": "expression",
+                  "expression": "coalesce(sum(targeted_won), 0)"
+                },
+                "data_type": "Decimal",
+                "measure_name": "Achieved Business"
+              },
+              "type": "bar",
+              "color": [
+                "#2563EB"
+              ]
+            }
+          ],
+          "stack": false
+        },
+        "number_formats": {
+          "Revenue Target": {
+            "decimals": 0,
+            "shorten": false,
+            "prefix": "₹"
+          },
+          "Achieved Business": {
+            "decimals": 0,
+            "shorten": false,
+            "prefix": "₹"
+          }
+        }
+      },
+      "description": "Monthly team comparison; use a broader Month filter to see multiple months.",
+      "folder": null,
+      "info": null,
+      "name": "yob-sales-target-monthly-comparison",
+      "query": "yob-sales-target-valid-targets",
+      "sort_order": 5,
+      "title": "Monthly Target vs Achieved",
+      "workbook": "yob-sales-target"
+    },
+    "yob-sales-target-count-comparison": {
+      "chart_type": "Row",
+      "config": {
+        "filters": {
+          "filters": [],
+          "logical_operator": "And"
+        },
+        "limit": 200,
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Deal Count Target",
+              "type": "column"
+            },
+            "direction": "desc"
+          }
+        ],
+        "x_axis": {
+          "dimension": {
+            "column_name": "person_display_label",
+            "dimension_name": "Salesperson",
+            "data_type": "String"
+          }
+        },
+        "y_axis": {
+          "min": 0,
+          "series": [
+            {
+              "measure": {
+                "expression": {
+                  "type": "expression",
+                  "expression": "sum(deal_goal)"
+                },
+                "data_type": "Integer",
+                "measure_name": "Deal Count Target"
+              },
+              "type": "bar",
+              "color": [
+                "#64748B"
+              ]
+            },
+            {
+              "measure": {
+                "expression": {
+                  "type": "expression",
+                  "expression": "coalesce(sum(count_eligible_won), 0)"
+                },
+                "data_type": "Integer",
+                "measure_name": "Won With Count Goal"
+              },
+              "type": "bar",
+              "color": [
+                "#2563EB"
+              ]
+            }
+          ],
+          "stack": false
+        },
+        "number_formats": {
+          "Deal Count Target": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Won With Count Goal": {
+            "decimals": 0,
+            "shorten": false
+          }
+        }
+      },
+      "description": "Only owner-months with positive count goals contribute to the count achievement numerator.",
+      "folder": null,
+      "info": null,
+      "name": "yob-sales-target-count-comparison",
+      "query": "yob-sales-target-valid-targets",
+      "sort_order": 6,
+      "title": "Deal Count Target vs Won by Salesperson",
+      "workbook": "yob-sales-target"
+    },
+    "yob-sales-target-owner-summary": {
+      "chart_type": "Table",
+      "config": {
+        "filters": {
+          "filters": [],
+          "logical_operator": "And"
+        },
+        "limit": 200,
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Month",
+              "type": "column"
+            },
+            "direction": "desc"
+          },
+          {
+            "column": {
+              "column_name": "Gap",
+              "type": "column"
+            },
+            "direction": "desc"
+          }
+        ],
+        "columns": [],
+        "rows": [
+          {
+            "column_name": "person_display_label",
+            "dimension_name": "Salesperson",
+            "data_type": "String"
+          },
+          {
+            "column_name": "month_start",
+            "dimension_name": "Month",
+            "data_type": "Date"
+          },
+          {
+            "column_name": "achievement_state",
+            "dimension_name": "Status",
+            "data_type": "String"
+          }
+        ],
+        "values": [
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "coalesce(sum(revenue_goal), 0)"
+            },
+            "data_type": "Decimal",
+            "measure_name": "Revenue Target"
+          },
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "coalesce(sum(targeted_won), 0)"
+            },
+            "data_type": "Decimal",
+            "measure_name": "Achieved Business"
+          },
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "sum(targeted_won) / null_if(sum(revenue_goal), 0)"
+            },
+            "data_type": "Decimal",
+            "measure_name": "Achievement Rate",
+            "format": "percent"
+          },
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "sum(owner_gap)"
+            },
+            "data_type": "Decimal",
+            "measure_name": "Gap"
+          },
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "sum(deal_goal)"
+            },
+            "data_type": "Integer",
+            "measure_name": "Deal Count Target"
+          },
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "coalesce(sum(targeted_count), 0)"
+            },
+            "data_type": "Integer",
+            "measure_name": "Won Deals"
+          },
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "sum(count_eligible_won) / null_if(sum(deal_goal), 0)"
+            },
+            "data_type": "Decimal",
+            "measure_name": "Deal Count Achievement",
+            "format": "percent"
+          },
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "max(remaining_days)"
+            },
+            "data_type": "Integer",
+            "measure_name": "Days Remaining"
+          },
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "sum(owner_gap) / null_if(max(remaining_days), 0)"
+            },
+            "data_type": "Decimal",
+            "measure_name": "Daily Required"
+          }
+        ],
+        "number_formats": {
+          "Revenue Target": {
+            "decimals": 0,
+            "shorten": false,
+            "prefix": "₹"
+          },
+          "Achieved Business": {
+            "decimals": 0,
+            "shorten": false,
+            "prefix": "₹"
+          },
+          "Achievement Rate": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Gap": {
+            "decimals": 0,
+            "shorten": false,
+            "prefix": "₹"
+          },
+          "Deal Count Target": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Won Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Deal Count Achievement": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Days Remaining": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Daily Required": {
+            "decimals": 0,
+            "shorten": false,
+            "prefix": "₹"
+          }
+        },
+        "column_widths": {
+          "Salesperson": 180,
+          "Month": 115,
+          "Status": 135,
+          "Revenue Target": 130,
+          "Achieved Business": 135,
+          "Achievement Rate": 115,
+          "Gap": 120,
+          "Deal Count Target": 115,
+          "Won Deals": 100,
+          "Deal Count Achievement": 135,
+          "Days Remaining": 110,
+          "Daily Required": 130
+        },
+        "conditional_formatting": {
+          "columns": [],
+          "formats": [
+            {
+              "color": "green",
+              "column": {
+                "column_name": "Status",
+                "type": "column"
+              },
+              "mode": "text_rules",
+              "operator": "equals_text",
+              "value": "Achieved"
+            },
+            {
+              "color": "red",
+              "column": {
+                "column_name": "Status",
+                "type": "column"
+              },
+              "mode": "text_rules",
+              "operator": "equals_text",
+              "value": "Overdue gap"
+            }
+          ]
+        },
+        "show_column_totals": false,
+        "show_row_totals": false,
+        "sticky_columns": [
+          "Salesperson"
+        ],
+        "text_wrap": {
+          "Salesperson": true
+        }
+      },
+      "description": "One row per salesperson/month. Gap is per owner; daily requirement applies only to the current month.",
+      "folder": null,
+      "info": null,
+      "name": "yob-sales-target-owner-summary",
+      "query": "yob-sales-target-valid-targets",
+      "sort_order": 7,
+      "title": "Salesperson Monthly Target Summary",
+      "workbook": "yob-sales-target"
+    },
+    "yob-sales-target-uncovered-summary": {
+      "chart_type": "Table",
+      "config": {
+        "filters": {
+          "filters": [],
+          "logical_operator": "And"
+        },
+        "limit": 200,
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Month",
+              "type": "column"
+            },
+            "direction": "desc"
+          },
+          {
+            "column": {
+              "column_name": "Confirmed Business",
+              "type": "column"
+            },
+            "direction": "desc"
+          }
+        ],
+        "columns": [],
+        "rows": [
+          {
+            "column_name": "person_display_label",
+            "dimension_name": "Salesperson",
+            "data_type": "String"
+          },
+          {
+            "column_name": "owner_id",
+            "dimension_name": "User ID",
+            "data_type": "String"
+          },
+          {
+            "column_name": "month_start",
+            "dimension_name": "Month",
+            "data_type": "Date"
+          },
+          {
+            "column_name": "target_status",
+            "dimension_name": "Target Status",
+            "data_type": "String"
+          }
+        ],
+        "values": [
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "sum(uncovered_won)"
+            },
+            "data_type": "Decimal",
+            "measure_name": "Confirmed Business"
+          },
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "sum(uncovered_count)"
+            },
+            "data_type": "Integer",
+            "measure_name": "Won Deals"
+          },
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "sum(bad_amount_count)"
+            },
+            "data_type": "Integer",
+            "measure_name": "Invalid Amount Deals"
+          }
+        ],
+        "number_formats": {
+          "Confirmed Business": {
+            "decimals": 0,
+            "shorten": false,
+            "prefix": "₹"
+          },
+          "Won Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Invalid Amount Deals": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "column_widths": {
+          "Salesperson": 180,
+          "User ID": 180,
+          "Month": 110,
+          "Target Status": 145,
+          "Confirmed Business": 150
+        },
+        "conditional_formatting": {
+          "columns": [],
+          "formats": []
+        },
+        "show_column_totals": false,
+        "show_row_totals": false,
+        "sticky_columns": [
+          "Salesperson"
+        ],
+        "text_wrap": {}
+      },
+      "description": "Absent, invalid or duplicate target owners remain visible. Their Won deals do not enter team target totals.",
+      "folder": null,
+      "info": null,
+      "name": "yob-sales-target-uncovered-summary",
+      "query": "yob-sales-target-uncovered",
+      "sort_order": 8,
+      "title": "Won Owners Without Valid Target",
+      "workbook": "yob-sales-target"
+    },
+    "yob-sales-target-target-exceptions": {
+      "chart_type": "Table",
+      "config": {
+        "filters": {
+          "filters": [],
+          "logical_operator": "And"
+        },
+        "limit": 200,
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Period Start",
+              "type": "column"
+            },
+            "direction": "desc"
+          }
+        ],
+        "columns": [],
+        "rows": [
+          {
+            "column_name": "target_id",
+            "dimension_name": "Target ID",
+            "data_type": "String"
+          },
+          {
+            "column_name": "person_display_label",
+            "dimension_name": "Salesperson",
+            "data_type": "String"
+          },
+          {
+            "column_name": "period_start",
+            "dimension_name": "Period Start",
+            "data_type": "Date"
+          },
+          {
+            "column_name": "period_end",
+            "dimension_name": "Period End",
+            "data_type": "Date"
+          },
+          {
+            "column_name": "currency",
+            "dimension_name": "Currency",
+            "data_type": "String"
+          },
+          {
+            "column_name": "issues",
+            "dimension_name": "Issues",
+            "data_type": "String"
+          }
+        ],
+        "values": [
+          {
+            "column_name": "revenue_target",
+            "aggregation": "max",
+            "data_type": "Decimal",
+            "measure_name": "Raw Target Value"
+          },
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "max(deal_count_target)"
+            },
+            "data_type": "Integer",
+            "measure_name": "Deal Count Target"
+          },
+          {
+            "expression": {
+              "type": "expression",
+              "expression": "max(target_rows)"
+            },
+            "data_type": "Integer",
+            "measure_name": "Rows in Month"
+          }
+        ],
+        "number_formats": {
+          "Raw Target Value": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Deal Count Target": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Rows in Month": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "column_widths": {
+          "Target ID": 140,
+          "Salesperson": 180,
+          "Issues": 320
+        },
+        "conditional_formatting": {
+          "columns": [],
+          "formats": []
+        },
+        "show_column_totals": false,
+        "show_row_totals": false,
+        "sticky_columns": [
+          "Target ID"
+        ],
+        "text_wrap": {
+          "Issues": true,
+          "Salesperson": true
+        }
+      },
+      "description": "All-date target exceptions: invalid owner, month, currency, amounts or duplicate salesperson/month.",
+      "folder": null,
+      "info": null,
+      "name": "yob-sales-target-target-exceptions",
+      "query": "yob-sales-target-target-quality",
+      "sort_order": 9,
+      "title": "Target Data Quality Exceptions - All Dates",
+      "workbook": "yob-sales-target"
+    },
+    "yob-sales-target-won-exceptions": {
+      "chart_type": "Table",
+      "config": {
+        "filters": {
+          "filters": [],
+          "logical_operator": "And"
+        },
+        "limit": 200,
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Closed Date",
+              "type": "column"
+            },
+            "direction": "desc"
+          }
+        ],
+        "columns": [],
+        "rows": [
+          {
+            "column_name": "deal_id",
+            "dimension_name": "Deal",
+            "data_type": "String"
+          },
+          {
+            "column_name": "person_display_label",
+            "dimension_name": "Salesperson",
+            "data_type": "String"
+          },
+          {
+            "column_name": "organization",
+            "dimension_name": "Organization",
+            "data_type": "String"
+          },
+          {
+            "column_name": "closed_day",
+            "dimension_name": "Closed Date",
+            "data_type": "Date"
+          },
+          {
+            "column_name": "currency",
+            "dimension_name": "Currency",
+            "data_type": "String"
+          },
+          {
+            "column_name": "quality_reason",
+            "dimension_name": "Issues",
+            "data_type": "String"
+          }
+        ],
+        "values": [
+          {
+            "column_name": "deal_value",
+            "aggregation": "max",
+            "data_type": "Decimal",
+            "measure_name": "Raw Deal Value"
+          }
+        ],
+        "number_formats": {
+          "Raw Deal Value": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "column_widths": {
+          "Deal": 130,
+          "Salesperson": 180,
+          "Organization": 200,
+          "Issues": 330
+        },
+        "conditional_formatting": {
+          "columns": [],
+          "formats": []
+        },
+        "show_column_totals": false,
+        "show_row_totals": false,
+        "sticky_columns": [
+          "Deal"
+        ],
+        "text_wrap": {
+          "Issues": true,
+          "Salesperson": true
+        }
+      },
+      "description": "All-date Won exceptions. Invalid dates are excluded; invalid monetary values contribute no amount.",
+      "folder": null,
+      "info": null,
+      "name": "yob-sales-target-won-exceptions",
+      "query": "yob-sales-target-won-quality",
+      "sort_order": 10,
+      "title": "Won Deal Data Quality Exceptions - All Dates",
+      "workbook": "yob-sales-target"
+    }
+  },
+  "dashboards": {
+    "yob-sales-target-sales-target": {
+      "name": "yob-sales-target-sales-target",
+      "title": "Sales Target",
+      "vertical_compact_layout": 1,
+      "visible_to_roles": [
+        {
+          "role": "CRM Business Owner"
+        },
+        {
+          "role": "Sales Manager"
+        },
+        {
+          "role": "Sales User"
+        }
+      ],
+      "workbook": "yob-sales-target",
+      "items": [
+        {
+          "type": "filter",
+          "filter_name": "Month",
+          "filter_type": "Date",
+          "default_operator": "within",
+          "default_value": "current month",
+          "icon": "calendar",
+          "links": {
+            "yob-sales-target-revenue-kpis": "`yob-sales-target-valid-targets`.`month_start`",
+            "yob-sales-target-count-kpis": "`yob-sales-target-valid-targets`.`month_start`",
+            "yob-sales-target-uncovered-kpis": "`yob-sales-target-uncovered`.`month_start`",
+            "yob-sales-target-target-vs-achieved": "`yob-sales-target-valid-targets`.`month_start`",
+            "yob-sales-target-monthly-comparison": "`yob-sales-target-valid-targets`.`month_start`",
+            "yob-sales-target-count-comparison": "`yob-sales-target-valid-targets`.`month_start`",
+            "yob-sales-target-owner-summary": "`yob-sales-target-valid-targets`.`month_start`",
+            "yob-sales-target-uncovered-summary": "`yob-sales-target-uncovered`.`month_start`"
+          },
+          "layout": {
+            "i": "filter-month",
+            "x": 0,
+            "y": 0,
+            "w": 10,
+            "h": 2
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 0,
+              "w": 20,
+              "h": 2
+            }
+          }
+        },
+        {
+          "type": "filter",
+          "filter_name": "Salesperson",
+          "filter_type": "String",
+          "links": {
+            "yob-sales-target-revenue-kpis": "`yob-sales-target-valid-targets`.`person_display_label`",
+            "yob-sales-target-count-kpis": "`yob-sales-target-valid-targets`.`person_display_label`",
+            "yob-sales-target-uncovered-kpis": "`yob-sales-target-uncovered`.`person_display_label`",
+            "yob-sales-target-target-vs-achieved": "`yob-sales-target-valid-targets`.`person_display_label`",
+            "yob-sales-target-monthly-comparison": "`yob-sales-target-valid-targets`.`person_display_label`",
+            "yob-sales-target-count-comparison": "`yob-sales-target-valid-targets`.`person_display_label`",
+            "yob-sales-target-owner-summary": "`yob-sales-target-valid-targets`.`person_display_label`",
+            "yob-sales-target-uncovered-summary": "`yob-sales-target-uncovered`.`person_display_label`",
+            "yob-sales-target-target-exceptions": "`yob-sales-target-target-quality`.`person_display_label`",
+            "yob-sales-target-won-exceptions": "`yob-sales-target-won-quality`.`person_display_label`"
+          },
+          "layout": {
+            "i": "filter-salesperson",
+            "x": 10,
+            "y": 0,
+            "w": 10,
+            "h": 2
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 2,
+              "w": 20,
+              "h": 2
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "<h3>Revenue targets and achievement</h3><p>Select one calendar month. INR pre-tax CRM Won business, not invoices. Only owners with valid targets enter team KPIs.</p>",
+          "layout": {
+            "i": "section-team",
+            "x": 0,
+            "y": 2,
+            "w": 20,
+            "h": 3
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 4,
+              "w": 20,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-sales-target-revenue-kpis",
+          "reading": "Revenue Target",
+          "layout": {
+            "i": "yob-sales-target-revenue-kpis-reading-1",
+            "x": 0,
+            "y": 5,
+            "w": 4,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 8,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-sales-target-revenue-kpis",
+          "reading": "Achieved Business",
+          "layout": {
+            "i": "yob-sales-target-revenue-kpis-reading-2",
+            "x": 4,
+            "y": 5,
+            "w": 4,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 10,
+              "y": 8,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-sales-target-revenue-kpis",
+          "reading": "Achievement Rate",
+          "layout": {
+            "i": "yob-sales-target-revenue-kpis-reading-3",
+            "x": 8,
+            "y": 5,
+            "w": 4,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 12,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-sales-target-revenue-kpis",
+          "reading": "Remaining Team Target",
+          "layout": {
+            "i": "yob-sales-target-revenue-kpis-reading-4",
+            "x": 12,
+            "y": 5,
+            "w": 4,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 10,
+              "y": 12,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-sales-target-revenue-kpis",
+          "reading": "Daily Required (Current)",
+          "layout": {
+            "i": "yob-sales-target-revenue-kpis-reading-5",
+            "x": 16,
+            "y": 5,
+            "w": 4,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 16,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-sales-target-count-kpis",
+          "reading": "Deal Count Target",
+          "layout": {
+            "i": "yob-sales-target-count-kpis-reading-1",
+            "x": 0,
+            "y": 9,
+            "w": 5,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 20,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-sales-target-count-kpis",
+          "reading": "Won Deals",
+          "layout": {
+            "i": "yob-sales-target-count-kpis-reading-2",
+            "x": 5,
+            "y": 9,
+            "w": 5,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 10,
+              "y": 20,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-sales-target-count-kpis",
+          "reading": "Deal Count Achievement",
+          "layout": {
+            "i": "yob-sales-target-count-kpis-reading-3",
+            "x": 10,
+            "y": 9,
+            "w": 5,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 24,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-sales-target-count-kpis",
+          "reading": "Overdue Owner Gaps",
+          "layout": {
+            "i": "yob-sales-target-count-kpis-reading-4",
+            "x": 15,
+            "y": 9,
+            "w": 5,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 10,
+              "y": 24,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-sales-target-target-vs-achieved",
+          "layout": {
+            "i": "yob-sales-target-target-vs-achieved",
+            "x": 0,
+            "y": 13,
+            "w": 10,
+            "h": 15
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 28,
+              "w": 20,
+              "h": 15
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-sales-target-count-comparison",
+          "layout": {
+            "i": "yob-sales-target-count-comparison",
+            "x": 10,
+            "y": 13,
+            "w": 10,
+            "h": 15
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 43,
+              "w": 20,
+              "h": 15
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-sales-target-monthly-comparison",
+          "layout": {
+            "i": "yob-sales-target-monthly-comparison",
+            "x": 0,
+            "y": 28,
+            "w": 20,
+            "h": 14
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 58,
+              "w": 20,
+              "h": 14
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-sales-target-owner-summary",
+          "layout": {
+            "i": "yob-sales-target-owner-summary",
+            "x": 0,
+            "y": 42,
+            "w": 20,
+            "h": 19
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 72,
+              "w": 20,
+              "h": 19
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "<h3>Won business without valid targets</h3><p>These deals are not included in team achievement. Duplicate and invalid targets do not count as valid.</p>",
+          "layout": {
+            "i": "section-uncovered",
+            "x": 0,
+            "y": 61,
+            "w": 20,
+            "h": 3
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 91,
+              "w": 20,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-sales-target-uncovered-kpis",
+          "reading": "Won Business Without Target",
+          "layout": {
+            "i": "yob-sales-target-uncovered-kpis-reading-1",
+            "x": 0,
+            "y": 64,
+            "w": 10,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 95,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-sales-target-uncovered-kpis",
+          "reading": "Won Deals Without Target",
+          "layout": {
+            "i": "yob-sales-target-uncovered-kpis-reading-2",
+            "x": 10,
+            "y": 64,
+            "w": 10,
+            "h": 4
+          },
+          "layouts": {
+            "sm": {
+              "x": 10,
+              "y": 95,
+              "w": 10,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-sales-target-uncovered-summary",
+          "layout": {
+            "i": "yob-sales-target-uncovered-summary",
+            "x": 0,
+            "y": 68,
+            "w": 20,
+            "h": 16
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 99,
+              "w": 20,
+              "h": 16
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "<h3>Data quality - all dates</h3><p>Month does not filter these exceptions. Salesperson still applies. Invalid or duplicate target rows cannot contribute to target totals.</p>",
+          "layout": {
+            "i": "section-quality",
+            "x": 0,
+            "y": 84,
+            "w": 20,
+            "h": 3
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 115,
+              "w": 20,
+              "h": 4
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-sales-target-target-exceptions",
+          "layout": {
+            "i": "yob-sales-target-target-exceptions",
+            "x": 0,
+            "y": 87,
+            "w": 20,
+            "h": 17
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 119,
+              "w": 20,
+              "h": 17
+            }
+          }
+        },
+        {
+          "type": "chart",
+          "chart": "yob-sales-target-won-exceptions",
+          "layout": {
+            "i": "yob-sales-target-won-exceptions",
+            "x": 0,
+            "y": 104,
+            "w": 20,
+            "h": 17
+          },
+          "layouts": {
+            "sm": {
+              "x": 0,
+              "y": 136,
+              "w": 20,
+              "h": 17
+            }
+          }
+        }
+      ]
+    }
+  },
+  "folders": []
+}

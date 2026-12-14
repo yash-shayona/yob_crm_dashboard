@@ -1,0 +1,5565 @@
+{
+  "charts": {
+    "yob-sales-conversion-closure-cycle": {
+      "chart_type": "Number",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "outcome_date",
+                "type": "column"
+              },
+              "operator": "is_set",
+              "value": null
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_column_options": [
+          {
+            "info": "Known calendar-day cycle from creation to Won close."
+          },
+          {
+            "info": "Won deals with valid cycle dates."
+          },
+          {
+            "info": "Positive INR agreed Won amount."
+          },
+          {
+            "info": "Positive INR opportunity estimate; not earned revenue."
+          }
+        ],
+        "number_columns": [
+          {
+            "aggregation": "avg",
+            "column_name": "won_cycle_days",
+            "data_type": "Decimal",
+            "id": "Average Won Cycle Days",
+            "measure_name": "Average Won Cycle Days"
+          },
+          {
+            "aggregation": "count",
+            "column_name": "won_cycle_days",
+            "data_type": "Integer",
+            "id": "Won Timing Sample",
+            "measure_name": "Won Timing Sample"
+          },
+          {
+            "aggregation": "sum",
+            "column_name": "won_amount",
+            "data_type": "Decimal",
+            "format": "currency",
+            "id": "Confirmed Business",
+            "measure_name": "Confirmed Business"
+          },
+          {
+            "aggregation": "sum",
+            "column_name": "lost_amount",
+            "data_type": "Decimal",
+            "format": "currency",
+            "id": "Lost Potential Value",
+            "measure_name": "Lost Potential Value"
+          }
+        ],
+        "number_formats": {
+          "Average Won Cycle Days": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Confirmed Business": {
+            "decimals": 1,
+            "prefix": "₹",
+            "shorten": true
+          },
+          "Lost Potential Value": {
+            "decimals": 1,
+            "prefix": "₹",
+            "shorten": true
+          },
+          "Won Timing Sample": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [],
+        "sparkline": false
+      },
+      "description": "Won Cycle and Outcome Value",
+      "folder": null,
+      "info": "Won Cycle and Outcome Value",
+      "name": "yob-sales-conversion-closure-cycle",
+      "query": "yob-sales-conversion-q-deals",
+      "sort_order": 13,
+      "title": "Won Cycle and Outcome Value",
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-closure-exceptions": {
+      "chart_type": "Number",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "invalid_event_date",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_column_options": [
+          {
+            "info": "Current closed deals with missing or invalid outcome date; excluded from closure cohort."
+          }
+        ],
+        "number_columns": [
+          {
+            "aggregation": "count_distinct",
+            "column_name": "deal_id",
+            "data_type": "Integer",
+            "id": "Unknown Closure Dates",
+            "measure_name": "Unknown Closure Dates"
+          }
+        ],
+        "number_formats": {
+          "Unknown Closure Dates": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [],
+        "sparkline": false
+      },
+      "description": "Closure Dates - All Dates",
+      "folder": null,
+      "info": "Closure Dates - All Dates",
+      "name": "yob-sales-conversion-closure-exceptions",
+      "query": "yob-sales-conversion-q-deals",
+      "sort_order": 16,
+      "title": "Closure Dates - All Dates",
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-closure-metrics": {
+      "chart_type": "Number",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "outcome_date",
+                "type": "column"
+              },
+              "operator": "is_set",
+              "value": null
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_column_options": [
+          {
+            "info": "Current Won with valid native close date."
+          },
+          {
+            "info": "Current Lost with reliable current loss interval."
+          },
+          {
+            "info": "Won plus Lost in selected closure dates."
+          },
+          {
+            "info": "Won / (Won + Lost); no denominator N/A.",
+            "progress": true
+          }
+        ],
+        "number_columns": [
+          {
+            "aggregation": "count_distinct",
+            "column_name": "won_id",
+            "data_type": "Integer",
+            "id": "Won Deals",
+            "measure_name": "Won Deals"
+          },
+          {
+            "aggregation": "count_distinct",
+            "column_name": "lost_id",
+            "data_type": "Integer",
+            "id": "Lost Deals",
+            "measure_name": "Lost Deals"
+          },
+          {
+            "aggregation": "count_distinct",
+            "column_name": "closed_id",
+            "data_type": "Integer",
+            "id": "Closed Deals",
+            "measure_name": "Closed Deals"
+          },
+          {
+            "data_type": "Decimal",
+            "expression": {
+              "expression": "sum(valid_won) / null_if(sum(valid_won) + sum(valid_lost), 0)",
+              "type": "expression"
+            },
+            "format": "percent",
+            "id": "Win Rate",
+            "measure_name": "Win Rate"
+          }
+        ],
+        "number_formats": {
+          "Closed Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Lost Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Win Rate": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Won Deals": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [],
+        "sparkline": false
+      },
+      "description": "Closure Period - Current Outcomes",
+      "folder": null,
+      "info": "Closure Period - Current Outcomes",
+      "name": "yob-sales-conversion-closure-metrics",
+      "query": "yob-sales-conversion-q-deals",
+      "sort_order": 12,
+      "title": "Closure Period - Current Outcomes",
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-closure-month": {
+      "chart_type": "Bar",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "outcome_date",
+                "type": "column"
+              },
+              "operator": "is_set",
+              "value": null
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_formats": {
+          "Lost Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Won Deals": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Closure Month",
+              "type": "column"
+            },
+            "direction": "asc"
+          }
+        ],
+        "x_axis": {
+          "dimension": {
+            "column_name": "outcome_date",
+            "data_type": "Date",
+            "dimension_name": "Closure Month",
+            "granularity": "month"
+          }
+        },
+        "y_axis": {
+          "min": 0,
+          "series": [
+            {
+              "color": [
+                "#16A34A"
+              ],
+              "measure": {
+                "aggregation": "count_distinct",
+                "column_name": "won_id",
+                "data_type": "Integer",
+                "measure_name": "Won Deals"
+              },
+              "type": "bar"
+            },
+            {
+              "color": [
+                "#DC2626"
+              ],
+              "measure": {
+                "aggregation": "count_distinct",
+                "column_name": "lost_id",
+                "data_type": "Integer",
+                "measure_name": "Lost Deals"
+              },
+              "type": "bar"
+            }
+          ],
+          "stack": false
+        }
+      },
+      "description": "Current Won and Lost grouped by valid closure date; reopened deals excluded.",
+      "folder": null,
+      "info": "Current Won and Lost grouped by valid closure date; reopened deals excluded.",
+      "name": "yob-sales-conversion-closure-month",
+      "query": "yob-sales-conversion-q-deals",
+      "sort_order": 14,
+      "title": "Current Closed Outcomes by Month",
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-closure-owner-summary": {
+      "chart_type": "Table",
+      "config": {
+        "column_widths": {},
+        "columns": [],
+        "conditional_formatting": {
+          "columns": [],
+          "formats": []
+        },
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "outcome_date",
+                "type": "column"
+              },
+              "operator": "is_set",
+              "value": null
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 500,
+        "number_formats": {
+          "Closed Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Confirmed Business": {
+            "decimals": 0,
+            "prefix": "₹",
+            "shorten": false
+          },
+          "Lost Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Lost Potential Value": {
+            "decimals": 0,
+            "prefix": "₹",
+            "shorten": false
+          },
+          "Win Rate": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Won Deals": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Closed Deals",
+              "type": "column"
+            },
+            "direction": "desc"
+          }
+        ],
+        "rows": [
+          {
+            "column_name": "owner_label",
+            "data_type": "String",
+            "dimension_name": "Deal Owner"
+          }
+        ],
+        "show_column_totals": false,
+        "show_row_totals": false,
+        "sticky_columns": [
+          "Deal Owner"
+        ],
+        "text_wrap": {
+          "Deal Owner": true
+        },
+        "values": [
+          {
+            "aggregation": "count_distinct",
+            "column_name": "won_id",
+            "data_type": "Integer",
+            "measure_name": "Won Deals"
+          },
+          {
+            "aggregation": "count_distinct",
+            "column_name": "lost_id",
+            "data_type": "Integer",
+            "measure_name": "Lost Deals"
+          },
+          {
+            "aggregation": "count_distinct",
+            "column_name": "closed_id",
+            "data_type": "Integer",
+            "measure_name": "Closed Deals"
+          },
+          {
+            "data_type": "Decimal",
+            "expression": {
+              "expression": "sum(valid_won) / null_if(sum(valid_won) + sum(valid_lost), 0)",
+              "type": "expression"
+            },
+            "format": "percent",
+            "measure_name": "Win Rate"
+          },
+          {
+            "aggregation": "sum",
+            "column_name": "won_amount",
+            "data_type": "Decimal",
+            "format": "currency",
+            "measure_name": "Confirmed Business"
+          },
+          {
+            "aggregation": "sum",
+            "column_name": "lost_amount",
+            "data_type": "Decimal",
+            "format": "currency",
+            "measure_name": "Lost Potential Value"
+          }
+        ]
+      },
+      "description": "Current owner, not historical closing owner.",
+      "folder": null,
+      "info": "Current owner, not historical closing owner.",
+      "name": "yob-sales-conversion-closure-owner-summary",
+      "query": "yob-sales-conversion-q-deals",
+      "sort_order": 15,
+      "title": "Deal Owner Win Rate",
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-deal-cohort-metrics": {
+      "chart_type": "Number",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "valid_created",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_column_options": [
+          {
+            "info": "Distinct deal IDs created in selected period."
+          },
+          {
+            "info": "Deals without any lead reference; not lead conversions."
+          },
+          {
+            "info": "Nonblank link with no matching visible lead; verify permission/data."
+          },
+          {
+            "info": "Deals with no valid dated stage entry; only current status can be shown."
+          }
+        ],
+        "number_columns": [
+          {
+            "aggregation": "count_distinct",
+            "column_name": "deal_id",
+            "data_type": "Integer",
+            "id": "Created Deals",
+            "measure_name": "Created Deals"
+          },
+          {
+            "aggregation": "count_distinct",
+            "column_name": "direct_id",
+            "data_type": "Integer",
+            "id": "Direct Deals",
+            "measure_name": "Direct Deals"
+          },
+          {
+            "aggregation": "count_distinct",
+            "column_name": "unverified_link_id",
+            "data_type": "Integer",
+            "id": "Unverified Lead Links",
+            "measure_name": "Unverified Lead Links"
+          },
+          {
+            "aggregation": "count_distinct",
+            "column_name": "no_history_id",
+            "data_type": "Integer",
+            "id": "No Dated Stage History",
+            "measure_name": "No Dated Stage History"
+          }
+        ],
+        "number_formats": {
+          "Created Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Direct Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "No Dated Stage History": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Unverified Lead Links": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [],
+        "sparkline": false
+      },
+      "description": "Deal Creation Cohort",
+      "folder": null,
+      "info": "Deal Creation Cohort",
+      "name": "yob-sales-conversion-deal-cohort-metrics",
+      "query": "yob-sales-conversion-deal-cohort",
+      "sort_order": 7,
+      "title": "Deal Creation Cohort",
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-lead-conversion": {
+      "chart_type": "Number",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "valid_created",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_column_options": [
+          {
+            "info": "All distinct leads created in selected period."
+          },
+          {
+            "info": "Native converted flag OR visible linked deal."
+          },
+          {
+            "info": "Neither native flag nor visible linked deal."
+          },
+          {
+            "info": "Distinct converted lead IDs / distinct lead IDs; zero denominator N/A.",
+            "progress": true
+          }
+        ],
+        "number_columns": [
+          {
+            "aggregation": "count_distinct",
+            "column_name": "lead_id",
+            "data_type": "Integer",
+            "id": "Leads",
+            "measure_name": "Leads"
+          },
+          {
+            "aggregation": "count_distinct",
+            "column_name": "converted_id",
+            "data_type": "Integer",
+            "id": "Converted Leads",
+            "measure_name": "Converted Leads"
+          },
+          {
+            "aggregation": "count_distinct",
+            "column_name": "unconverted_id",
+            "data_type": "Integer",
+            "id": "Unconverted Leads",
+            "measure_name": "Unconverted Leads"
+          },
+          {
+            "data_type": "Decimal",
+            "expression": {
+              "expression": "count(converted_id) / null_if(count(lead_id), 0)",
+              "type": "expression"
+            },
+            "format": "percent",
+            "id": "Lead-to-Deal Conversion",
+            "measure_name": "Lead-to-Deal Conversion"
+          }
+        ],
+        "number_formats": {
+          "Converted Leads": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Lead-to-Deal Conversion": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Leads": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Unconverted Leads": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [],
+        "sparkline": false
+      },
+      "description": "Lead Creation Cohort",
+      "folder": null,
+      "info": "Lead Creation Cohort",
+      "name": "yob-sales-conversion-lead-conversion",
+      "query": "yob-sales-conversion-q-leads",
+      "sort_order": 1,
+      "title": "Lead Creation Cohort",
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-lead-detail": {
+      "chart_type": "Table",
+      "config": {
+        "column_widths": {
+          "Flag / Link Check": 220,
+          "Lead": 155,
+          "Lead Owner": 215,
+          "Organization": 220
+        },
+        "columns": [],
+        "conditional_formatting": {
+          "columns": [],
+          "formats": [
+            {
+              "color": "amber",
+              "column": {
+                "column_name": "Flag / Link Check",
+                "type": "column"
+              },
+              "mode": "text_rules",
+              "operator": "equals_text",
+              "value": "Flag only / no visible link"
+            },
+            {
+              "color": "amber",
+              "column": {
+                "column_name": "Flag / Link Check",
+                "type": "column"
+              },
+              "mode": "text_rules",
+              "operator": "equals_text",
+              "value": "Link only / flag unset"
+            }
+          ]
+        },
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "valid_created",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 500,
+        "number_formats": {
+          "Days to Convert": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Native Flag": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Visible Deals": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Created",
+              "type": "column"
+            },
+            "direction": "desc"
+          }
+        ],
+        "rows": [
+          {
+            "column_name": "lead_id",
+            "data_type": "String",
+            "dimension_name": "Lead"
+          },
+          {
+            "column_name": "organization",
+            "data_type": "String",
+            "dimension_name": "Organization"
+          },
+          {
+            "column_name": "owner_label",
+            "data_type": "String",
+            "dimension_name": "Lead Owner"
+          },
+          {
+            "column_name": "source",
+            "data_type": "String",
+            "dimension_name": "Source"
+          },
+          {
+            "column_name": "industry",
+            "data_type": "String",
+            "dimension_name": "Industry"
+          },
+          {
+            "column_name": "lead_created_at",
+            "data_type": "Datetime",
+            "dimension_name": "Created"
+          },
+          {
+            "column_name": "conversion_state",
+            "data_type": "String",
+            "dimension_name": "Conversion State"
+          },
+          {
+            "column_name": "link_issue",
+            "data_type": "String",
+            "dimension_name": "Flag / Link Check"
+          },
+          {
+            "column_name": "first_deal_at",
+            "data_type": "Datetime",
+            "dimension_name": "Earliest Visible Deal"
+          }
+        ],
+        "show_column_totals": false,
+        "show_row_totals": false,
+        "sticky_columns": [
+          "Lead"
+        ],
+        "text_wrap": {
+          "Conversion State": true,
+          "Flag / Link Check": true,
+          "Industry": true,
+          "Lead": true,
+          "Lead Owner": true,
+          "Organization": true,
+          "Source": true
+        },
+        "values": [
+          {
+            "aggregation": "max",
+            "column_name": "native_converted",
+            "data_type": "Integer",
+            "measure_name": "Native Flag"
+          },
+          {
+            "aggregation": "max",
+            "column_name": "linked_deals",
+            "data_type": "Integer",
+            "measure_name": "Visible Deals"
+          },
+          {
+            "aggregation": "max",
+            "column_name": "conversion_days",
+            "data_type": "Integer",
+            "measure_name": "Days to Convert"
+          }
+        ]
+      },
+      "description": "Lead Conversion Detail",
+      "folder": null,
+      "info": "Lead Conversion Detail",
+      "name": "yob-sales-conversion-lead-detail",
+      "query": "yob-sales-conversion-q-leads",
+      "sort_order": 6,
+      "title": "Lead Conversion Detail",
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-lead-month": {
+      "chart_type": "Bar",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "valid_created",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_formats": {
+          "Converted Leads": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Leads": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Lead Creation Month",
+              "type": "column"
+            },
+            "direction": "asc"
+          }
+        ],
+        "x_axis": {
+          "dimension": {
+            "column_name": "lead_created_at",
+            "data_type": "Datetime",
+            "dimension_name": "Lead Creation Month",
+            "granularity": "month"
+          }
+        },
+        "y_axis": {
+          "min": 0,
+          "series": [
+            {
+              "color": [
+                "#2563EB"
+              ],
+              "measure": {
+                "aggregation": "count_distinct",
+                "column_name": "lead_id",
+                "data_type": "Integer",
+                "measure_name": "Leads"
+              },
+              "type": "bar"
+            },
+            {
+              "color": [
+                "#0891B2"
+              ],
+              "measure": {
+                "aggregation": "count_distinct",
+                "column_name": "converted_id",
+                "data_type": "Integer",
+                "measure_name": "Converted Leads"
+              },
+              "type": "bar"
+            }
+          ],
+          "stack": false
+        }
+      },
+      "description": "Current conversion state of leads grouped by creation month.",
+      "folder": null,
+      "info": "Current conversion state of leads grouped by creation month.",
+      "name": "yob-sales-conversion-lead-month",
+      "query": "yob-sales-conversion-q-leads",
+      "sort_order": 4,
+      "title": "Lead Creation Cohort by Month",
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-lead-owner-summary": {
+      "chart_type": "Table",
+      "config": {
+        "column_widths": {},
+        "columns": [],
+        "conditional_formatting": {
+          "columns": [],
+          "formats": []
+        },
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "valid_created",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 500,
+        "number_formats": {
+          "Average Days": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Converted Leads": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Lead-to-Deal Conversion": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Leads": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Timing Sample": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Unconverted Leads": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Leads",
+              "type": "column"
+            },
+            "direction": "desc"
+          }
+        ],
+        "rows": [
+          {
+            "column_name": "owner_label",
+            "data_type": "String",
+            "dimension_name": "Lead Owner"
+          }
+        ],
+        "show_column_totals": false,
+        "show_row_totals": false,
+        "sticky_columns": [
+          "Lead Owner"
+        ],
+        "text_wrap": {
+          "Lead Owner": true
+        },
+        "values": [
+          {
+            "aggregation": "count_distinct",
+            "column_name": "lead_id",
+            "data_type": "Integer",
+            "measure_name": "Leads"
+          },
+          {
+            "aggregation": "count_distinct",
+            "column_name": "converted_id",
+            "data_type": "Integer",
+            "measure_name": "Converted Leads"
+          },
+          {
+            "aggregation": "count_distinct",
+            "column_name": "unconverted_id",
+            "data_type": "Integer",
+            "measure_name": "Unconverted Leads"
+          },
+          {
+            "data_type": "Decimal",
+            "expression": {
+              "expression": "count(converted_id) / null_if(count(lead_id), 0)",
+              "type": "expression"
+            },
+            "format": "percent",
+            "measure_name": "Lead-to-Deal Conversion"
+          },
+          {
+            "aggregation": "avg",
+            "column_name": "conversion_days",
+            "data_type": "Decimal",
+            "measure_name": "Average Days"
+          },
+          {
+            "aggregation": "count_distinct",
+            "column_name": "time_sample_id",
+            "data_type": "Integer",
+            "measure_name": "Timing Sample"
+          }
+        ]
+      },
+      "description": "Current lead owner attribution; not a deal-owner performance rate.",
+      "folder": null,
+      "info": "Current lead owner attribution; not a deal-owner performance rate.",
+      "name": "yob-sales-conversion-lead-owner-summary",
+      "query": "yob-sales-conversion-q-leads",
+      "sort_order": 5,
+      "title": "Lead Owner Conversion",
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-lead-source": {
+      "chart_type": "Row",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "valid_created",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_formats": {
+          "Converted Leads": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Unconverted Leads": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Converted Leads",
+              "type": "column"
+            },
+            "direction": "desc"
+          }
+        ],
+        "x_axis": {
+          "dimension": {
+            "column_name": "source",
+            "data_type": "String",
+            "dimension_name": "Source"
+          }
+        },
+        "y_axis": {
+          "min": 0,
+          "series": [
+            {
+              "color": [
+                "#0891B2"
+              ],
+              "measure": {
+                "aggregation": "count_distinct",
+                "column_name": "converted_id",
+                "data_type": "Integer",
+                "measure_name": "Converted Leads"
+              },
+              "type": "bar"
+            },
+            {
+              "color": [
+                "#64748B"
+              ],
+              "measure": {
+                "aggregation": "count_distinct",
+                "column_name": "unconverted_id",
+                "data_type": "Integer",
+                "measure_name": "Unconverted Leads"
+              },
+              "type": "bar"
+            }
+          ],
+          "stack": false
+        }
+      },
+      "description": "Distinct leads in each source, not number of linked deals.",
+      "folder": null,
+      "info": "Distinct leads in each source, not number of linked deals.",
+      "name": "yob-sales-conversion-lead-source",
+      "query": "yob-sales-conversion-q-leads",
+      "sort_order": 3,
+      "title": "Lead Conversion by Source",
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-lead-time": {
+      "chart_type": "Number",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "valid_created",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_column_options": [
+          {
+            "info": "Calendar days from lead creation to earliest visible linked deal creation, valid dates only."
+          },
+          {
+            "info": "Distinct leads with a valid timing observation."
+          }
+        ],
+        "number_columns": [
+          {
+            "aggregation": "avg",
+            "column_name": "conversion_days",
+            "data_type": "Decimal",
+            "id": "Average Days to First Deal",
+            "measure_name": "Average Days to First Deal"
+          },
+          {
+            "aggregation": "count_distinct",
+            "column_name": "time_sample_id",
+            "data_type": "Integer",
+            "id": "Timing Sample",
+            "measure_name": "Timing Sample"
+          }
+        ],
+        "number_formats": {
+          "Average Days to First Deal": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Timing Sample": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [],
+        "sparkline": false
+      },
+      "description": "Lead Conversion Time",
+      "folder": null,
+      "info": "Lead Conversion Time",
+      "name": "yob-sales-conversion-lead-time",
+      "query": "yob-sales-conversion-q-leads",
+      "sort_order": 2,
+      "title": "Lead Conversion Time",
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-quote-detail": {
+      "chart_type": "Table",
+      "config": {
+        "column_widths": {
+          "Company": 210,
+          "Deal Owner": 220,
+          "Linked Deal": 145,
+          "Quotation": 155
+        },
+        "columns": [],
+        "conditional_formatting": {
+          "columns": [],
+          "formats": []
+        },
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "invalid_date",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 0
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 500,
+        "number_formats": {
+          "Converted Flag": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Offer Value": {
+            "decimals": 0,
+            "prefix": "₹",
+            "shorten": false
+          },
+          "Submitted Orders": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Document Date",
+              "type": "column"
+            },
+            "direction": "desc"
+          }
+        ],
+        "rows": [
+          {
+            "column_name": "quotation_id",
+            "data_type": "String",
+            "dimension_name": "Quotation"
+          },
+          {
+            "column_name": "linked_deal_id",
+            "data_type": "String",
+            "dimension_name": "Linked Deal"
+          },
+          {
+            "column_name": "owner_label",
+            "data_type": "String",
+            "dimension_name": "Deal Owner"
+          },
+          {
+            "column_name": "transaction_date",
+            "data_type": "Date",
+            "dimension_name": "Document Date"
+          },
+          {
+            "column_name": "native_status",
+            "data_type": "String",
+            "dimension_name": "Native Status"
+          },
+          {
+            "column_name": "quote_company",
+            "data_type": "String",
+            "dimension_name": "Company"
+          },
+          {
+            "column_name": "quote_currency",
+            "data_type": "String",
+            "dimension_name": "Currency"
+          }
+        ],
+        "show_column_totals": false,
+        "show_row_totals": false,
+        "sticky_columns": [
+          "Quotation"
+        ],
+        "text_wrap": {
+          "Company": true,
+          "Currency": true,
+          "Deal Owner": true,
+          "Linked Deal": true,
+          "Native Status": true,
+          "Quotation": true
+        },
+        "values": [
+          {
+            "aggregation": "max",
+            "column_name": "submitted_order_count",
+            "data_type": "Integer",
+            "measure_name": "Submitted Orders"
+          },
+          {
+            "aggregation": "max",
+            "column_name": "quote_value",
+            "data_type": "Decimal",
+            "format": "currency",
+            "measure_name": "Offer Value"
+          },
+          {
+            "aggregation": "max",
+            "column_name": "is_converted",
+            "data_type": "Integer",
+            "measure_name": "Converted Flag"
+          }
+        ]
+      },
+      "description": "Quotation Conversion Detail",
+      "folder": null,
+      "info": "Quotation Conversion Detail",
+      "name": "yob-sales-conversion-quote-detail",
+      "query": "yob-sales-conversion-q-quote",
+      "sort_order": 20,
+      "title": "Quotation Conversion Detail",
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-quote-exceptions": {
+      "chart_type": "Number",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "invalid_date",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_column_options": [
+          {
+            "info": "Current submitted linked quotations with missing or future transaction date, excluded from document cohort."
+          }
+        ],
+        "number_columns": [
+          {
+            "aggregation": "count_distinct",
+            "column_name": "quotation_id",
+            "data_type": "Integer",
+            "id": "Unknown / Future Quote Dates",
+            "measure_name": "Unknown / Future Quote Dates"
+          }
+        ],
+        "number_formats": {
+          "Unknown / Future Quote Dates": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [],
+        "sparkline": false
+      },
+      "description": "Quotation Dates - All Dates",
+      "folder": null,
+      "info": "Quotation Dates - All Dates",
+      "name": "yob-sales-conversion-quote-exceptions",
+      "query": "yob-sales-conversion-q-quote",
+      "sort_order": 21,
+      "title": "Quotation Dates - All Dates",
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-quote-metrics": {
+      "chart_type": "Number",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "invalid_date",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 0
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_column_options": [
+          {
+            "info": "Current submitted quote IDs linked to visible CRM deals."
+          },
+          {
+            "info": "Distinct quotes with at least one native submitted order."
+          },
+          {
+            "info": "Converted distinct quotations / eligible submitted quotations.",
+            "progress": true
+          },
+          {
+            "info": "Positive INR pre-tax quote value; not order or revenue."
+          }
+        ],
+        "number_columns": [
+          {
+            "aggregation": "count_distinct",
+            "column_name": "quotation_id",
+            "data_type": "Integer",
+            "id": "Submitted Quotations",
+            "measure_name": "Submitted Quotations"
+          },
+          {
+            "aggregation": "count_distinct",
+            "column_name": "converted_quote_id",
+            "data_type": "Integer",
+            "id": "Converted Quotations",
+            "measure_name": "Converted Quotations"
+          },
+          {
+            "data_type": "Decimal",
+            "expression": {
+              "expression": "count(converted_quote_id) / null_if(count(quotation_id), 0)",
+              "type": "expression"
+            },
+            "format": "percent",
+            "id": "Quote-to-Order Conversion",
+            "measure_name": "Quote-to-Order Conversion"
+          },
+          {
+            "aggregation": "sum",
+            "column_name": "quote_value",
+            "data_type": "Decimal",
+            "format": "currency",
+            "id": "Submitted Offer Value",
+            "measure_name": "Submitted Offer Value"
+          }
+        ],
+        "number_formats": {
+          "Converted Quotations": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Quote-to-Order Conversion": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Submitted Offer Value": {
+            "decimals": 1,
+            "prefix": "₹",
+            "shorten": true
+          },
+          "Submitted Quotations": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [],
+        "sparkline": false
+      },
+      "description": "Quotation Document Cohort",
+      "folder": null,
+      "info": "Quotation Document Cohort",
+      "name": "yob-sales-conversion-quote-metrics",
+      "query": "yob-sales-conversion-q-quote",
+      "sort_order": 17,
+      "title": "Quotation Document Cohort",
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-quote-month": {
+      "chart_type": "Bar",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "invalid_date",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 0
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_formats": {
+          "Converted Quotations": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Submitted Quotations": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Quotation Month",
+              "type": "column"
+            },
+            "direction": "asc"
+          }
+        ],
+        "x_axis": {
+          "dimension": {
+            "column_name": "transaction_date",
+            "data_type": "Date",
+            "dimension_name": "Quotation Month",
+            "granularity": "month"
+          }
+        },
+        "y_axis": {
+          "min": 0,
+          "series": [
+            {
+              "color": [
+                "#2563EB"
+              ],
+              "measure": {
+                "aggregation": "count_distinct",
+                "column_name": "quotation_id",
+                "data_type": "Integer",
+                "measure_name": "Submitted Quotations"
+              },
+              "type": "bar"
+            },
+            {
+              "color": [
+                "#0891B2"
+              ],
+              "measure": {
+                "aggregation": "count_distinct",
+                "column_name": "converted_quote_id",
+                "data_type": "Integer",
+                "measure_name": "Converted Quotations"
+              },
+              "type": "bar"
+            }
+          ],
+          "stack": false
+        }
+      },
+      "description": "Distinct current submitted quotation cohort by document month; order may occur later.",
+      "folder": null,
+      "info": "Distinct current submitted quotation cohort by document month; order may occur later.",
+      "name": "yob-sales-conversion-quote-month",
+      "query": "yob-sales-conversion-q-quote",
+      "sort_order": 18,
+      "title": "Quotation Conversion by Document Month",
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-quote-owner-summary": {
+      "chart_type": "Table",
+      "config": {
+        "column_widths": {},
+        "columns": [],
+        "conditional_formatting": {
+          "columns": [],
+          "formats": []
+        },
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "invalid_date",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 0
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 500,
+        "number_formats": {
+          "Converted Quotations": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Quote-to-Order Conversion": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Submitted Offer Value": {
+            "decimals": 0,
+            "prefix": "₹",
+            "shorten": false
+          },
+          "Submitted Quotations": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Submitted Quotations",
+              "type": "column"
+            },
+            "direction": "desc"
+          }
+        ],
+        "rows": [
+          {
+            "column_name": "owner_label",
+            "data_type": "String",
+            "dimension_name": "Deal Owner"
+          }
+        ],
+        "show_column_totals": false,
+        "show_row_totals": false,
+        "sticky_columns": [
+          "Deal Owner"
+        ],
+        "text_wrap": {
+          "Deal Owner": true
+        },
+        "values": [
+          {
+            "aggregation": "count_distinct",
+            "column_name": "quotation_id",
+            "data_type": "Integer",
+            "measure_name": "Submitted Quotations"
+          },
+          {
+            "aggregation": "count_distinct",
+            "column_name": "converted_quote_id",
+            "data_type": "Integer",
+            "measure_name": "Converted Quotations"
+          },
+          {
+            "data_type": "Decimal",
+            "expression": {
+              "expression": "count(converted_quote_id) / null_if(count(quotation_id), 0)",
+              "type": "expression"
+            },
+            "format": "percent",
+            "measure_name": "Quote-to-Order Conversion"
+          },
+          {
+            "aggregation": "sum",
+            "column_name": "quote_value",
+            "data_type": "Decimal",
+            "format": "currency",
+            "measure_name": "Submitted Offer Value"
+          }
+        ]
+      },
+      "description": "Quote Conversion by Deal Owner",
+      "folder": null,
+      "info": "Quote Conversion by Deal Owner",
+      "name": "yob-sales-conversion-quote-owner-summary",
+      "query": "yob-sales-conversion-q-quote",
+      "sort_order": 19,
+      "title": "Quote Conversion by Deal Owner",
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-stage-coverage-details": {
+      "chart_type": "Table",
+      "config": {
+        "column_widths": {
+          "Deal": 145,
+          "Deal Owner": 220,
+          "Lead Attribution": 210,
+          "Organization": 210
+        },
+        "columns": [],
+        "conditional_formatting": {
+          "columns": [],
+          "formats": []
+        },
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "valid_created",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 500,
+        "number_formats": {
+          "Dated Stages": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Dated Stages",
+              "type": "column"
+            },
+            "direction": "asc"
+          },
+          {
+            "column": {
+              "column_name": "Created",
+              "type": "column"
+            },
+            "direction": "desc"
+          }
+        ],
+        "rows": [
+          {
+            "column_name": "deal_id",
+            "data_type": "String",
+            "dimension_name": "Deal"
+          },
+          {
+            "column_name": "organization",
+            "data_type": "String",
+            "dimension_name": "Organization"
+          },
+          {
+            "column_name": "owner_label",
+            "data_type": "String",
+            "dimension_name": "Deal Owner"
+          },
+          {
+            "column_name": "source",
+            "data_type": "String",
+            "dimension_name": "Source"
+          },
+          {
+            "column_name": "status",
+            "data_type": "String",
+            "dimension_name": "Current Stage"
+          },
+          {
+            "column_name": "created_at",
+            "data_type": "Datetime",
+            "dimension_name": "Created"
+          },
+          {
+            "column_name": "link_state",
+            "data_type": "String",
+            "dimension_name": "Lead Attribution"
+          }
+        ],
+        "show_column_totals": false,
+        "show_row_totals": false,
+        "sticky_columns": [
+          "Deal"
+        ],
+        "text_wrap": {
+          "Current Stage": true,
+          "Deal": true,
+          "Deal Owner": true,
+          "Lead Attribution": true,
+          "Organization": true,
+          "Source": true
+        },
+        "values": [
+          {
+            "aggregation": "max",
+            "column_name": "dated_stage_count",
+            "data_type": "Integer",
+            "measure_name": "Dated Stages"
+          }
+        ]
+      },
+      "description": "Created Deals - Attribution and History Coverage",
+      "folder": null,
+      "info": "Created Deals - Attribution and History Coverage",
+      "name": "yob-sales-conversion-stage-coverage-details",
+      "query": "yob-sales-conversion-deal-cohort",
+      "sort_order": 11,
+      "title": "Created Deals - Attribution and History Coverage",
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-stage-reach-chart": {
+      "chart_type": "Row",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "valid_created",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_formats": {
+          "Current Only Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Dated History Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Deals Reaching Stage": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Stage Position": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Stage Position",
+              "type": "column"
+            },
+            "direction": "asc"
+          }
+        ],
+        "tooltip": {
+          "measures": [
+            {
+              "aggregation": "min",
+              "column_name": "stage_position",
+              "data_type": "Integer",
+              "measure_name": "Stage Position"
+            },
+            {
+              "aggregation": "count_distinct",
+              "column_name": "dated_deal_id",
+              "data_type": "Integer",
+              "measure_name": "Dated History Deals"
+            },
+            {
+              "aggregation": "count_distinct",
+              "column_name": "current_only_id",
+              "data_type": "Integer",
+              "measure_name": "Current Only Deals"
+            }
+          ]
+        },
+        "x_axis": {
+          "dimension": {
+            "column_name": "stage_id",
+            "data_type": "String",
+            "dimension_name": "Stage"
+          }
+        },
+        "y_axis": {
+          "min": 0,
+          "series": [
+            {
+              "color": [
+                "#7C3AED"
+              ],
+              "measure": {
+                "aggregation": "count_distinct",
+                "column_name": "event_deal_id",
+                "data_type": "Integer",
+                "measure_name": "Deals Reaching Stage"
+              },
+              "type": "bar"
+            }
+          ],
+          "stack": false
+        }
+      },
+      "description": "Distinct cohort deals observed at each stage from dated history or current stage. Counts may not be monotonic; skipped stages not inferred.",
+      "folder": null,
+      "info": "Distinct cohort deals observed at each stage from dated history or current stage. Counts may not be monotonic; skipped stages not inferred.",
+      "name": "yob-sales-conversion-stage-reach-chart",
+      "query": "yob-sales-conversion-stage-reach",
+      "sort_order": 8,
+      "title": "Observed Stage Reach - Created Deals",
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-stage-transition": {
+      "chart_type": "Row",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "valid_created",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_formats": {
+          "Later Next-Stage Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Observed Source Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Observed Transition Rate": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Pair Order": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Pair Order",
+              "type": "column"
+            },
+            "direction": "asc"
+          }
+        ],
+        "tooltip": {
+          "measures": [
+            {
+              "aggregation": "count_distinct",
+              "column_name": "event_deal_id",
+              "data_type": "Integer",
+              "measure_name": "Observed Source Deals"
+            },
+            {
+              "aggregation": "count_distinct",
+              "column_name": "transitioned_id",
+              "data_type": "Integer",
+              "measure_name": "Later Next-Stage Deals"
+            },
+            {
+              "aggregation": "min",
+              "column_name": "transition_rank",
+              "data_type": "Integer",
+              "measure_name": "Pair Order"
+            }
+          ]
+        },
+        "x_axis": {
+          "dimension": {
+            "column_name": "transition_pair",
+            "data_type": "String",
+            "dimension_name": "Stage Pair"
+          }
+        },
+        "y_axis": {
+          "min": 0,
+          "series": [
+            {
+              "color": [
+                "#0891B2"
+              ],
+              "measure": {
+                "data_type": "Decimal",
+                "expression": {
+                  "expression": "count(transitioned_id) / null_if(count(event_deal_id), 0)",
+                  "type": "expression"
+                },
+                "format": "percent",
+                "measure_name": "Observed Transition Rate"
+              },
+              "type": "bar"
+            }
+          ],
+          "stack": false
+        }
+      },
+      "description": "Denominator observed dated source-stage entry; numerator later dated next-stage entry in same deal. Not a mandated route.",
+      "folder": null,
+      "info": "Denominator observed dated source-stage entry; numerator later dated next-stage entry in same deal. Not a mandated route.",
+      "name": "yob-sales-conversion-stage-transition",
+      "query": "yob-sales-conversion-stage-transitions",
+      "sort_order": 9,
+      "title": "Observed Next-Stage Transition",
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-stage-transition-summary": {
+      "chart_type": "Table",
+      "config": {
+        "column_widths": {},
+        "columns": [],
+        "conditional_formatting": {
+          "columns": [],
+          "formats": []
+        },
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "valid_created",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 500,
+        "number_formats": {
+          "Later Next-Stage Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Observed Source Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Observed Transition Rate": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Pair Order": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Pair Order",
+              "type": "column"
+            },
+            "direction": "asc"
+          }
+        ],
+        "rows": [
+          {
+            "column_name": "transition_pair",
+            "data_type": "String",
+            "dimension_name": "Stage Pair"
+          }
+        ],
+        "show_column_totals": false,
+        "show_row_totals": false,
+        "sticky_columns": [
+          "Stage Pair"
+        ],
+        "text_wrap": {
+          "Stage Pair": true
+        },
+        "values": [
+          {
+            "aggregation": "count_distinct",
+            "column_name": "event_deal_id",
+            "data_type": "Integer",
+            "measure_name": "Observed Source Deals"
+          },
+          {
+            "aggregation": "count_distinct",
+            "column_name": "transitioned_id",
+            "data_type": "Integer",
+            "measure_name": "Later Next-Stage Deals"
+          },
+          {
+            "data_type": "Decimal",
+            "expression": {
+              "expression": "count(transitioned_id) / null_if(count(event_deal_id), 0)",
+              "type": "expression"
+            },
+            "format": "percent",
+            "measure_name": "Observed Transition Rate"
+          },
+          {
+            "aggregation": "min",
+            "column_name": "transition_rank",
+            "data_type": "Integer",
+            "measure_name": "Pair Order"
+          }
+        ]
+      },
+      "description": "Five explicit manufacturing stage pairs; repeated entries count once per pair.",
+      "folder": null,
+      "info": "Five explicit manufacturing stage pairs; repeated entries count once per pair.",
+      "name": "yob-sales-conversion-stage-transition-summary",
+      "query": "yob-sales-conversion-stage-transitions",
+      "sort_order": 10,
+      "title": "Stage Transition Evidence",
+      "workbook": "yob-sales-conversion"
+    }
+  },
+  "creation": "2026-12-11 19:13:22.528339",
+  "dashboards": {
+    "yob-sales-conversion-sales-conversion": {
+      "items": [
+        {
+          "default_operator": "within",
+          "default_value": "last 3 months (include current)",
+          "filter_name": "Lead Creation Period",
+          "filter_type": "Date",
+          "icon": "calendar",
+          "layout": {
+            "h": 2,
+            "i": "filter-lead-creation-period",
+            "w": 10,
+            "x": 0,
+            "y": 0
+          },
+          "layouts": {
+            "sm": {
+              "h": 2,
+              "w": 20,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "links": {
+            "yob-sales-conversion-lead-conversion": "`yob-sales-conversion-q-leads`.`lead_created_at`",
+            "yob-sales-conversion-lead-detail": "`yob-sales-conversion-q-leads`.`lead_created_at`",
+            "yob-sales-conversion-lead-month": "`yob-sales-conversion-q-leads`.`lead_created_at`",
+            "yob-sales-conversion-lead-owner-summary": "`yob-sales-conversion-q-leads`.`lead_created_at`",
+            "yob-sales-conversion-lead-source": "`yob-sales-conversion-q-leads`.`lead_created_at`",
+            "yob-sales-conversion-lead-time": "`yob-sales-conversion-q-leads`.`lead_created_at`"
+          },
+          "type": "filter"
+        },
+        {
+          "default_operator": "within",
+          "default_value": "last 3 months (include current)",
+          "filter_name": "Deal Creation Period",
+          "filter_type": "Date",
+          "icon": "calendar",
+          "layout": {
+            "h": 2,
+            "i": "filter-deal-creation-period",
+            "w": 10,
+            "x": 10,
+            "y": 0
+          },
+          "layouts": {
+            "sm": {
+              "h": 2,
+              "w": 20,
+              "x": 0,
+              "y": 2
+            }
+          },
+          "links": {
+            "yob-sales-conversion-deal-cohort-metrics": "`yob-sales-conversion-deal-cohort`.`created_at`",
+            "yob-sales-conversion-stage-coverage-details": "`yob-sales-conversion-deal-cohort`.`created_at`",
+            "yob-sales-conversion-stage-reach-chart": "`yob-sales-conversion-stage-reach`.`created_at`",
+            "yob-sales-conversion-stage-transition": "`yob-sales-conversion-stage-transitions`.`created_at`",
+            "yob-sales-conversion-stage-transition-summary": "`yob-sales-conversion-stage-transitions`.`created_at`"
+          },
+          "type": "filter"
+        },
+        {
+          "default_operator": "within",
+          "default_value": "current month",
+          "filter_name": "Closure Period",
+          "filter_type": "Date",
+          "icon": "calendar",
+          "layout": {
+            "h": 2,
+            "i": "filter-closure-period",
+            "w": 10,
+            "x": 0,
+            "y": 2
+          },
+          "layouts": {
+            "sm": {
+              "h": 2,
+              "w": 20,
+              "x": 0,
+              "y": 4
+            }
+          },
+          "links": {
+            "yob-sales-conversion-closure-cycle": "`yob-sales-conversion-q-deals`.`outcome_date`",
+            "yob-sales-conversion-closure-metrics": "`yob-sales-conversion-q-deals`.`outcome_date`",
+            "yob-sales-conversion-closure-month": "`yob-sales-conversion-q-deals`.`outcome_date`",
+            "yob-sales-conversion-closure-owner-summary": "`yob-sales-conversion-q-deals`.`outcome_date`"
+          },
+          "type": "filter"
+        },
+        {
+          "default_operator": "within",
+          "default_value": "last 2 months (include current)",
+          "filter_name": "Quotation Document Period",
+          "filter_type": "Date",
+          "icon": "calendar",
+          "layout": {
+            "h": 2,
+            "i": "filter-quotation-document-period",
+            "w": 10,
+            "x": 10,
+            "y": 2
+          },
+          "layouts": {
+            "sm": {
+              "h": 2,
+              "w": 20,
+              "x": 0,
+              "y": 6
+            }
+          },
+          "links": {
+            "yob-sales-conversion-quote-detail": "`yob-sales-conversion-q-quote`.`transaction_date`",
+            "yob-sales-conversion-quote-metrics": "`yob-sales-conversion-q-quote`.`transaction_date`",
+            "yob-sales-conversion-quote-month": "`yob-sales-conversion-q-quote`.`transaction_date`",
+            "yob-sales-conversion-quote-owner-summary": "`yob-sales-conversion-q-quote`.`transaction_date`"
+          },
+          "type": "filter"
+        },
+        {
+          "filter_name": "Lead Owner",
+          "filter_type": "String",
+          "layout": {
+            "h": 2,
+            "i": "filter-lead-owner",
+            "w": 7,
+            "x": 0,
+            "y": 4
+          },
+          "layouts": {
+            "sm": {
+              "h": 2,
+              "w": 20,
+              "x": 0,
+              "y": 8
+            }
+          },
+          "links": {
+            "yob-sales-conversion-lead-conversion": "`yob-sales-conversion-q-leads`.`owner_label`",
+            "yob-sales-conversion-lead-detail": "`yob-sales-conversion-q-leads`.`owner_label`",
+            "yob-sales-conversion-lead-month": "`yob-sales-conversion-q-leads`.`owner_label`",
+            "yob-sales-conversion-lead-owner-summary": "`yob-sales-conversion-q-leads`.`owner_label`",
+            "yob-sales-conversion-lead-source": "`yob-sales-conversion-q-leads`.`owner_label`",
+            "yob-sales-conversion-lead-time": "`yob-sales-conversion-q-leads`.`owner_label`"
+          },
+          "type": "filter"
+        },
+        {
+          "filter_name": "Deal Owner",
+          "filter_type": "String",
+          "layout": {
+            "h": 2,
+            "i": "filter-deal-owner",
+            "w": 7,
+            "x": 7,
+            "y": 4
+          },
+          "layouts": {
+            "sm": {
+              "h": 2,
+              "w": 20,
+              "x": 0,
+              "y": 10
+            }
+          },
+          "links": {
+            "yob-sales-conversion-closure-cycle": "`yob-sales-conversion-q-deals`.`owner_label`",
+            "yob-sales-conversion-closure-exceptions": "`yob-sales-conversion-q-deals`.`owner_label`",
+            "yob-sales-conversion-closure-metrics": "`yob-sales-conversion-q-deals`.`owner_label`",
+            "yob-sales-conversion-closure-month": "`yob-sales-conversion-q-deals`.`owner_label`",
+            "yob-sales-conversion-closure-owner-summary": "`yob-sales-conversion-q-deals`.`owner_label`",
+            "yob-sales-conversion-deal-cohort-metrics": "`yob-sales-conversion-deal-cohort`.`owner_label`",
+            "yob-sales-conversion-quote-detail": "`yob-sales-conversion-q-quote`.`owner_label`",
+            "yob-sales-conversion-quote-exceptions": "`yob-sales-conversion-q-quote`.`owner_label`",
+            "yob-sales-conversion-quote-metrics": "`yob-sales-conversion-q-quote`.`owner_label`",
+            "yob-sales-conversion-quote-month": "`yob-sales-conversion-q-quote`.`owner_label`",
+            "yob-sales-conversion-quote-owner-summary": "`yob-sales-conversion-q-quote`.`owner_label`",
+            "yob-sales-conversion-stage-coverage-details": "`yob-sales-conversion-deal-cohort`.`owner_label`",
+            "yob-sales-conversion-stage-reach-chart": "`yob-sales-conversion-stage-reach`.`owner_label`",
+            "yob-sales-conversion-stage-transition": "`yob-sales-conversion-stage-transitions`.`owner_label`",
+            "yob-sales-conversion-stage-transition-summary": "`yob-sales-conversion-stage-transitions`.`owner_label`"
+          },
+          "type": "filter"
+        },
+        {
+          "filter_name": "Source",
+          "filter_type": "String",
+          "layout": {
+            "h": 2,
+            "i": "filter-source",
+            "w": 6,
+            "x": 14,
+            "y": 4
+          },
+          "layouts": {
+            "sm": {
+              "h": 2,
+              "w": 20,
+              "x": 0,
+              "y": 12
+            }
+          },
+          "links": {
+            "yob-sales-conversion-closure-cycle": "`yob-sales-conversion-q-deals`.`source`",
+            "yob-sales-conversion-closure-exceptions": "`yob-sales-conversion-q-deals`.`source`",
+            "yob-sales-conversion-closure-metrics": "`yob-sales-conversion-q-deals`.`source`",
+            "yob-sales-conversion-closure-month": "`yob-sales-conversion-q-deals`.`source`",
+            "yob-sales-conversion-closure-owner-summary": "`yob-sales-conversion-q-deals`.`source`",
+            "yob-sales-conversion-deal-cohort-metrics": "`yob-sales-conversion-deal-cohort`.`source`",
+            "yob-sales-conversion-lead-conversion": "`yob-sales-conversion-q-leads`.`source`",
+            "yob-sales-conversion-lead-detail": "`yob-sales-conversion-q-leads`.`source`",
+            "yob-sales-conversion-lead-month": "`yob-sales-conversion-q-leads`.`source`",
+            "yob-sales-conversion-lead-owner-summary": "`yob-sales-conversion-q-leads`.`source`",
+            "yob-sales-conversion-lead-source": "`yob-sales-conversion-q-leads`.`source`",
+            "yob-sales-conversion-lead-time": "`yob-sales-conversion-q-leads`.`source`",
+            "yob-sales-conversion-quote-detail": "`yob-sales-conversion-q-quote`.`source`",
+            "yob-sales-conversion-quote-exceptions": "`yob-sales-conversion-q-quote`.`source`",
+            "yob-sales-conversion-quote-metrics": "`yob-sales-conversion-q-quote`.`source`",
+            "yob-sales-conversion-quote-month": "`yob-sales-conversion-q-quote`.`source`",
+            "yob-sales-conversion-quote-owner-summary": "`yob-sales-conversion-q-quote`.`source`",
+            "yob-sales-conversion-stage-coverage-details": "`yob-sales-conversion-deal-cohort`.`source`",
+            "yob-sales-conversion-stage-reach-chart": "`yob-sales-conversion-stage-reach`.`source`",
+            "yob-sales-conversion-stage-transition": "`yob-sales-conversion-stage-transitions`.`source`",
+            "yob-sales-conversion-stage-transition-summary": "`yob-sales-conversion-stage-transitions`.`source`"
+          },
+          "type": "filter"
+        },
+        {
+          "layout": {
+            "h": 3,
+            "i": "section-lead",
+            "w": 20,
+            "x": 0,
+            "y": 6
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 20,
+              "x": 0,
+              "y": 14
+            }
+          },
+          "text": "<h3>Lead-to-deal conversion</h3><p>Lead creation cohort; conversion flag or linked-deal existence as of today. Lead Owner applies only here. Multiple deals never inflate converted lead count.</p>",
+          "type": "text"
+        },
+        {
+          "chart": "yob-sales-conversion-lead-conversion",
+          "layout": {
+            "h": 5,
+            "i": "reading-lead-conversion-0",
+            "w": 5,
+            "x": 0,
+            "y": 9
+          },
+          "layouts": {
+            "sm": {
+              "h": 5,
+              "w": 10,
+              "x": 0,
+              "y": 18
+            }
+          },
+          "reading": "Leads",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-lead-conversion",
+          "layout": {
+            "h": 5,
+            "i": "reading-lead-conversion-1",
+            "w": 5,
+            "x": 5,
+            "y": 9
+          },
+          "layouts": {
+            "sm": {
+              "h": 5,
+              "w": 10,
+              "x": 10,
+              "y": 18
+            }
+          },
+          "reading": "Converted Leads",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-lead-conversion",
+          "layout": {
+            "h": 5,
+            "i": "reading-lead-conversion-2",
+            "w": 5,
+            "x": 10,
+            "y": 9
+          },
+          "layouts": {
+            "sm": {
+              "h": 5,
+              "w": 10,
+              "x": 0,
+              "y": 23
+            }
+          },
+          "reading": "Unconverted Leads",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-lead-conversion",
+          "layout": {
+            "h": 5,
+            "i": "reading-lead-conversion-3",
+            "w": 5,
+            "x": 15,
+            "y": 9
+          },
+          "layouts": {
+            "sm": {
+              "h": 5,
+              "w": 10,
+              "x": 10,
+              "y": 23
+            }
+          },
+          "reading": "Lead-to-Deal Conversion",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-lead-time",
+          "layout": {
+            "h": 4,
+            "i": "reading-lead-time-0",
+            "w": 10,
+            "x": 0,
+            "y": 14
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 0,
+              "y": 28
+            }
+          },
+          "reading": "Average Days to First Deal",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-lead-time",
+          "layout": {
+            "h": 4,
+            "i": "reading-lead-time-1",
+            "w": 10,
+            "x": 10,
+            "y": 14
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 10,
+              "y": 28
+            }
+          },
+          "reading": "Timing Sample",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-lead-source",
+          "layout": {
+            "h": 16,
+            "i": "chart-lead-source",
+            "w": 10,
+            "x": 0,
+            "y": 18
+          },
+          "layouts": {
+            "sm": {
+              "h": 16,
+              "w": 20,
+              "x": 0,
+              "y": 32
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-lead-month",
+          "layout": {
+            "h": 16,
+            "i": "chart-lead-month",
+            "w": 10,
+            "x": 10,
+            "y": 18
+          },
+          "layouts": {
+            "sm": {
+              "h": 16,
+              "w": 20,
+              "x": 0,
+              "y": 48
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-lead-owner-summary",
+          "layout": {
+            "h": 17,
+            "i": "chart-lead-owner-summary",
+            "w": 20,
+            "x": 0,
+            "y": 34
+          },
+          "layouts": {
+            "sm": {
+              "h": 17,
+              "w": 20,
+              "x": 0,
+              "y": 64
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-lead-detail",
+          "layout": {
+            "h": 23,
+            "i": "chart-lead-detail",
+            "w": 20,
+            "x": 0,
+            "y": 51
+          },
+          "layouts": {
+            "sm": {
+              "h": 23,
+              "w": 20,
+              "x": 0,
+              "y": 81
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "layout": {
+            "h": 3,
+            "i": "section-deal",
+            "w": 20,
+            "x": 0,
+            "y": 74
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 20,
+              "x": 0,
+              "y": 104
+            }
+          },
+          "text": "<h3>Stage reach and observed progression</h3><p>Deal creation cohort; distinct observed stages, not current Kanban. Skipped stages are not inferred. Direct deals do not change lead conversion.</p>",
+          "type": "text"
+        },
+        {
+          "chart": "yob-sales-conversion-deal-cohort-metrics",
+          "layout": {
+            "h": 4,
+            "i": "reading-deal-cohort-metrics-0",
+            "w": 5,
+            "x": 0,
+            "y": 77
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 0,
+              "y": 108
+            }
+          },
+          "reading": "Created Deals",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-deal-cohort-metrics",
+          "layout": {
+            "h": 4,
+            "i": "reading-deal-cohort-metrics-1",
+            "w": 5,
+            "x": 5,
+            "y": 77
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 10,
+              "y": 108
+            }
+          },
+          "reading": "Direct Deals",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-deal-cohort-metrics",
+          "layout": {
+            "h": 4,
+            "i": "reading-deal-cohort-metrics-2",
+            "w": 5,
+            "x": 10,
+            "y": 77
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 0,
+              "y": 112
+            }
+          },
+          "reading": "Unverified Lead Links",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-deal-cohort-metrics",
+          "layout": {
+            "h": 4,
+            "i": "reading-deal-cohort-metrics-3",
+            "w": 5,
+            "x": 15,
+            "y": 77
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 10,
+              "y": 112
+            }
+          },
+          "reading": "No Dated Stage History",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-stage-reach-chart",
+          "layout": {
+            "h": 17,
+            "i": "chart-stage-reach",
+            "w": 10,
+            "x": 0,
+            "y": 81
+          },
+          "layouts": {
+            "sm": {
+              "h": 17,
+              "w": 20,
+              "x": 0,
+              "y": 116
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-stage-transition",
+          "layout": {
+            "h": 17,
+            "i": "chart-stage-transition",
+            "w": 10,
+            "x": 10,
+            "y": 81
+          },
+          "layouts": {
+            "sm": {
+              "h": 17,
+              "w": 20,
+              "x": 0,
+              "y": 133
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-stage-transition-summary",
+          "layout": {
+            "h": 16,
+            "i": "chart-stage-transition-summary",
+            "w": 20,
+            "x": 0,
+            "y": 98
+          },
+          "layouts": {
+            "sm": {
+              "h": 16,
+              "w": 20,
+              "x": 0,
+              "y": 150
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-stage-coverage-details",
+          "layout": {
+            "h": 22,
+            "i": "chart-stage-coverage-details",
+            "w": 20,
+            "x": 0,
+            "y": 114
+          },
+          "layouts": {
+            "sm": {
+              "h": 22,
+              "w": 20,
+              "x": 0,
+              "y": 166
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "layout": {
+            "h": 3,
+            "i": "section-closure",
+            "w": 20,
+            "x": 0,
+            "y": 136
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 20,
+              "x": 0,
+              "y": 188
+            }
+          },
+          "text": "<h3>Win rate and sales cycle</h3><p>Closure period only: current Won by native close date, current Lost by latest reliable Lost interval. Unknown dates shown separately, reopened deals excluded.</p>",
+          "type": "text"
+        },
+        {
+          "chart": "yob-sales-conversion-closure-metrics",
+          "layout": {
+            "h": 5,
+            "i": "reading-closure-metrics-0",
+            "w": 5,
+            "x": 0,
+            "y": 139
+          },
+          "layouts": {
+            "sm": {
+              "h": 5,
+              "w": 10,
+              "x": 0,
+              "y": 192
+            }
+          },
+          "reading": "Won Deals",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-closure-metrics",
+          "layout": {
+            "h": 5,
+            "i": "reading-closure-metrics-1",
+            "w": 5,
+            "x": 5,
+            "y": 139
+          },
+          "layouts": {
+            "sm": {
+              "h": 5,
+              "w": 10,
+              "x": 10,
+              "y": 192
+            }
+          },
+          "reading": "Lost Deals",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-closure-metrics",
+          "layout": {
+            "h": 5,
+            "i": "reading-closure-metrics-2",
+            "w": 5,
+            "x": 10,
+            "y": 139
+          },
+          "layouts": {
+            "sm": {
+              "h": 5,
+              "w": 10,
+              "x": 0,
+              "y": 197
+            }
+          },
+          "reading": "Closed Deals",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-closure-metrics",
+          "layout": {
+            "h": 5,
+            "i": "reading-closure-metrics-3",
+            "w": 5,
+            "x": 15,
+            "y": 139
+          },
+          "layouts": {
+            "sm": {
+              "h": 5,
+              "w": 10,
+              "x": 10,
+              "y": 197
+            }
+          },
+          "reading": "Win Rate",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-closure-cycle",
+          "layout": {
+            "h": 4,
+            "i": "reading-closure-cycle-0",
+            "w": 5,
+            "x": 0,
+            "y": 144
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 0,
+              "y": 202
+            }
+          },
+          "reading": "Average Won Cycle Days",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-closure-cycle",
+          "layout": {
+            "h": 4,
+            "i": "reading-closure-cycle-1",
+            "w": 5,
+            "x": 5,
+            "y": 144
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 10,
+              "y": 202
+            }
+          },
+          "reading": "Won Timing Sample",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-closure-cycle",
+          "layout": {
+            "h": 4,
+            "i": "reading-closure-cycle-2",
+            "w": 5,
+            "x": 10,
+            "y": 144
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 0,
+              "y": 206
+            }
+          },
+          "reading": "Confirmed Business",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-closure-cycle",
+          "layout": {
+            "h": 4,
+            "i": "reading-closure-cycle-3",
+            "w": 5,
+            "x": 15,
+            "y": 144
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 10,
+              "y": 206
+            }
+          },
+          "reading": "Lost Potential Value",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-closure-month",
+          "layout": {
+            "h": 16,
+            "i": "chart-closure-month",
+            "w": 20,
+            "x": 0,
+            "y": 148
+          },
+          "layouts": {
+            "sm": {
+              "h": 16,
+              "w": 20,
+              "x": 0,
+              "y": 210
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-closure-owner-summary",
+          "layout": {
+            "h": 18,
+            "i": "chart-closure-owner-summary",
+            "w": 20,
+            "x": 0,
+            "y": 164
+          },
+          "layouts": {
+            "sm": {
+              "h": 18,
+              "w": 20,
+              "x": 0,
+              "y": 226
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-closure-exceptions",
+          "layout": {
+            "h": 4,
+            "i": "reading-closure-exceptions-0",
+            "w": 20,
+            "x": 0,
+            "y": 182
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 20,
+              "x": 0,
+              "y": 244
+            }
+          },
+          "reading": "Unknown Closure Dates",
+          "type": "chart"
+        },
+        {
+          "layout": {
+            "h": 3,
+            "i": "section-quotation",
+            "w": 20,
+            "x": 0,
+            "y": 186
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 20,
+              "x": 0,
+              "y": 248
+            }
+          },
+          "text": "<h3>Quotation-to-order conversion</h3><p>Separate quotation document cohort, based on real submitted Sales Order links. Orders are not inferred from Won deals. Date filter is independent of other sections.</p>",
+          "type": "text"
+        },
+        {
+          "chart": "yob-sales-conversion-quote-metrics",
+          "layout": {
+            "h": 5,
+            "i": "reading-quote-metrics-0",
+            "w": 5,
+            "x": 0,
+            "y": 189
+          },
+          "layouts": {
+            "sm": {
+              "h": 5,
+              "w": 10,
+              "x": 0,
+              "y": 252
+            }
+          },
+          "reading": "Submitted Quotations",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-quote-metrics",
+          "layout": {
+            "h": 5,
+            "i": "reading-quote-metrics-1",
+            "w": 5,
+            "x": 5,
+            "y": 189
+          },
+          "layouts": {
+            "sm": {
+              "h": 5,
+              "w": 10,
+              "x": 10,
+              "y": 252
+            }
+          },
+          "reading": "Converted Quotations",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-quote-metrics",
+          "layout": {
+            "h": 5,
+            "i": "reading-quote-metrics-2",
+            "w": 5,
+            "x": 10,
+            "y": 189
+          },
+          "layouts": {
+            "sm": {
+              "h": 5,
+              "w": 10,
+              "x": 0,
+              "y": 257
+            }
+          },
+          "reading": "Quote-to-Order Conversion",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-quote-metrics",
+          "layout": {
+            "h": 5,
+            "i": "reading-quote-metrics-3",
+            "w": 5,
+            "x": 15,
+            "y": 189
+          },
+          "layouts": {
+            "sm": {
+              "h": 5,
+              "w": 10,
+              "x": 10,
+              "y": 257
+            }
+          },
+          "reading": "Submitted Offer Value",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-quote-month",
+          "layout": {
+            "h": 16,
+            "i": "chart-quote-month",
+            "w": 20,
+            "x": 0,
+            "y": 194
+          },
+          "layouts": {
+            "sm": {
+              "h": 16,
+              "w": 20,
+              "x": 0,
+              "y": 262
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-quote-owner-summary",
+          "layout": {
+            "h": 17,
+            "i": "chart-quote-owner-summary",
+            "w": 20,
+            "x": 0,
+            "y": 210
+          },
+          "layouts": {
+            "sm": {
+              "h": 17,
+              "w": 20,
+              "x": 0,
+              "y": 278
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-quote-detail",
+          "layout": {
+            "h": 22,
+            "i": "chart-quote-detail",
+            "w": 20,
+            "x": 0,
+            "y": 227
+          },
+          "layouts": {
+            "sm": {
+              "h": 22,
+              "w": 20,
+              "x": 0,
+              "y": 295
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-conversion-quote-exceptions",
+          "layout": {
+            "h": 4,
+            "i": "reading-quote-exceptions-0",
+            "w": 20,
+            "x": 0,
+            "y": 249
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 20,
+              "x": 0,
+              "y": 317
+            }
+          },
+          "reading": "Unknown / Future Quote Dates",
+          "type": "chart"
+        }
+      ],
+      "name": "yob-sales-conversion-sales-conversion",
+      "title": "Sales Conversion",
+      "vertical_compact_layout": 1,
+      "visible_to_roles": [
+        {
+          "role": "CRM Business Owner"
+        },
+        {
+          "role": "Sales Manager"
+        },
+        {
+          "role": "Sales User"
+        }
+      ],
+      "workbook": "yob-sales-conversion"
+    }
+  },
+  "docstatus": 0,
+  "doctype": "Insights Workbook",
+  "folders": [],
+  "idx": 0,
+  "is_standard": 1,
+  "modified": "2026-12-12 19:44:11.626094",
+  "modified_by": "Administrator",
+  "module": "YOB CRM Dashboard",
+  "name": "yob-sales-conversion",
+  "owner": "Administrator",
+  "queries": {
+    "yob-sales-conversion-current-lost-interval": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-conversion-current-lost-interval",
+      "operations": [
+        {
+          "table": {
+            "query_name": "yob-sales-conversion-q-stage",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "source"
+        },
+        {
+          "filters": [
+            {
+              "column": {
+                "column_name": "is_lost",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And",
+          "type": "filter_group"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "is_first_row(group_by=parent, order_by=[desc(idx), desc(from_date), desc(history_id)])",
+            "type": "expression"
+          },
+          "new_name": "latest_interval",
+          "type": "mutate"
+        },
+        {
+          "filters": [
+            {
+              "column": {
+                "column_name": "latest_interval",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            },
+            {
+              "column": {
+                "column_name": "to_date",
+                "type": "column"
+              },
+              "operator": "is_not_set",
+              "value": null
+            },
+            {
+              "expression": {
+                "expression": "(from_stage == status) & (from_type == 'Lost') & (idx > 0) & is_set(created_at) & is_set(from_date) & (from_date >= created_at) & (from_date <= now()) & (coalesce(to_stage, '') == '') & (coalesce(to_type, '') == '')",
+                "type": "expression"
+              }
+            }
+          ],
+          "logical_operator": "And",
+          "type": "filter_group"
+        },
+        {
+          "column": {
+            "column_name": "parent",
+            "type": "column"
+          },
+          "new_name": "lost_deal_id",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "from_date",
+            "type": "column"
+          },
+          "new_name": "lost_entered_at",
+          "type": "rename"
+        },
+        {
+          "column_names": [
+            "lost_deal_id",
+            "lost_entered_at"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 5,
+      "title": "Latest reliable current Lost interval",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-deal-cohort": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-conversion-deal-cohort",
+      "operations": [
+        {
+          "table": {
+            "query_name": "yob-sales-conversion-deal-context",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "source"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "deal_id",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "coverage_deal_id",
+              "type": "column"
+            }
+          },
+          "join_type": "left",
+          "select_columns": [
+            {
+              "column_name": "dated_stage_count",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "query_name": "yob-sales-conversion-history-coverage",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "join"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "lead_id",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "visible_lead_id",
+              "type": "column"
+            }
+          },
+          "join_type": "left",
+          "select_columns": [
+            {
+              "column_name": "visible_lead_id",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "query_name": "yob-sales-conversion-lead-identities",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "join"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "coalesce(dated_stage_count, 0)",
+            "type": "expression"
+          },
+          "new_name": "dated_stage_count",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(dated_stage_count == 0, deal_id)",
+            "type": "expression"
+          },
+          "new_name": "no_history_id",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(is_not_set(null_if(lead_id, '')), deal_id)",
+            "type": "expression"
+          },
+          "new_name": "direct_id",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(is_set(null_if(lead_id, '')) & is_not_set(visible_lead_id), deal_id)",
+            "type": "expression"
+          },
+          "new_name": "unverified_link_id",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(is_set(direct_id), 'Direct / no lead', is_set(unverified_link_id), 'Link not visible / missing', 'Linked lead')",
+            "type": "expression"
+          },
+          "new_name": "link_state",
+          "type": "mutate"
+        },
+        {
+          "column_names": [
+            "deal_id",
+            "lead_id",
+            "organization",
+            "created_at",
+            "status",
+            "status_type",
+            "deal_owner",
+            "owner_label",
+            "source",
+            "industry",
+            "currency",
+            "closed_date",
+            "expected_deal_value",
+            "deal_value",
+            "is_won",
+            "is_lost",
+            "valid_created",
+            "dated_stage_count",
+            "no_history_id",
+            "direct_id",
+            "unverified_link_id",
+            "link_state"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 13,
+      "title": "Created-deal cohort - one deal",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-deal-context": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-conversion-deal-context",
+      "operations": [
+        {
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabCRM Deal",
+            "type": "table"
+          },
+          "type": "source"
+        },
+        {
+          "column_names": [
+            "name",
+            "lead",
+            "organization",
+            "creation",
+            "status",
+            "deal_owner",
+            "source",
+            "industry",
+            "currency",
+            "closed_date",
+            "expected_deal_value",
+            "deal_value"
+          ],
+          "type": "select"
+        },
+        {
+          "column": {
+            "column_name": "name",
+            "type": "column"
+          },
+          "new_name": "deal_id",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "lead",
+            "type": "column"
+          },
+          "new_name": "lead_id",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "creation",
+            "type": "column"
+          },
+          "new_name": "created_at",
+          "type": "rename"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "status",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "name",
+              "type": "column"
+            }
+          },
+          "join_type": "left",
+          "select_columns": [
+            {
+              "column_name": "type",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabCRM Deal Status",
+            "type": "table"
+          },
+          "type": "join"
+        },
+        {
+          "column": {
+            "column_name": "type",
+            "type": "column"
+          },
+          "new_name": "status_type",
+          "type": "rename"
+        },
+        {
+          "column_names": [
+            "deal_id",
+            "lead_id",
+            "organization",
+            "created_at",
+            "status",
+            "status_type",
+            "deal_owner",
+            "source",
+            "industry",
+            "currency",
+            "closed_date",
+            "expected_deal_value",
+            "deal_value"
+          ],
+          "type": "select"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "deal_owner",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "name",
+              "type": "column"
+            }
+          },
+          "join_type": "left",
+          "select_columns": [
+            {
+              "column_name": "full_name",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabUser",
+            "type": "table"
+          },
+          "type": "join"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(is_not_set(null_if(deal_owner, '')), 'Unassigned', concat(coalesce(null_if(full_name, ''), deal_owner), ' [', deal_owner, ']'))",
+            "type": "expression"
+          },
+          "new_name": "owner_label",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(null_if(deal_owner, ''), 'Unassigned')",
+            "type": "expression"
+          },
+          "new_name": "deal_owner",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(null_if(organization, ''), 'Not recorded')",
+            "type": "expression"
+          },
+          "new_name": "organization",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(null_if(source, ''), 'Unknown')",
+            "type": "expression"
+          },
+          "new_name": "source",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(null_if(industry, ''), 'Unknown')",
+            "type": "expression"
+          },
+          "new_name": "industry",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(status_type, 'Unknown')",
+            "type": "expression"
+          },
+          "new_name": "status_type",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "if_else(status_type == 'Won', 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "is_won",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "if_else(status_type == 'Lost', 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "is_lost",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "if_else(is_set(created_at) & (created_at <= now()), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "valid_created",
+          "type": "mutate"
+        },
+        {
+          "column_names": [
+            "deal_id",
+            "lead_id",
+            "organization",
+            "created_at",
+            "status",
+            "status_type",
+            "deal_owner",
+            "owner_label",
+            "source",
+            "industry",
+            "currency",
+            "closed_date",
+            "expected_deal_value",
+            "deal_value",
+            "is_won",
+            "is_lost",
+            "valid_created"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 1,
+      "title": "Deal Context - one CRM Deal",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-history-coverage": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-conversion-history-coverage",
+      "operations": [
+        {
+          "table": {
+            "query_name": "yob-sales-conversion-stage-facts",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "source"
+        },
+        {
+          "column": {
+            "column_name": "event_deal_id",
+            "type": "column"
+          },
+          "new_name": "coverage_deal_id",
+          "type": "rename"
+        },
+        {
+          "dimensions": [
+            {
+              "column_name": "coverage_deal_id",
+              "data_type": "String",
+              "dimension_name": "coverage_deal_id"
+            }
+          ],
+          "measures": [
+            {
+              "aggregation": "count",
+              "column_name": "first_entry_at",
+              "data_type": "Integer",
+              "measure_name": "dated_stage_count"
+            }
+          ],
+          "type": "summarize"
+        },
+        {
+          "column_names": [
+            "coverage_deal_id",
+            "dated_stage_count"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 11,
+      "title": "Dated history coverage per deal",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-lead-identities": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-conversion-lead-identities",
+      "operations": [
+        {
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabCRM Lead",
+            "type": "table"
+          },
+          "type": "source"
+        },
+        {
+          "column_names": [
+            "name"
+          ],
+          "type": "select"
+        },
+        {
+          "column": {
+            "column_name": "name",
+            "type": "column"
+          },
+          "new_name": "visible_lead_id",
+          "type": "rename"
+        },
+        {
+          "column_names": [
+            "visible_lead_id"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 12,
+      "title": "Visible native lead IDs",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-lead-links": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-conversion-lead-links",
+      "operations": [
+        {
+          "table": {
+            "query_name": "yob-sales-conversion-deal-context",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "source"
+        },
+        {
+          "filters": [
+            {
+              "column": {
+                "column_name": "lead_id",
+                "type": "column"
+              },
+              "operator": "is_set",
+              "value": null
+            },
+            {
+              "column": {
+                "column_name": "lead_id",
+                "type": "column"
+              },
+              "operator": "!=",
+              "value": ""
+            }
+          ],
+          "logical_operator": "And",
+          "type": "filter_group"
+        },
+        {
+          "column": {
+            "column_name": "lead_id",
+            "type": "column"
+          },
+          "new_name": "linked_lead_id",
+          "type": "rename"
+        },
+        {
+          "dimensions": [
+            {
+              "column_name": "linked_lead_id",
+              "data_type": "String",
+              "dimension_name": "linked_lead_id"
+            }
+          ],
+          "measures": [
+            {
+              "aggregation": "count_distinct",
+              "column_name": "deal_id",
+              "data_type": "Integer",
+              "measure_name": "linked_deals"
+            },
+            {
+              "aggregation": "min",
+              "column_name": "created_at",
+              "data_type": "Datetime",
+              "measure_name": "first_deal_at"
+            }
+          ],
+          "type": "summarize"
+        },
+        {
+          "column_names": [
+            "linked_lead_id",
+            "linked_deals",
+            "first_deal_at"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 2,
+      "title": "Visible linked deals per lead",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-q-deals": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-conversion-q-deals",
+      "operations": [
+        {
+          "table": {
+            "query_name": "yob-sales-conversion-deal-context",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "source"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "deal_id",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "lost_deal_id",
+              "type": "column"
+            }
+          },
+          "join_type": "left",
+          "select_columns": [
+            {
+              "column_name": "lost_entered_at",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "query_name": "yob-sales-conversion-current-lost-interval",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "join"
+        },
+        {
+          "data_type": "Date",
+          "expression": {
+            "expression": "case(is_lost == 1, lost_entered_at.cast('date'))",
+            "type": "expression"
+          },
+          "new_name": "lost_date",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Decimal",
+          "expression": {
+            "expression": "case((currency == 'INR') & (expected_deal_value > 0), expected_deal_value)",
+            "type": "expression"
+          },
+          "new_name": "expected_value",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Decimal",
+          "expression": {
+            "expression": "case((is_won == 1) & (currency == 'INR') & (deal_value > 0), deal_value)",
+            "type": "expression"
+          },
+          "new_name": "confirmed_value",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "if_else((is_won == 1) & is_set(created_at) & (created_at <= now()) & is_set(closed_date) & (closed_date >= created_at.cast('date')) & (closed_date <= now().cast('date')), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "valid_won",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "if_else((is_lost == 1) & is_set(lost_date), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "valid_lost",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Date",
+          "expression": {
+            "expression": "case(valid_won == 1, closed_date, valid_lost == 1, lost_date)",
+            "type": "expression"
+          },
+          "new_name": "outcome_date",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(valid_won == 1, deal_id)",
+            "type": "expression"
+          },
+          "new_name": "won_id",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(valid_lost == 1, deal_id)",
+            "type": "expression"
+          },
+          "new_name": "lost_id",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case((valid_won == 1) | (valid_lost == 1), deal_id)",
+            "type": "expression"
+          },
+          "new_name": "closed_id",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Decimal",
+          "expression": {
+            "expression": "case(valid_won == 1, confirmed_value)",
+            "type": "expression"
+          },
+          "new_name": "won_amount",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Decimal",
+          "expression": {
+            "expression": "case(valid_lost == 1, expected_value)",
+            "type": "expression"
+          },
+          "new_name": "lost_amount",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case(valid_won == 1, date_diff(closed_date, created_at.cast('date'), 'day'))",
+            "type": "expression"
+          },
+          "new_name": "won_cycle_days",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "if_else(((is_won == 1) | (is_lost == 1)) & is_not_set(outcome_date), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "invalid_event_date",
+          "type": "mutate"
+        },
+        {
+          "column_names": [
+            "deal_id",
+            "lead_id",
+            "organization",
+            "created_at",
+            "status",
+            "status_type",
+            "deal_owner",
+            "owner_label",
+            "source",
+            "industry",
+            "currency",
+            "closed_date",
+            "expected_deal_value",
+            "deal_value",
+            "is_won",
+            "is_lost",
+            "valid_created",
+            "lost_entered_at",
+            "lost_date",
+            "expected_value",
+            "confirmed_value",
+            "valid_won",
+            "valid_lost",
+            "outcome_date",
+            "won_id",
+            "lost_id",
+            "closed_id",
+            "won_amount",
+            "lost_amount",
+            "won_cycle_days",
+            "invalid_event_date"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 6,
+      "title": "Q_DEALS - Current closure outcomes",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-q-leads": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-conversion-q-leads",
+      "operations": [
+        {
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabCRM Lead",
+            "type": "table"
+          },
+          "type": "source"
+        },
+        {
+          "column_names": [
+            "name",
+            "organization",
+            "creation",
+            "lead_owner",
+            "source",
+            "industry",
+            "converted"
+          ],
+          "type": "select"
+        },
+        {
+          "column": {
+            "column_name": "name",
+            "type": "column"
+          },
+          "new_name": "lead_id",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "creation",
+            "type": "column"
+          },
+          "new_name": "lead_created_at",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "converted",
+            "type": "column"
+          },
+          "new_name": "native_converted",
+          "type": "rename"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "lead_owner",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "name",
+              "type": "column"
+            }
+          },
+          "join_type": "left",
+          "select_columns": [
+            {
+              "column_name": "full_name",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabUser",
+            "type": "table"
+          },
+          "type": "join"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(is_not_set(null_if(lead_owner, '')), 'Unassigned', concat(coalesce(null_if(full_name, ''), lead_owner), ' [', lead_owner, ']'))",
+            "type": "expression"
+          },
+          "new_name": "owner_label",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(null_if(lead_owner, ''), 'Unassigned')",
+            "type": "expression"
+          },
+          "new_name": "lead_owner",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(null_if(organization, ''), 'Not recorded')",
+            "type": "expression"
+          },
+          "new_name": "organization",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(null_if(source, ''), 'Unknown')",
+            "type": "expression"
+          },
+          "new_name": "source",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(null_if(industry, ''), 'Unknown')",
+            "type": "expression"
+          },
+          "new_name": "industry",
+          "type": "mutate"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "lead_id",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "linked_lead_id",
+              "type": "column"
+            }
+          },
+          "join_type": "left",
+          "select_columns": [
+            {
+              "column_name": "linked_deals",
+              "type": "column"
+            },
+            {
+              "column_name": "first_deal_at",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "query_name": "yob-sales-conversion-lead-links",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "join"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "coalesce(linked_deals, 0)",
+            "type": "expression"
+          },
+          "new_name": "linked_deals",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "coalesce(native_converted, 0)",
+            "type": "expression"
+          },
+          "new_name": "native_converted",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "if_else((native_converted == 1) | (linked_deals > 0), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "is_converted",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(is_converted == 1, lead_id)",
+            "type": "expression"
+          },
+          "new_name": "converted_id",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(is_converted == 0, lead_id)",
+            "type": "expression"
+          },
+          "new_name": "unconverted_id",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "if_else(is_converted == 1, 'Converted', 'Unconverted')",
+            "type": "expression"
+          },
+          "new_name": "conversion_state",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case((native_converted == 1) & (linked_deals == 0), 'Flag only / no visible link', (native_converted != 1) & (linked_deals > 0), 'Link only / flag unset', 'Consistent')",
+            "type": "expression"
+          },
+          "new_name": "link_issue",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "if_else(is_set(lead_created_at) & (lead_created_at <= now()), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "valid_created",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case((valid_created == 1) & is_set(first_deal_at) & (first_deal_at >= lead_created_at) & (first_deal_at <= now()), date_diff(first_deal_at, lead_created_at, 'day'))",
+            "type": "expression"
+          },
+          "new_name": "conversion_days",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(is_set(conversion_days), lead_id)",
+            "type": "expression"
+          },
+          "new_name": "time_sample_id",
+          "type": "mutate"
+        },
+        {
+          "column_names": [
+            "lead_id",
+            "organization",
+            "lead_created_at",
+            "lead_owner",
+            "owner_label",
+            "source",
+            "industry",
+            "native_converted",
+            "linked_deals",
+            "first_deal_at",
+            "is_converted",
+            "converted_id",
+            "unconverted_id",
+            "link_issue",
+            "conversion_state",
+            "valid_created",
+            "conversion_days",
+            "time_sample_id"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 3,
+      "title": "Q_LEADS - one lead, conversion as of now",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-q-order-link": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-conversion-q-order-link",
+      "operations": [
+        {
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabSales Order Item",
+            "type": "table"
+          },
+          "type": "source"
+        },
+        {
+          "column_names": [
+            "parent",
+            "parenttype",
+            "parentfield",
+            "docstatus",
+            "prevdoc_docname",
+            "quotation_item"
+          ],
+          "type": "select"
+        },
+        {
+          "filters": [
+            {
+              "column": {
+                "column_name": "parenttype",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": "Sales Order"
+            },
+            {
+              "column": {
+                "column_name": "parentfield",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": "items"
+            },
+            {
+              "column": {
+                "column_name": "docstatus",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            },
+            {
+              "column": {
+                "column_name": "prevdoc_docname",
+                "type": "column"
+              },
+              "operator": "is_set",
+              "value": null
+            },
+            {
+              "column": {
+                "column_name": "prevdoc_docname",
+                "type": "column"
+              },
+              "operator": "!=",
+              "value": ""
+            }
+          ],
+          "logical_operator": "And",
+          "type": "filter_group"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "parent",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "submitted_order_id",
+              "type": "column"
+            }
+          },
+          "join_type": "inner",
+          "select_columns": [
+            {
+              "column_name": "submitted_order_id",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "query_name": "yob-sales-conversion-submitted-orders",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "join"
+        },
+        {
+          "column": {
+            "column_name": "prevdoc_docname",
+            "type": "column"
+          },
+          "new_name": "order_quote_id",
+          "type": "rename"
+        },
+        {
+          "dimensions": [
+            {
+              "column_name": "order_quote_id",
+              "data_type": "String",
+              "dimension_name": "order_quote_id"
+            }
+          ],
+          "measures": [
+            {
+              "aggregation": "count_distinct",
+              "column_name": "submitted_order_id",
+              "data_type": "Integer",
+              "measure_name": "submitted_order_count"
+            }
+          ],
+          "type": "summarize"
+        },
+        {
+          "column_names": [
+            "order_quote_id",
+            "submitted_order_count"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 19,
+      "title": "Q_ORDER_LINK - Submitted Orders per Quotation",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-q-quote": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-conversion-q-quote",
+      "operations": [
+        {
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabQuotation",
+            "type": "table"
+          },
+          "type": "source"
+        },
+        {
+          "column_names": [
+            "name",
+            "crm_deal",
+            "company",
+            "currency",
+            "status",
+            "docstatus",
+            "transaction_date",
+            "net_total",
+            "amended_from"
+          ],
+          "type": "select"
+        },
+        {
+          "filters": [
+            {
+              "column": {
+                "column_name": "docstatus",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And",
+          "type": "filter_group"
+        },
+        {
+          "column": {
+            "column_name": "name",
+            "type": "column"
+          },
+          "new_name": "quotation_id",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "crm_deal",
+            "type": "column"
+          },
+          "new_name": "linked_deal_id",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "status",
+            "type": "column"
+          },
+          "new_name": "native_status",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "company",
+            "type": "column"
+          },
+          "new_name": "quote_company",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "currency",
+            "type": "column"
+          },
+          "new_name": "quote_currency",
+          "type": "rename"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "linked_deal_id",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "deal_id",
+              "type": "column"
+            }
+          },
+          "join_type": "inner",
+          "select_columns": [
+            {
+              "column_name": "owner_label",
+              "type": "column"
+            },
+            {
+              "column_name": "deal_owner",
+              "type": "column"
+            },
+            {
+              "column_name": "source",
+              "type": "column"
+            },
+            {
+              "column_name": "industry",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "query_name": "yob-sales-conversion-deal-context",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "join"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "quotation_id",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "superseded_quote",
+              "type": "column"
+            }
+          },
+          "join_type": "left",
+          "select_columns": [
+            {
+              "column_name": "superseded_quote",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "query_name": "yob-sales-conversion-submitted-amendments",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "join"
+        },
+        {
+          "filters": [
+            {
+              "column": {
+                "column_name": "superseded_quote",
+                "type": "column"
+              },
+              "operator": "is_not_set",
+              "value": null
+            }
+          ],
+          "logical_operator": "And",
+          "type": "filter_group"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "quotation_id",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "order_quote_id",
+              "type": "column"
+            }
+          },
+          "join_type": "left",
+          "select_columns": [
+            {
+              "column_name": "submitted_order_count",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "query_name": "yob-sales-conversion-q-order-link",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "join"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "coalesce(submitted_order_count, 0)",
+            "type": "expression"
+          },
+          "new_name": "submitted_order_count",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "if_else(submitted_order_count > 0, 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "is_converted",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(is_converted == 1, quotation_id)",
+            "type": "expression"
+          },
+          "new_name": "converted_quote_id",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Decimal",
+          "expression": {
+            "expression": "case((quote_currency == 'INR') & (net_total > 0), net_total)",
+            "type": "expression"
+          },
+          "new_name": "quote_value",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "if_else(is_not_set(transaction_date) | (transaction_date > now().cast('date')), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "invalid_date",
+          "type": "mutate"
+        },
+        {
+          "column_names": [
+            "quotation_id",
+            "linked_deal_id",
+            "transaction_date",
+            "native_status",
+            "quote_company",
+            "quote_currency",
+            "quote_value",
+            "owner_label",
+            "deal_owner",
+            "source",
+            "industry",
+            "submitted_order_count",
+            "converted_quote_id",
+            "is_converted",
+            "invalid_date"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 20,
+      "title": "Q_QUOTE - current submitted linked quotations",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-q-stage": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-conversion-q-stage",
+      "operations": [
+        {
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabCRM Status Change Log",
+            "type": "table"
+          },
+          "type": "source"
+        },
+        {
+          "column_names": [
+            "name",
+            "parent",
+            "parenttype",
+            "parentfield",
+            "idx",
+            "from",
+            "from_type",
+            "from_date",
+            "to",
+            "to_type",
+            "to_date"
+          ],
+          "type": "select"
+        },
+        {
+          "filters": [
+            {
+              "column": {
+                "column_name": "parenttype",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": "CRM Deal"
+            },
+            {
+              "column": {
+                "column_name": "parentfield",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": "status_change_log"
+            }
+          ],
+          "logical_operator": "And",
+          "type": "filter_group"
+        },
+        {
+          "column": {
+            "column_name": "name",
+            "type": "column"
+          },
+          "new_name": "history_id",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "from",
+            "type": "column"
+          },
+          "new_name": "from_stage",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "to",
+            "type": "column"
+          },
+          "new_name": "to_stage",
+          "type": "rename"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "parent",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "deal_id",
+              "type": "column"
+            }
+          },
+          "join_type": "inner",
+          "select_columns": [
+            {
+              "column_name": "created_at",
+              "type": "column"
+            },
+            {
+              "column_name": "status",
+              "type": "column"
+            },
+            {
+              "column_name": "status_type",
+              "type": "column"
+            },
+            {
+              "column_name": "is_lost",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "query_name": "yob-sales-conversion-deal-context",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "join"
+        },
+        {
+          "column_names": [
+            "history_id",
+            "parent",
+            "idx",
+            "from_stage",
+            "from_type",
+            "from_date",
+            "to_stage",
+            "to_type",
+            "to_date",
+            "created_at",
+            "status",
+            "status_type",
+            "is_lost"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 4,
+      "title": "Q_STAGE - native deal status history",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-stage-current-events": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-conversion-stage-current-events",
+      "operations": [
+        {
+          "table": {
+            "query_name": "yob-sales-conversion-deal-context",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "source"
+        },
+        {
+          "filters": [
+            {
+              "column": {
+                "column_name": "valid_created",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            },
+            {
+              "column": {
+                "column_name": "status",
+                "type": "column"
+              },
+              "operator": "is_set",
+              "value": null
+            },
+            {
+              "column": {
+                "column_name": "status",
+                "type": "column"
+              },
+              "operator": "!=",
+              "value": ""
+            }
+          ],
+          "logical_operator": "And",
+          "type": "filter_group"
+        },
+        {
+          "column": {
+            "column_name": "deal_id",
+            "type": "column"
+          },
+          "new_name": "event_deal_id",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "status",
+            "type": "column"
+          },
+          "new_name": "stage_id",
+          "type": "rename"
+        },
+        {
+          "data_type": "Datetime",
+          "expression": {
+            "expression": "case(is_not_set(created_at), created_at)",
+            "type": "expression"
+          },
+          "new_name": "entry_at",
+          "type": "mutate"
+        },
+        {
+          "column_names": [
+            "event_deal_id",
+            "stage_id",
+            "entry_at"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 8,
+      "title": "Current status observation (no inferred entry date)",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-stage-events": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-conversion-stage-events",
+      "operations": [
+        {
+          "table": {
+            "query_name": "yob-sales-conversion-q-stage",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "source"
+        },
+        {
+          "filters": [
+            {
+              "expression": {
+                "expression": "(idx > 0) & is_set(from_date) & is_set(created_at) & (from_date >= created_at) & (from_date <= now()) & (is_not_set(to_date) | ((to_date >= from_date) & (to_date <= now()))) & is_set(null_if(from_stage, ''))",
+                "type": "expression"
+              }
+            }
+          ],
+          "logical_operator": "And",
+          "type": "filter_group"
+        },
+        {
+          "column": {
+            "column_name": "parent",
+            "type": "column"
+          },
+          "new_name": "event_deal_id",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "from_stage",
+            "type": "column"
+          },
+          "new_name": "stage_id",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "from_date",
+            "type": "column"
+          },
+          "new_name": "entry_at",
+          "type": "rename"
+        },
+        {
+          "column_names": [
+            "event_deal_id",
+            "stage_id",
+            "entry_at"
+          ],
+          "type": "select"
+        },
+        {
+          "distinct": false,
+          "table": {
+            "query_name": "yob-sales-conversion-stage-to-events",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "union"
+        },
+        {
+          "distinct": false,
+          "table": {
+            "query_name": "yob-sales-conversion-stage-current-events",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "union"
+        },
+        {
+          "column_names": [
+            "event_deal_id",
+            "stage_id",
+            "entry_at"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 9,
+      "title": "Observed stage entries and current status",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-stage-facts": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-conversion-stage-facts",
+      "operations": [
+        {
+          "table": {
+            "query_name": "yob-sales-conversion-stage-events",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "source"
+        },
+        {
+          "dimensions": [
+            {
+              "column_name": "event_deal_id",
+              "data_type": "String",
+              "dimension_name": "event_deal_id"
+            },
+            {
+              "column_name": "stage_id",
+              "data_type": "String",
+              "dimension_name": "stage_id"
+            }
+          ],
+          "measures": [
+            {
+              "aggregation": "min",
+              "column_name": "entry_at",
+              "data_type": "Datetime",
+              "measure_name": "first_entry_at"
+            },
+            {
+              "aggregation": "max",
+              "column_name": "entry_at",
+              "data_type": "Datetime",
+              "measure_name": "last_entry_at"
+            }
+          ],
+          "type": "summarize"
+        },
+        {
+          "column_names": [
+            "event_deal_id",
+            "stage_id",
+            "first_entry_at",
+            "last_entry_at"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 10,
+      "title": "Distinct deal-stage reach and entry dates",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-stage-reach": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-conversion-stage-reach",
+      "operations": [
+        {
+          "table": {
+            "query_name": "yob-sales-conversion-stage-facts",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "source"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "stage_id",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "name",
+              "type": "column"
+            }
+          },
+          "join_type": "left",
+          "select_columns": [
+            {
+              "column_name": "position",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabCRM Deal Status",
+            "type": "table"
+          },
+          "type": "join"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "coalesce(position, 9999)",
+            "type": "expression"
+          },
+          "new_name": "stage_position",
+          "type": "mutate"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "event_deal_id",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "deal_id",
+              "type": "column"
+            }
+          },
+          "join_type": "inner",
+          "select_columns": [
+            {
+              "column_name": "created_at",
+              "type": "column"
+            },
+            {
+              "column_name": "deal_owner",
+              "type": "column"
+            },
+            {
+              "column_name": "owner_label",
+              "type": "column"
+            },
+            {
+              "column_name": "source",
+              "type": "column"
+            },
+            {
+              "column_name": "industry",
+              "type": "column"
+            },
+            {
+              "column_name": "organization",
+              "type": "column"
+            },
+            {
+              "column_name": "status",
+              "type": "column"
+            },
+            {
+              "column_name": "valid_created",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "query_name": "yob-sales-conversion-deal-context",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "join"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(is_set(first_entry_at), event_deal_id)",
+            "type": "expression"
+          },
+          "new_name": "dated_deal_id",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(is_not_set(first_entry_at), event_deal_id)",
+            "type": "expression"
+          },
+          "new_name": "current_only_id",
+          "type": "mutate"
+        },
+        {
+          "column_names": [
+            "event_deal_id",
+            "stage_id",
+            "first_entry_at",
+            "last_entry_at",
+            "stage_position",
+            "created_at",
+            "deal_owner",
+            "owner_label",
+            "source",
+            "industry",
+            "organization",
+            "status",
+            "valid_created",
+            "dated_deal_id",
+            "current_only_id"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 14,
+      "title": "Created-deal cohort - observed stage reach",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-stage-to-events": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-conversion-stage-to-events",
+      "operations": [
+        {
+          "table": {
+            "query_name": "yob-sales-conversion-q-stage",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "source"
+        },
+        {
+          "filters": [
+            {
+              "expression": {
+                "expression": "(idx > 0) & is_set(from_date) & is_set(to_date) & is_set(created_at) & (from_date >= created_at) & (from_date <= to_date) & (to_date <= now()) & is_set(null_if(from_stage, '')) & is_set(null_if(to_stage, ''))",
+                "type": "expression"
+              }
+            }
+          ],
+          "logical_operator": "And",
+          "type": "filter_group"
+        },
+        {
+          "column": {
+            "column_name": "parent",
+            "type": "column"
+          },
+          "new_name": "event_deal_id",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "to_stage",
+            "type": "column"
+          },
+          "new_name": "stage_id",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "to_date",
+            "type": "column"
+          },
+          "new_name": "entry_at",
+          "type": "rename"
+        },
+        {
+          "column_names": [
+            "event_deal_id",
+            "stage_id",
+            "entry_at"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 7,
+      "title": "History - observed entry at completed transition",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-stage-transitions": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-conversion-stage-transitions",
+      "operations": [
+        {
+          "table": {
+            "query_name": "yob-sales-conversion-stage-reach",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "source"
+        },
+        {
+          "filters": [
+            {
+              "column": {
+                "column_name": "first_entry_at",
+                "type": "column"
+              },
+              "operator": "is_set",
+              "value": null
+            }
+          ],
+          "logical_operator": "And",
+          "type": "filter_group"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(stage_id == 'Qualification', 'Demo/Making', stage_id == 'Demo/Making', 'Proposal/Quotation', stage_id == 'Proposal/Quotation', 'Negotiation', stage_id == 'Negotiation', 'Ready to Close', stage_id == 'Ready to Close', 'Won')",
+            "type": "expression"
+          },
+          "new_name": "next_stage",
+          "type": "mutate"
+        },
+        {
+          "filters": [
+            {
+              "column": {
+                "column_name": "next_stage",
+                "type": "column"
+              },
+              "operator": "is_set",
+              "value": null
+            }
+          ],
+          "logical_operator": "And",
+          "type": "filter_group"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "concat(event_deal_id, '|', next_stage)",
+            "type": "expression"
+          },
+          "new_name": "next_key",
+          "type": "mutate"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "next_key",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "target_key",
+              "type": "column"
+            }
+          },
+          "join_type": "left",
+          "select_columns": [
+            {
+              "column_name": "target_last_entry_at",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "query_name": "yob-sales-conversion-transition-targets",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "join"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "concat(stage_id, ' -> ', next_stage)",
+            "type": "expression"
+          },
+          "new_name": "transition_pair",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case(stage_id == 'Qualification', 1, stage_id == 'Demo/Making', 2, stage_id == 'Proposal/Quotation', 3, stage_id == 'Negotiation', 4, stage_id == 'Ready to Close', 5, 9999)",
+            "type": "expression"
+          },
+          "new_name": "transition_rank",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(is_set(target_last_entry_at) & (target_last_entry_at > first_entry_at), event_deal_id)",
+            "type": "expression"
+          },
+          "new_name": "transitioned_id",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "if_else(is_set(transitioned_id), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "is_transitioned",
+          "type": "mutate"
+        },
+        {
+          "column_names": [
+            "event_deal_id",
+            "stage_id",
+            "first_entry_at",
+            "last_entry_at",
+            "stage_position",
+            "created_at",
+            "deal_owner",
+            "owner_label",
+            "source",
+            "industry",
+            "organization",
+            "status",
+            "valid_created",
+            "dated_deal_id",
+            "current_only_id",
+            "next_stage",
+            "target_last_entry_at",
+            "transition_pair",
+            "transition_rank",
+            "transitioned_id",
+            "is_transitioned"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 16,
+      "title": "Observed adjacent-stage transition - distinct source deals",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-submitted-amendments": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-conversion-submitted-amendments",
+      "operations": [
+        {
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabQuotation",
+            "type": "table"
+          },
+          "type": "source"
+        },
+        {
+          "column_names": [
+            "name",
+            "docstatus",
+            "amended_from"
+          ],
+          "type": "select"
+        },
+        {
+          "filters": [
+            {
+              "column": {
+                "column_name": "docstatus",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            },
+            {
+              "column": {
+                "column_name": "amended_from",
+                "type": "column"
+              },
+              "operator": "is_set",
+              "value": null
+            },
+            {
+              "column": {
+                "column_name": "amended_from",
+                "type": "column"
+              },
+              "operator": "!=",
+              "value": ""
+            }
+          ],
+          "logical_operator": "And",
+          "type": "filter_group"
+        },
+        {
+          "column": {
+            "column_name": "amended_from",
+            "type": "column"
+          },
+          "new_name": "superseded_quote",
+          "type": "rename"
+        },
+        {
+          "dimensions": [
+            {
+              "column_name": "superseded_quote",
+              "data_type": "String",
+              "dimension_name": "superseded_quote"
+            }
+          ],
+          "measures": [
+            {
+              "aggregation": "count",
+              "column_name": "name",
+              "data_type": "Integer",
+              "measure_name": "amendment_count"
+            }
+          ],
+          "type": "summarize"
+        },
+        {
+          "column_names": [
+            "superseded_quote",
+            "amendment_count"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 18,
+      "title": "Submitted Amendment Parents",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-submitted-orders": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-conversion-submitted-orders",
+      "operations": [
+        {
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabSales Order",
+            "type": "table"
+          },
+          "type": "source"
+        },
+        {
+          "column_names": [
+            "name",
+            "docstatus"
+          ],
+          "type": "select"
+        },
+        {
+          "filters": [
+            {
+              "column": {
+                "column_name": "docstatus",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And",
+          "type": "filter_group"
+        },
+        {
+          "column": {
+            "column_name": "name",
+            "type": "column"
+          },
+          "new_name": "submitted_order_id",
+          "type": "rename"
+        },
+        {
+          "column_names": [
+            "submitted_order_id"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 17,
+      "title": "Submitted Sales Order Parents",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-conversion"
+    },
+    "yob-sales-conversion-transition-targets": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-conversion-transition-targets",
+      "operations": [
+        {
+          "table": {
+            "query_name": "yob-sales-conversion-stage-facts",
+            "type": "query",
+            "workbook": "yob-sales-conversion"
+          },
+          "type": "source"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "concat(event_deal_id, '|', stage_id)",
+            "type": "expression"
+          },
+          "new_name": "target_key",
+          "type": "mutate"
+        },
+        {
+          "column": {
+            "column_name": "last_entry_at",
+            "type": "column"
+          },
+          "new_name": "target_last_entry_at",
+          "type": "rename"
+        },
+        {
+          "column_names": [
+            "target_key",
+            "target_last_entry_at"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 15,
+      "title": "Latest observed entry into target stage",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-conversion"
+    }
+  },
+  "title": "Sales Conversion"
+}

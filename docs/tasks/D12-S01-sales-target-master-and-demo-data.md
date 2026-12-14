@@ -1,0 +1,65 @@
+# D12-S01 — Sales Target master and demo data
+
+> Historical task. [DM03](DM03.md) supersedes its Demo Data Manager workflow.
+
+
+## Objective
+Prepare `yob_crm_dashboard` for Dashboard 12 (Sales Target): create or reuse the CRM Sales Target DocType and populate reproducible monthly targets for the manufacturing demo. Register the target dataset with the existing Demo Data Manager. Do not create the Insights workbook yet.
+
+## Context and source of truth
+- Expected Git root: `~/frappe-bench/apps/yob_crm_dashboard`; module: `YOB CRM Dashboard`; authorized live demo site: `crm-demo.localhost`. Verify actual branch, worktree, site, installed versions and app structure before editing. Preserve unrelated changes.
+- D01–D11 are owner-confirmed complete; the three-dashboard pilot remains separate. Do not modify those workbooks. Consolidation is deferred.
+- Business contract: `Frappe_CRM_14_Dashboard_Developer_Guide_v2.docx`, Foundation / 04 and Dashboard 12. Required fields and calculations are transcribed below so this task does not depend on prior chat.
+- Existing Demo Data Manager conventions: inspect the actual registry, manufacturing datasets/importers, site opt-in guard, dataset versions, dependency order, completion logs, locking and install/migrate hooks. See `DM01-demo-data-manager.md` if available. Do not copy an older implementation over current code.
+- Inspect native CRM/ERPNext metadata and installed Frappe source before creating anything. Previous project documentation specified `CRM Sales Target`, but its existence on this site is unverified. Check for existing equivalent native/app-owned functionality or an existing target DocType; do not create a duplicate or overwrite a conflicting schema. Report a material conflict before proceeding with that change.
+
+## 1. Master contract
+Create one standard app-owned, non-single, non-child, non-submittable DocType `CRM Sales Target` in the existing module, only if missing. Reuse a compatible existing DocType rather than creating another. Follow the app's current DocType/controller/naming conventions and native Frappe APIs.
+
+| Label | Fieldname | Fieldtype | Required / rules |
+| --- | --- | --- | --- |
+| Salesperson | `salesperson` | Link / User | Yes; valid user |
+| Period Start | `period_start` | Date | Yes; first day of calendar month |
+| Period End | `period_end` | Date | Yes; last day of the same calendar month, inclusive |
+| Revenue Target | `revenue_target` | Currency | Yes; positive, pre-tax amount; currency-controlled display |
+| Deal Count Target | `deal_count_target` | Int | Optional; nonnegative; zero/blank means no count target |
+| Currency | `currency` | Link / Currency | Yes; default INR; demo supports INR only |
+
+- One target per salesperson and calendar month; no overlaps or duplicate salesperson/month rows. Use existing native naming/validation facilities where suitable; validate monthly boundaries, linked user, positive revenue, valid nonnegative integer deal count and INR. Reuse existing compatible validation. Do not add an unrelated database constraint or Server Script. Do not weaken existing protections. Report any concurrency limitation of the chosen duplicate protection.
+- Do not add achievement, achieved amount, gap, achievement percentage, remaining days, company, status or other unnecessary business fields. Achievement is derived live in Insights from CRM Deal data; never persist calculated totals in this master.
+- Follow existing app permission patterns and least privilege for authorized target maintainers. No new roles or blanket access changes; no public/Guest access. Dashboard-level access policy is deferred. No custom CRM frontend or form automation is needed.
+- Existing records must be preserved. If an existing DocType differs materially from the contract, inventory the differences; avoid destructive schema changes or duplicate target masters.
+
+## 2. Demo dataset and import
+- Inspect existing manufacturing demo users, deal owner identities, actual deal history, seed anchor/date conventions and existing target rows. Use actual demo salespersons, not hardcoded guesses, Administrator, Guest or unrelated users. Establish ownership through the existing demo user dataset/identity mapping.
+- Prepare a small versioned JSON fixture using the current manufacturing dataset structure. Cover current month and the previous three calendar months (or the existing four-month seed window if that is the authoritative demo period; document the exact month mapping and any mismatch). Include multiple real demo salespersons with realistic positive INR revenue and deal-count goals. Use deterministic, explicit synthetic target values, not fresh randomness on each import and not totals that automatically change when deals change. Relative periods must resolve from the established demo anchor, not silently shift during repeated runs.
+- Inspect historical Won amounts per owner/month read-only to make the synthetic targets meaningful. Provide a variety of below-target and achieved/overachieved scenarios if the existing deal history permits, and at least one target owner/month without Won deals where feasible. Do not change deals, status, closed dates, actual amounts or existing targets to force a specific dashboard result. Do not fabricate actual achievement. Report if the fixture cannot demonstrate every scenario. Missing-target coverage can be demonstrated by an isolated read-only/temporary test, not by deleting real targets.
+- Add a narrow target importer using native document insertion/validation. Preview/dry run by default, explicit apply, complete preflight before writes. Match by salesperson + period_start; verify exact identity and dates. Existing valid rows are preserved; adopt exact matching fixture rows only when ownership is positively established. Report conflicts (including mismatched existing values), do not overwrite, delete or recreate records. Do not mark a conflicting or partial dataset complete.
+- Register the new target dataset/version with the current Demo Data Manager and declare actual dependencies (demo users and any needed setup; deals only if the existing fixture resolution actually requires them). Reuse its existing opt-in guards, locking, transaction/completion logging, preflight and verification. No new general-purpose manager, scheduler, reset mode, automatic replay, or duplicate hook. Do not change site config flags yourself. New opted-in demo installations should receive targets via the existing manager; disabled/unconfigured sites must not seed targets. If the site's existing guard blocks application, report it rather than bypassing it.
+- No raw SQL writes, manual commit inside dataset callbacks, or production data changes. Keep other dataset versions/logs unchanged. A completed dataset must not re-seed or overwrite user-edited data on subsequent runs. Document the actual preview/apply/status commands after verifying the current manager signature.
+
+## 3. Dashboard 12 calculation contract (for next step; do not implement workbook here)
+- Target grain: one valid salesperson/month. Flag duplicates or invalid periods/currency/targets instead of summing them. Use a single calendar month by default, site timezone Asia/Kolkata, inclusive start and exclusive next-month boundary for datetime comparisons.
+- Achievement: current CRM Deal status master type `Won`, `closed_date` in target month, current `deal_owner` = salesperson; sum valid positive INR `deal_value`. Aggregate Won deals by owner/month before joining to target rows. No substitution from expected values, quotations, invoices, orders or received cash. Count distinct qualifying Won deals independently from monetary validity; flag exceptions per existing SOP.
+- Revenue achievement = achieved / positive target, not capped; gap = max(target - achieved, 0). Team percentage uses ratio of sums, not mean of individual rates. Zero/missing target yields N/A, not zero achievement rate. Targeted owners without Won deals have zero achieved; Won owners without a valid target shown separately, including unassigned owners.
+- Daily requirement for current month = gap / remaining calendar days inclusive of today; expired period with remaining gap is overdue and daily requirement N/A. Future-month daily requirement policy can be decided when building the workbook. Deal-count achievement is separate, only with positive count target.
+- Controlled SOP example: December target INR 500,000 and confirmed Won INR 250,000 = 50%, gap INR 250,000; on Dec 7, 25 remaining calendar days = INR 10,000/day. Do not alter actual demo records to reproduce this exact example.
+
+## 4. Execution and verification
+1. Inspect Git state, app/module, live metadata, target rows, demo users/deals and current manager behavior. Record the baseline and planned changes. Inspect install/migration automation before running schema sync; ensure no unrelated seed/reset is triggered. Take and verify a site backup before live writes. If migration would trigger unrelated changes or fails on a different workbook, stop and report rather than modifying those workbooks.
+2. Add/reconcile only the target DocType, fixture, importer, registry entry and focused tests/docs needed for this task. Use the native app schema sync mechanism to apply the new DocType on the authorized demo site. Verify metadata and links. No core app edits.
+3. Run manager preview, report would-create/existing/conflict counts and exact months/users. Apply only on `crm-demo.localhost` if safe and authorized by the existing demo opt-in contract. Verify persisted data and truthful dataset completion log. Re-run preview/normal manager invocation as appropriate to prove no duplicate writes or automatic replay. Do not invoke unrelated dataset applies just to test idempotence.
+4. Test valid month, February/leap-year month, month boundary mismatch, duplicate salesperson/month, invalid currency, negative/zero revenue, negative/nonintegral deal-count target, missing user, and valid zero/blank deal-count target. Test preview nonmutation, safe repeat, opt-out protection, conflict preservation, and registry dependencies. Use isolated fixtures or rollback-safe tests; do not leave invalid test records in the demo site. Check current-month plus historical target coverage and compare read-only Won totals for readiness. Run relevant existing tests and format changed Python using Black; run `black --check` on changed Python files (respect actual project tooling and report any conflict). No frontend build required unless concrete evidence says otherwise.
+5. Record before/after counts and verification results. Check that D01–D11 and pilot JSONs, existing demo records, custom fields and unrelated app code are unchanged. Do not claim live success if access is unavailable or tests were not run.
+
+## Acceptance criteria
+- Compatible CRM Sales Target is available in Desk, with exact required fields, correct types/links and applicable validation, owned/reused safely.
+- Valid manufacturing monthly targets exist for the selected period and actual demo salespersons; data is deterministic and usable for D12. Report counts by month, owner, target sums and available matching Won totals, including any owners without valid targets.
+- Manager knows the new dataset, follows existing opt-in/dependency/completion rules, and repeated execution does not duplicate or overwrite records. Preview is read-only. No incomplete dataset falsely marked complete.
+- Existing dashboard workbooks, deals/tasks/quotations, other datasets and unrelated permissions remain unchanged. No D12 workbook yet.
+- Focused verification passed, or failures/blocked live steps clearly documented. Required local Git commit created only after successful implementation and verification; commit only task-related files, no secrets/backups, preserve unrelated modifications, do not push. Suggested message: `feat: add CRM sales targets and manufacturing demo data`.
+
+## Implementation report and next handoff
+Save `reports/D12-S01-implementation-report.md` relative to the app Git root (use the established report directory if different and state its actual path). Include actual Git branch/base and commit, files changed, DocType and field metadata, manager registry key/version/dependencies, exact preview/apply/status commands, counts and months before/after, aggregate target and Won comparison, test evidence, backup reference without secrets, blockers/deviations, remaining risks, and proof of unchanged existing workbooks. Record any session-owned processes still running; do not stop unrelated services. No new services are expected for this task.
+
+Return the report to the reviewer. Next step is authoring the independent `yob_sales_target.json` and `12-sales-target-dashboard-reference.md` after the schema and dataset are verified. Preserve the D11 lesson: validate imported field lengths (including Insights Chart v3 Description max 140 characters) when building the future workbook. Do not implement D13, D14 or shared-workbook consolidation in this task.

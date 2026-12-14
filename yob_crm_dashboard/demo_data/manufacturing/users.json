@@ -1,0 +1,44 @@
+[
+    {
+        "email": "yob.mfg.rajesh@example.com",
+        "first_name": "Rajesh",
+        "last_name": "Mehta",
+        "roles": ["Sales Manager", "Sales User"]
+    },
+    {
+        "email": "yob.mfg.vikram@example.com",
+        "first_name": "Vikram",
+        "last_name": "Shah",
+        "roles": ["Sales Manager", "Sales User"]
+    },
+    {
+        "email": "yob.mfg.neha@example.com",
+        "first_name": "Neha",
+        "last_name": "Desai",
+        "roles": ["Sales Manager", "Sales User"]
+    },
+    {
+        "email": "yob.mfg.amit@example.com",
+        "first_name": "Amit",
+        "last_name": "Patel",
+        "roles": ["Sales User"]
+    },
+    {
+        "email": "yob.mfg.priya@example.com",
+        "first_name": "Priya",
+        "last_name": "Sharma",
+        "roles": ["Sales User"]
+    },
+    {
+        "email": "yob.mfg.rahul@example.com",
+        "first_name": "Rahul",
+        "last_name": "Verma",
+        "roles": ["Sales User"]
+    },
+    {
+        "email": "yob.mfg.karan@example.com",
+        "first_name": "Karan",
+        "last_name": "Joshi",
+        "roles": ["Sales User"]
+    }
+]

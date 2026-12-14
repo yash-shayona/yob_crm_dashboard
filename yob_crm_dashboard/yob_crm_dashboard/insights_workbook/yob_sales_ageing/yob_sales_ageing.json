@@ -1,0 +1,4685 @@
+{
+  "charts": {
+    "yob-sales-ageing-action-queue": {
+      "chart_type": "Table",
+      "config": {
+        "column_widths": {
+          "Attention": 170,
+          "Contact Basis": 230,
+          "Current Stage": 160,
+          "Deal": 140,
+          "Next Action": 285,
+          "Organization": 220,
+          "Salesperson": 165
+        },
+        "columns": [],
+        "conditional_formatting": {
+          "columns": [],
+          "formats": [
+            {
+              "color": "amber",
+              "column": {
+                "column_name": "Stalled Flag",
+                "type": "column"
+              },
+              "mode": "cell_rules",
+              "operator": ">",
+              "value": 0
+            },
+            {
+              "color": "red",
+              "column": {
+                "column_name": "Inactive Flag",
+                "type": "column"
+              },
+              "mode": "cell_rules",
+              "operator": ">",
+              "value": 0
+            },
+            {
+              "color": "amber",
+              "column": {
+                "column_name": "Stage Age",
+                "type": "column"
+              },
+              "mode": "text_rules",
+              "operator": "equals_text",
+              "value": "Unknown"
+            },
+            {
+              "color": "amber",
+              "column": {
+                "column_name": "Inactivity Age",
+                "type": "column"
+              },
+              "mode": "text_rules",
+              "operator": "equals_text",
+              "value": "Unknown"
+            }
+          ]
+        },
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "current_scope",
+                "type": "column"
+              },
+              "operator": "in",
+              "value": [
+                "Active",
+                "On Hold"
+              ]
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 500,
+        "number_formats": {
+          "Expected Value": {
+            "decimals": 0,
+            "prefix": "₹",
+            "shorten": false
+          },
+          "Inactive Flag": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Inactivity Limit Days": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Stage Limit Days": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Stalled Flag": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Stalled Flag",
+              "type": "column"
+            },
+            "direction": "desc"
+          },
+          {
+            "column": {
+              "column_name": "Expected Value",
+              "type": "column"
+            },
+            "direction": "desc"
+          },
+          {
+            "column": {
+              "column_name": "Deal",
+              "type": "column"
+            },
+            "direction": "asc"
+          }
+        ],
+        "rows": [
+          {
+            "column_name": "deal_id",
+            "data_type": "String",
+            "dimension_name": "Deal"
+          },
+          {
+            "column_name": "organization",
+            "data_type": "String",
+            "dimension_name": "Organization"
+          },
+          {
+            "column_name": "person_display_label",
+            "data_type": "String",
+            "dimension_name": "Salesperson"
+          },
+          {
+            "column_name": "status",
+            "data_type": "String",
+            "dimension_name": "Current Stage"
+          },
+          {
+            "column_name": "current_scope",
+            "data_type": "String",
+            "dimension_name": "Scope"
+          },
+          {
+            "column_name": "age_band",
+            "data_type": "String",
+            "dimension_name": "Deal Age Band"
+          },
+          {
+            "column_name": "deal_age_label",
+            "data_type": "String",
+            "dimension_name": "Deal Age"
+          },
+          {
+            "column_name": "stage_age_label",
+            "data_type": "String",
+            "dimension_name": "Stage Age"
+          },
+          {
+            "column_name": "inactivity_label",
+            "data_type": "String",
+            "dimension_name": "Inactivity Age"
+          },
+          {
+            "column_name": "contact_basis",
+            "data_type": "String",
+            "dimension_name": "Contact Basis"
+          },
+          {
+            "column_name": "attention",
+            "data_type": "String",
+            "dimension_name": "Attention"
+          },
+          {
+            "column_name": "next_step",
+            "data_type": "String",
+            "dimension_name": "Next Action"
+          },
+          {
+            "column_name": "custom_hold_until",
+            "data_type": "Date",
+            "dimension_name": "Hold Until"
+          }
+        ],
+        "show_column_totals": false,
+        "show_row_totals": false,
+        "sticky_columns": [
+          "Deal"
+        ],
+        "text_wrap": {
+          "Attention": true,
+          "Contact Basis": true,
+          "Next Action": true,
+          "Organization": true,
+          "Salesperson": true
+        },
+        "values": [
+          {
+            "aggregation": "max",
+            "column_name": "expected_value",
+            "data_type": "Decimal",
+            "format": "currency",
+            "measure_name": "Expected Value"
+          },
+          {
+            "aggregation": "max",
+            "column_name": "max_stage_days",
+            "data_type": "Integer",
+            "measure_name": "Stage Limit Days"
+          },
+          {
+            "aggregation": "max",
+            "column_name": "max_inactive_days",
+            "data_type": "Integer",
+            "measure_name": "Inactivity Limit Days"
+          },
+          {
+            "aggregation": "max",
+            "column_name": "is_stalled",
+            "data_type": "Integer",
+            "measure_name": "Stalled Flag"
+          },
+          {
+            "aggregation": "max",
+            "column_name": "is_inactive",
+            "data_type": "Integer",
+            "measure_name": "Inactive Flag"
+          }
+        ]
+      },
+      "description": "One current deal per row; stalled first, then expected value. Held deals have no active risk flags.",
+      "folder": null,
+      "info": "One current deal per row; stalled first, then expected value. Held deals have no active risk flags.",
+      "name": "yob-sales-ageing-action-queue",
+      "query": "yob-sales-ageing-q-deals",
+      "sort_order": 10,
+      "title": "Ageing Action List - Current Active and Held",
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-active-overview": {
+      "chart_type": "Number",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "is_active",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_column_options": [
+          {
+            "info": "Current Open/Ongoing deals."
+          },
+          {
+            "info": "Positive INR expected value only."
+          },
+          {
+            "info": "Calendar days since deal creation; known ages only."
+          },
+          {
+            "info": "Calendar days since reliable current stage entry; known ages only."
+          }
+        ],
+        "number_columns": [
+          {
+            "aggregation": "count_distinct",
+            "column_name": "deal_id",
+            "data_type": "Integer",
+            "id": "Active Deals",
+            "measure_name": "Active Deals"
+          },
+          {
+            "data_type": "Decimal",
+            "expression": {
+              "expression": "if_else(count(deal_id) == 0, 0, sum(expected_value))",
+              "type": "expression"
+            },
+            "format": "currency",
+            "id": "Active Expected Value",
+            "measure_name": "Active Expected Value"
+          },
+          {
+            "aggregation": "avg",
+            "column_name": "deal_days",
+            "data_type": "Decimal",
+            "id": "Average Deal Age (days)",
+            "measure_name": "Average Deal Age (days)"
+          },
+          {
+            "aggregation": "avg",
+            "column_name": "stage_days",
+            "data_type": "Decimal",
+            "id": "Average Stage Age (days)",
+            "measure_name": "Average Stage Age (days)"
+          }
+        ],
+        "number_formats": {
+          "Active Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Active Expected Value": {
+            "decimals": 1,
+            "prefix": "₹",
+            "shorten": true
+          },
+          "Average Deal Age (days)": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Average Stage Age (days)": {
+            "decimals": 1,
+            "shorten": false
+          }
+        },
+        "order_by": [],
+        "sparkline": false
+      },
+      "description": "Current active deals only; On Hold, Won and Lost excluded.",
+      "folder": null,
+      "info": "Current active deals only; On Hold, Won and Lost excluded.",
+      "name": "yob-sales-ageing-active-overview",
+      "query": "yob-sales-ageing-q-deals",
+      "sort_order": 1,
+      "title": "Active Deals - Current Ageing",
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-attention-metrics": {
+      "chart_type": "Number",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "is_active",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_column_options": [
+          {
+            "info": "Known current stage age strictly greater than its configured limit."
+          },
+          {
+            "info": "Positive INR expected value of stalled deals."
+          },
+          {
+            "info": "Days since latest interaction, or labelled creation-age fallback, above limit."
+          },
+          {
+            "info": "Positive INR expected value of inactive deals. May overlap stalled value."
+          }
+        ],
+        "number_columns": [
+          {
+            "data_type": "Integer",
+            "expression": {
+              "expression": "coalesce(sum(is_stalled), 0)",
+              "type": "expression"
+            },
+            "id": "Stalled Deals",
+            "measure_name": "Stalled Deals"
+          },
+          {
+            "data_type": "Decimal",
+            "expression": {
+              "expression": "if_else(count(deal_id) == 0, 0, sum(stalled_value))",
+              "type": "expression"
+            },
+            "format": "currency",
+            "id": "Stalled Expected Value",
+            "measure_name": "Stalled Expected Value"
+          },
+          {
+            "data_type": "Integer",
+            "expression": {
+              "expression": "coalesce(sum(is_inactive), 0)",
+              "type": "expression"
+            },
+            "id": "Inactive Deals",
+            "measure_name": "Inactive Deals"
+          },
+          {
+            "data_type": "Decimal",
+            "expression": {
+              "expression": "if_else(count(deal_id) == 0, 0, sum(inactive_value))",
+              "type": "expression"
+            },
+            "format": "currency",
+            "id": "Inactive Expected Value",
+            "measure_name": "Inactive Expected Value"
+          }
+        ],
+        "number_formats": {
+          "Inactive Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Inactive Expected Value": {
+            "decimals": 1,
+            "prefix": "₹",
+            "shorten": true
+          },
+          "Stalled Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Stalled Expected Value": {
+            "decimals": 1,
+            "prefix": "₹",
+            "shorten": true
+          }
+        },
+        "order_by": [],
+        "sparkline": false
+      },
+      "description": "Strict per-stage threshold breaches; stalled and inactive can overlap. Do not add values together.",
+      "folder": null,
+      "info": "Strict per-stage threshold breaches; stalled and inactive can overlap. Do not add values together.",
+      "name": "yob-sales-ageing-attention-metrics",
+      "query": "yob-sales-ageing-q-deals",
+      "sort_order": 2,
+      "title": "Active Deals - Ageing Attention",
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-completed-duration-summary": {
+      "chart_type": "Table",
+      "config": {
+        "column_widths": {
+          "Completed Stage": 195,
+          "Historical Type": 155
+        },
+        "columns": [],
+        "conditional_formatting": {
+          "columns": [],
+          "formats": []
+        },
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "valid_completed",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 200,
+        "number_formats": {
+          "Average Days": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Distinct Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Intervals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Maximum Days": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Minimum Days": {
+            "decimals": 1,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Average Days",
+              "type": "column"
+            },
+            "direction": "desc"
+          }
+        ],
+        "rows": [
+          {
+            "column_name": "history_stage",
+            "data_type": "String",
+            "dimension_name": "Completed Stage"
+          },
+          {
+            "column_name": "from_type",
+            "data_type": "String",
+            "dimension_name": "Historical Type"
+          }
+        ],
+        "show_column_totals": false,
+        "show_row_totals": false,
+        "sticky_columns": [
+          "Completed Stage"
+        ],
+        "text_wrap": {
+          "Completed Stage": true
+        },
+        "values": [
+          {
+            "aggregation": "count_distinct",
+            "column_name": "history_id",
+            "data_type": "Integer",
+            "measure_name": "Intervals"
+          },
+          {
+            "aggregation": "count_distinct",
+            "column_name": "parent",
+            "data_type": "Integer",
+            "measure_name": "Distinct Deals"
+          },
+          {
+            "aggregation": "avg",
+            "column_name": "duration_days",
+            "data_type": "Decimal",
+            "measure_name": "Average Days"
+          },
+          {
+            "aggregation": "max",
+            "column_name": "duration_days",
+            "data_type": "Decimal",
+            "measure_name": "Maximum Days"
+          },
+          {
+            "aggregation": "min",
+            "column_name": "duration_days",
+            "data_type": "Decimal",
+            "measure_name": "Minimum Days"
+          }
+        ]
+      },
+      "description": "Aggregate stored duration only across valid completed intervals; historical type retained.",
+      "folder": null,
+      "info": "Aggregate stored duration only across valid completed intervals; historical type retained.",
+      "name": "yob-sales-ageing-completed-duration-summary",
+      "query": "yob-sales-ageing-q-stage",
+      "sort_order": 18,
+      "title": "Completed Stage Duration Summary",
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-completed-stage-duration": {
+      "chart_type": "Row",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "valid_completed",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_formats": {
+          "Average Days": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Intervals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Maximum Days": {
+            "decimals": 1,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Average Days",
+              "type": "column"
+            },
+            "direction": "desc"
+          }
+        ],
+        "tooltip": {
+          "measures": [
+            {
+              "aggregation": "count_distinct",
+              "column_name": "history_id",
+              "data_type": "Integer",
+              "measure_name": "Intervals"
+            }
+          ]
+        },
+        "x_axis": {
+          "dimension": {
+            "column_name": "history_stage",
+            "data_type": "String",
+            "dimension_name": "Completed Stage"
+          }
+        },
+        "y_axis": {
+          "min": 0,
+          "series": [
+            {
+              "color": [
+                "#0891B2"
+              ],
+              "measure": {
+                "aggregation": "avg",
+                "column_name": "duration_days",
+                "data_type": "Decimal",
+                "measure_name": "Average Days"
+              },
+              "type": "bar"
+            },
+            {
+              "color": [
+                "#7C3AED"
+              ],
+              "measure": {
+                "aggregation": "max",
+                "column_name": "duration_days",
+                "data_type": "Decimal",
+                "measure_name": "Maximum Days"
+              },
+              "type": "bar"
+            }
+          ],
+          "stack": false
+        }
+      },
+      "description": "Completed interval durations only; repeated visits count separately, current open intervals excluded.",
+      "folder": null,
+      "info": "Completed interval durations only; repeated visits count separately, current open intervals excluded.",
+      "name": "yob-sales-ageing-completed-stage-duration",
+      "query": "yob-sales-ageing-q-stage",
+      "sort_order": 16,
+      "title": "Average Completed Duration by Stage",
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-completed-stage-visits": {
+      "chart_type": "Row",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "valid_completed",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_formats": {
+          "Distinct Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Intervals": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Intervals",
+              "type": "column"
+            },
+            "direction": "desc"
+          }
+        ],
+        "tooltip": {
+          "measures": [
+            {
+              "aggregation": "count_distinct",
+              "column_name": "parent",
+              "data_type": "Integer",
+              "measure_name": "Distinct Deals"
+            }
+          ]
+        },
+        "x_axis": {
+          "dimension": {
+            "column_name": "history_stage",
+            "data_type": "String",
+            "dimension_name": "Completed Stage"
+          }
+        },
+        "y_axis": {
+          "min": 0,
+          "series": [
+            {
+              "color": [
+                "#0891B2"
+              ],
+              "measure": {
+                "aggregation": "count_distinct",
+                "column_name": "history_id",
+                "data_type": "Integer",
+                "measure_name": "Intervals"
+              },
+              "type": "bar"
+            }
+          ],
+          "stack": false
+        }
+      },
+      "description": "Number of valid completed status intervals; not unique deals or conversion funnel counts.",
+      "folder": null,
+      "info": "Number of valid completed status intervals; not unique deals or conversion funnel counts.",
+      "name": "yob-sales-ageing-completed-stage-visits",
+      "query": "yob-sales-ageing-q-stage",
+      "sort_order": 17,
+      "title": "Completed Intervals by Stage",
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-coverage": {
+      "chart_type": "Number",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "is_active",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_column_options": [
+          {
+            "info": "Missing or inconsistent current interval."
+          },
+          {
+            "info": "No inbound, outbound or manual interaction timestamp."
+          },
+          {
+            "info": "Missing/invalid creation or latest interaction timestamp."
+          },
+          {
+            "info": "Missing, zero/negative or non-INR estimate."
+          }
+        ],
+        "number_columns": [
+          {
+            "data_type": "Integer",
+            "expression": {
+              "expression": "coalesce(sum(unknown_stage_age), 0)",
+              "type": "expression"
+            },
+            "id": "Unknown Stage Age",
+            "measure_name": "Unknown Stage Age"
+          },
+          {
+            "data_type": "Integer",
+            "expression": {
+              "expression": "coalesce(sum(no_recorded_interaction), 0)",
+              "type": "expression"
+            },
+            "id": "No Recorded Contact",
+            "measure_name": "No Recorded Contact"
+          },
+          {
+            "data_type": "Integer",
+            "expression": {
+              "expression": "coalesce(sum(invalid_interaction), 0)",
+              "type": "expression"
+            },
+            "id": "Unknown Inactivity Age",
+            "measure_name": "Unknown Inactivity Age"
+          },
+          {
+            "data_type": "Integer",
+            "expression": {
+              "expression": "coalesce(sum(invalid_estimate), 0)",
+              "type": "expression"
+            },
+            "id": "Invalid Estimates",
+            "measure_name": "Invalid Estimates"
+          }
+        ],
+        "number_formats": {
+          "Invalid Estimates": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "No Recorded Contact": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Unknown Inactivity Age": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Unknown Stage Age": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [],
+        "sparkline": false
+      },
+      "description": "Unknown ages are not zero-day ages and are excluded from the corresponding averages.",
+      "folder": null,
+      "info": "Unknown ages are not zero-day ages and are excluded from the corresponding averages.",
+      "name": "yob-sales-ageing-coverage",
+      "query": "yob-sales-ageing-q-deals",
+      "sort_order": 3,
+      "title": "Active Ageing Coverage",
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-current-exceptions": {
+      "chart_type": "Table",
+      "config": {
+        "column_widths": {
+          "Current Stage": 160,
+          "Deal": 140,
+          "Issues": 370,
+          "Organization": 200,
+          "Salesperson": 165
+        },
+        "columns": [],
+        "conditional_formatting": {
+          "columns": [],
+          "formats": [
+            {
+              "color": "amber",
+              "column": {
+                "column_name": "Issues",
+                "type": "column"
+              },
+              "mode": "text_rules",
+              "operator": "is_not_empty",
+              "value": ""
+            }
+          ]
+        },
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "has_current_exception",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 500,
+        "number_formats": {
+          "History Rows": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Open Intervals": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Deal",
+              "type": "column"
+            },
+            "direction": "asc"
+          }
+        ],
+        "rows": [
+          {
+            "column_name": "deal_id",
+            "data_type": "String",
+            "dimension_name": "Deal"
+          },
+          {
+            "column_name": "organization",
+            "data_type": "String",
+            "dimension_name": "Organization"
+          },
+          {
+            "column_name": "person_display_label",
+            "data_type": "String",
+            "dimension_name": "Salesperson"
+          },
+          {
+            "column_name": "status",
+            "data_type": "String",
+            "dimension_name": "Current Stage"
+          },
+          {
+            "column_name": "current_scope",
+            "data_type": "String",
+            "dimension_name": "Scope"
+          },
+          {
+            "column_name": "ageing_issues",
+            "data_type": "String",
+            "dimension_name": "Issues"
+          },
+          {
+            "column_name": "stage_age_label",
+            "data_type": "String",
+            "dimension_name": "Stage Age"
+          },
+          {
+            "column_name": "inactivity_label",
+            "data_type": "String",
+            "dimension_name": "Inactivity Age"
+          }
+        ],
+        "show_column_totals": false,
+        "show_row_totals": false,
+        "sticky_columns": [
+          "Deal"
+        ],
+        "text_wrap": {
+          "Issues": true,
+          "Organization": true,
+          "Salesperson": true
+        },
+        "values": [
+          {
+            "aggregation": "max",
+            "column_name": "history_count",
+            "data_type": "Integer",
+            "measure_name": "History Rows"
+          },
+          {
+            "aggregation": "max",
+            "column_name": "open_count",
+            "data_type": "Integer",
+            "measure_name": "Open Intervals"
+          }
+        ]
+      },
+      "description": "Missing/ambiguous current interval, invalid timestamps, estimate/owner or hold-state data issues.",
+      "folder": null,
+      "info": "Missing/ambiguous current interval, invalid timestamps, estimate/owner or hold-state data issues.",
+      "name": "yob-sales-ageing-current-exceptions",
+      "query": "yob-sales-ageing-q-deals",
+      "sort_order": 14,
+      "title": "Current Ageing Data Exceptions",
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-current-quality": {
+      "chart_type": "Number",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "has_current_exception",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_column_options": [
+          {
+            "info": "Distinct current non-closed deals with at least one flagged issue."
+          }
+        ],
+        "number_columns": [
+          {
+            "aggregation": "count_distinct",
+            "column_name": "deal_id",
+            "data_type": "Integer",
+            "id": "Deals with Ageing Exceptions",
+            "measure_name": "Deals with Ageing Exceptions"
+          }
+        ],
+        "number_formats": {
+          "Deals with Ageing Exceptions": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [],
+        "sparkline": false
+      },
+      "description": "Current non-closed deal exceptions, including unknown status; not affected by history period.",
+      "folder": null,
+      "info": "Current non-closed deal exceptions, including unknown status; not affected by history period.",
+      "name": "yob-sales-ageing-current-quality",
+      "query": "yob-sales-ageing-q-deals",
+      "sort_order": 13,
+      "title": "Current Deal Data Exceptions",
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-current-stage-days": {
+      "chart_type": "Row",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "is_active",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            },
+            {
+              "column": {
+                "column_name": "stage_days",
+                "type": "column"
+              },
+              "operator": "is_set",
+              "value": null
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_formats": {
+          "Average Days": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Known Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Maximum Days": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Stage Order": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Stage Order",
+              "type": "column"
+            },
+            "direction": "asc"
+          }
+        ],
+        "tooltip": {
+          "measures": [
+            {
+              "aggregation": "min",
+              "column_name": "stage_position",
+              "data_type": "Integer",
+              "measure_name": "Stage Order"
+            },
+            {
+              "aggregation": "count_distinct",
+              "column_name": "deal_id",
+              "data_type": "Integer",
+              "measure_name": "Known Deals"
+            }
+          ]
+        },
+        "x_axis": {
+          "dimension": {
+            "column_name": "status",
+            "data_type": "String",
+            "dimension_name": "Current Stage"
+          }
+        },
+        "y_axis": {
+          "min": 0,
+          "series": [
+            {
+              "color": [
+                "#2563EB"
+              ],
+              "measure": {
+                "aggregation": "avg",
+                "column_name": "stage_days",
+                "data_type": "Decimal",
+                "measure_name": "Average Days"
+              },
+              "type": "bar"
+            },
+            {
+              "color": [
+                "#7C3AED"
+              ],
+              "measure": {
+                "aggregation": "max",
+                "column_name": "stage_days",
+                "data_type": "Decimal",
+                "measure_name": "Maximum Days"
+              },
+              "type": "bar"
+            }
+          ],
+          "stack": false
+        }
+      },
+      "description": "Known reliable stage ages only; unknown counts are in the stage summary.",
+      "folder": null,
+      "info": "Known reliable stage ages only; unknown counts are in the stage summary.",
+      "name": "yob-sales-ageing-current-stage-days",
+      "query": "yob-sales-ageing-q-deals",
+      "sort_order": 6,
+      "title": "Current Stage Age - Average and Maximum",
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-deal-age-count": {
+      "chart_type": "Bar",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "is_active",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_formats": {
+          "Active Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Band Order": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Expected Value": {
+            "decimals": 1,
+            "prefix": "₹",
+            "shorten": true
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Band Order",
+              "type": "column"
+            },
+            "direction": "asc"
+          }
+        ],
+        "tooltip": {
+          "measures": [
+            {
+              "aggregation": "min",
+              "column_name": "age_rank",
+              "data_type": "Integer",
+              "measure_name": "Band Order"
+            },
+            {
+              "aggregation": "sum",
+              "column_name": "expected_value",
+              "data_type": "Decimal",
+              "format": "currency",
+              "measure_name": "Expected Value"
+            }
+          ]
+        },
+        "x_axis": {
+          "dimension": {
+            "column_name": "age_band",
+            "data_type": "String",
+            "dimension_name": "Deal Age Band"
+          }
+        },
+        "y_axis": {
+          "min": 0,
+          "series": [
+            {
+              "color": [
+                "#2563EB"
+              ],
+              "measure": {
+                "aggregation": "count_distinct",
+                "column_name": "deal_id",
+                "data_type": "Integer",
+                "measure_name": "Active Deals"
+              },
+              "type": "bar"
+            }
+          ],
+          "stack": false
+        }
+      },
+      "description": "Calendar-day age bands; Unknown contains invalid/missing creation dates.",
+      "folder": null,
+      "info": "Calendar-day age bands; Unknown contains invalid/missing creation dates.",
+      "name": "yob-sales-ageing-deal-age-count",
+      "query": "yob-sales-ageing-q-deals",
+      "sort_order": 4,
+      "title": "Active Deals by Deal Age",
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-deal-age-value": {
+      "chart_type": "Bar",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "is_active",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_formats": {
+          "Active Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Band Order": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Expected Value": {
+            "decimals": 1,
+            "prefix": "₹",
+            "shorten": true
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Band Order",
+              "type": "column"
+            },
+            "direction": "asc"
+          }
+        ],
+        "tooltip": {
+          "measures": [
+            {
+              "aggregation": "min",
+              "column_name": "age_rank",
+              "data_type": "Integer",
+              "measure_name": "Band Order"
+            },
+            {
+              "aggregation": "count_distinct",
+              "column_name": "deal_id",
+              "data_type": "Integer",
+              "measure_name": "Active Deals"
+            }
+          ]
+        },
+        "x_axis": {
+          "dimension": {
+            "column_name": "age_band",
+            "data_type": "String",
+            "dimension_name": "Deal Age Band"
+          }
+        },
+        "y_axis": {
+          "min": 0,
+          "series": [
+            {
+              "color": [
+                "#7C3AED"
+              ],
+              "measure": {
+                "aggregation": "sum",
+                "column_name": "expected_value",
+                "data_type": "Decimal",
+                "format": "currency",
+                "measure_name": "Expected Value"
+              },
+              "type": "bar"
+            }
+          ],
+          "stack": false
+        }
+      },
+      "description": "Positive INR expected value in each creation-age band.",
+      "folder": null,
+      "info": "Positive INR expected value in each creation-age band.",
+      "name": "yob-sales-ageing-deal-age-value",
+      "query": "yob-sales-ageing-q-deals",
+      "sort_order": 5,
+      "title": "Active Expected Value by Deal Age",
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-history-exceptions": {
+      "chart_type": "Table",
+      "config": {
+        "column_widths": {
+          "Deal": 140,
+          "History ID": 150,
+          "Issue": 300,
+          "Organization": 200,
+          "Salesperson": 165
+        },
+        "columns": [],
+        "conditional_formatting": {
+          "columns": [],
+          "formats": [
+            {
+              "color": "amber",
+              "column": {
+                "column_name": "Issue",
+                "type": "column"
+              },
+              "mode": "text_rules",
+              "operator": "is_not_empty",
+              "value": ""
+            }
+          ]
+        },
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "invalid_completed",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 500,
+        "number_formats": {
+          "Recorded Seconds": {
+            "decimals": 1,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Exited At",
+              "type": "column"
+            },
+            "direction": "desc"
+          },
+          {
+            "column": {
+              "column_name": "History ID",
+              "type": "column"
+            },
+            "direction": "asc"
+          }
+        ],
+        "rows": [
+          {
+            "column_name": "history_id",
+            "data_type": "String",
+            "dimension_name": "History ID"
+          },
+          {
+            "column_name": "parent",
+            "data_type": "String",
+            "dimension_name": "Deal"
+          },
+          {
+            "column_name": "organization",
+            "data_type": "String",
+            "dimension_name": "Organization"
+          },
+          {
+            "column_name": "person_display_label",
+            "data_type": "String",
+            "dimension_name": "Salesperson"
+          },
+          {
+            "column_name": "history_stage",
+            "data_type": "String",
+            "dimension_name": "Completed Stage"
+          },
+          {
+            "column_name": "from_date",
+            "data_type": "Datetime",
+            "dimension_name": "Entered At"
+          },
+          {
+            "column_name": "to_date",
+            "data_type": "Datetime",
+            "dimension_name": "Exited At"
+          },
+          {
+            "column_name": "history_issue",
+            "data_type": "String",
+            "dimension_name": "Issue"
+          }
+        ],
+        "show_column_totals": false,
+        "show_row_totals": false,
+        "sticky_columns": [
+          "History ID"
+        ],
+        "text_wrap": {
+          "Issue": true,
+          "Organization": true
+        },
+        "values": [
+          {
+            "aggregation": "max",
+            "column_name": "duration",
+            "data_type": "Decimal",
+            "measure_name": "Recorded Seconds"
+          }
+        ]
+      },
+      "description": "Invalid or suspicious completed intervals are excluded from duration averages, not repaired automatically.",
+      "folder": null,
+      "info": "Invalid or suspicious completed intervals are excluded from duration averages, not repaired automatically.",
+      "name": "yob-sales-ageing-history-exceptions",
+      "query": "yob-sales-ageing-q-stage",
+      "sort_order": 20,
+      "title": "Excluded Completed History - All Dates",
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-history-metrics": {
+      "chart_type": "Number",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "valid_completed",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_column_options": [
+          {
+            "info": "Valid completed intervals, not unique stage visits by deal."
+          },
+          {
+            "info": "Native stored duration seconds divided by 86400; valid intervals only."
+          },
+          {
+            "info": "Maximum valid completed interval duration."
+          },
+          {
+            "info": "Distinct deals represented by selected valid intervals."
+          }
+        ],
+        "number_columns": [
+          {
+            "aggregation": "count_distinct",
+            "column_name": "history_id",
+            "data_type": "Integer",
+            "id": "Completed Intervals",
+            "measure_name": "Completed Intervals"
+          },
+          {
+            "aggregation": "avg",
+            "column_name": "duration_days",
+            "data_type": "Decimal",
+            "id": "Average Duration (days)",
+            "measure_name": "Average Duration (days)"
+          },
+          {
+            "aggregation": "max",
+            "column_name": "duration_days",
+            "data_type": "Decimal",
+            "id": "Maximum Duration (days)",
+            "measure_name": "Maximum Duration (days)"
+          },
+          {
+            "aggregation": "count_distinct",
+            "column_name": "parent",
+            "data_type": "Integer",
+            "id": "Distinct Deals Represented",
+            "measure_name": "Distinct Deals Represented"
+          }
+        ],
+        "number_formats": {
+          "Average Duration (days)": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Completed Intervals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Distinct Deals Represented": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Maximum Duration (days)": {
+            "decimals": 1,
+            "shorten": false
+          }
+        },
+        "order_by": [],
+        "sparkline": false
+      },
+      "description": "All readable deals, including closed and reopened; only valid completed intervals in exit-period selection.",
+      "folder": null,
+      "info": "All readable deals, including closed and reopened; only valid completed intervals in exit-period selection.",
+      "name": "yob-sales-ageing-history-metrics",
+      "query": "yob-sales-ageing-q-stage",
+      "sort_order": 15,
+      "title": "Completed Stage Intervals",
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-history-quality": {
+      "chart_type": "Number",
+      "config": {
+        "filters": {
+          "filters": [],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_column_options": [
+          {
+            "info": "All invalid completed intervals, including possible synthetic first intervals."
+          },
+          {
+            "info": "Subset: initial ~60-second interval starts >120 seconds after deal creation."
+          }
+        ],
+        "number_columns": [
+          {
+            "data_type": "Integer",
+            "expression": {
+              "expression": "coalesce(sum(invalid_completed), 0)",
+              "type": "expression"
+            },
+            "id": "Invalid Completed Intervals",
+            "measure_name": "Invalid Completed Intervals"
+          },
+          {
+            "data_type": "Integer",
+            "expression": {
+              "expression": "coalesce(sum(suspected_initial_fallback), 0)",
+              "type": "expression"
+            },
+            "id": "Possible Initial Fallbacks",
+            "measure_name": "Possible Initial Fallbacks"
+          }
+        ],
+        "number_formats": {
+          "Invalid Completed Intervals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Possible Initial Fallbacks": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [],
+        "sparkline": false
+      },
+      "description": "History defects across all exit dates, unaffected by period; possible fallback is a conservative heuristic.",
+      "folder": null,
+      "info": "History defects across all exit dates, unaffected by period; possible fallback is a conservative heuristic.",
+      "name": "yob-sales-ageing-history-quality",
+      "query": "yob-sales-ageing-q-stage",
+      "sort_order": 19,
+      "title": "Excluded History - All Exit Dates",
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-hold-details": {
+      "chart_type": "Table",
+      "config": {
+        "column_widths": {
+          "Deal": 140,
+          "Next Action": 280,
+          "Organization": 230,
+          "Review Status": 155,
+          "Salesperson": 170
+        },
+        "columns": [],
+        "conditional_formatting": {
+          "columns": [],
+          "formats": [
+            {
+              "color": "amber",
+              "column": {
+                "column_name": "Review Status",
+                "type": "column"
+              },
+              "mode": "text_rules",
+              "operator": "equals_text",
+              "value": "No review date"
+            },
+            {
+              "color": "amber",
+              "column": {
+                "column_name": "Review Due Flag",
+                "type": "column"
+              },
+              "mode": "cell_rules",
+              "operator": ">",
+              "value": 0
+            }
+          ]
+        },
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "is_on_hold",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 500,
+        "number_formats": {
+          "Expected Value": {
+            "decimals": 0,
+            "prefix": "₹",
+            "shorten": false
+          },
+          "Review Due Flag": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Review Due Flag",
+              "type": "column"
+            },
+            "direction": "desc"
+          },
+          {
+            "column": {
+              "column_name": "Hold Until",
+              "type": "column"
+            },
+            "direction": "asc"
+          },
+          {
+            "column": {
+              "column_name": "Expected Value",
+              "type": "column"
+            },
+            "direction": "desc"
+          }
+        ],
+        "rows": [
+          {
+            "column_name": "deal_id",
+            "data_type": "String",
+            "dimension_name": "Deal"
+          },
+          {
+            "column_name": "organization",
+            "data_type": "String",
+            "dimension_name": "Organization"
+          },
+          {
+            "column_name": "person_display_label",
+            "data_type": "String",
+            "dimension_name": "Salesperson"
+          },
+          {
+            "column_name": "custom_hold_until",
+            "data_type": "Date",
+            "dimension_name": "Hold Until"
+          },
+          {
+            "column_name": "hold_review",
+            "data_type": "String",
+            "dimension_name": "Review Status"
+          },
+          {
+            "column_name": "stage_age_label",
+            "data_type": "String",
+            "dimension_name": "Stage Age"
+          },
+          {
+            "column_name": "next_step",
+            "data_type": "String",
+            "dimension_name": "Next Action"
+          }
+        ],
+        "show_column_totals": false,
+        "show_row_totals": false,
+        "sticky_columns": [
+          "Deal"
+        ],
+        "text_wrap": {
+          "Next Action": true,
+          "Organization": true
+        },
+        "values": [
+          {
+            "aggregation": "max",
+            "column_name": "expected_value",
+            "data_type": "Decimal",
+            "format": "currency",
+            "measure_name": "Expected Value"
+          },
+          {
+            "aggregation": "max",
+            "column_name": "hold_due",
+            "data_type": "Integer",
+            "measure_name": "Review Due Flag"
+          }
+        ]
+      },
+      "description": "Review due or missing dates require follow-up, not automatic status changes.",
+      "folder": null,
+      "info": "Review due or missing dates require follow-up, not automatic status changes.",
+      "name": "yob-sales-ageing-hold-details",
+      "query": "yob-sales-ageing-q-deals",
+      "sort_order": 12,
+      "title": "On Hold Review Queue",
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-hold-metrics": {
+      "chart_type": "Number",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "is_on_hold",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_column_options": [
+          {
+            "info": "Current On Hold status type."
+          },
+          {
+            "info": "Positive INR expected value on hold."
+          },
+          {
+            "info": "Hold Until is today or earlier. Review; not automatically stalled."
+          },
+          {
+            "info": "On Hold deals without a review date."
+          }
+        ],
+        "number_columns": [
+          {
+            "aggregation": "count_distinct",
+            "column_name": "deal_id",
+            "data_type": "Integer",
+            "id": "On Hold Deals",
+            "measure_name": "On Hold Deals"
+          },
+          {
+            "data_type": "Decimal",
+            "expression": {
+              "expression": "if_else(count(deal_id) == 0, 0, sum(expected_value))",
+              "type": "expression"
+            },
+            "format": "currency",
+            "id": "On Hold Expected Value",
+            "measure_name": "On Hold Expected Value"
+          },
+          {
+            "data_type": "Integer",
+            "expression": {
+              "expression": "coalesce(sum(hold_due), 0)",
+              "type": "expression"
+            },
+            "id": "Hold Review Due",
+            "measure_name": "Hold Review Due"
+          },
+          {
+            "data_type": "Integer",
+            "expression": {
+              "expression": "coalesce(sum(hold_date_missing), 0)",
+              "type": "expression"
+            },
+            "id": "Missing Hold Date",
+            "measure_name": "Missing Hold Date"
+          }
+        ],
+        "number_formats": {
+          "Hold Review Due": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Missing Hold Date": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "On Hold Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "On Hold Expected Value": {
+            "decimals": 1,
+            "prefix": "₹",
+            "shorten": true
+          }
+        },
+        "order_by": [],
+        "sparkline": false
+      },
+      "description": "On Hold deals are separate and do not contribute to active stalled/inactive counts.",
+      "folder": null,
+      "info": "On Hold deals are separate and do not contribute to active stalled/inactive counts.",
+      "name": "yob-sales-ageing-hold-metrics",
+      "query": "yob-sales-ageing-q-deals",
+      "sort_order": 11,
+      "title": "On Hold - Separate from Active",
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-owner-summary": {
+      "chart_type": "Table",
+      "config": {
+        "column_widths": {
+          "Owner ID": 220,
+          "Salesperson": 180
+        },
+        "columns": [],
+        "conditional_formatting": {
+          "columns": [],
+          "formats": [
+            {
+              "color": "amber",
+              "column": {
+                "column_name": "Stalled Deals",
+                "type": "column"
+              },
+              "mode": "cell_rules",
+              "operator": ">",
+              "value": 0
+            },
+            {
+              "color": "red",
+              "column": {
+                "column_name": "Inactive Deals",
+                "type": "column"
+              },
+              "mode": "cell_rules",
+              "operator": ">",
+              "value": 0
+            },
+            {
+              "color": "amber",
+              "column": {
+                "column_name": "Unknown Stage Ages",
+                "type": "column"
+              },
+              "mode": "cell_rules",
+              "operator": ">",
+              "value": 0
+            }
+          ]
+        },
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "is_active",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 200,
+        "number_formats": {
+          "Active Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Expected Value": {
+            "decimals": 0,
+            "prefix": "₹",
+            "shorten": false
+          },
+          "Inactive Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Inactive Value": {
+            "decimals": 0,
+            "prefix": "₹",
+            "shorten": false
+          },
+          "No Recorded Contact": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Stalled Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Stalled Value": {
+            "decimals": 0,
+            "prefix": "₹",
+            "shorten": false
+          },
+          "Unknown Stage Ages": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Stalled Deals",
+              "type": "column"
+            },
+            "direction": "desc"
+          },
+          {
+            "column": {
+              "column_name": "Expected Value",
+              "type": "column"
+            },
+            "direction": "desc"
+          }
+        ],
+        "rows": [
+          {
+            "column_name": "person_display_label",
+            "data_type": "String",
+            "dimension_name": "Salesperson"
+          },
+          {
+            "column_name": "deal_owner",
+            "data_type": "String",
+            "dimension_name": "Owner ID"
+          }
+        ],
+        "show_column_totals": false,
+        "show_row_totals": false,
+        "sticky_columns": [
+          "Salesperson"
+        ],
+        "text_wrap": {
+          "Salesperson": true
+        },
+        "values": [
+          {
+            "aggregation": "count_distinct",
+            "column_name": "deal_id",
+            "data_type": "Integer",
+            "measure_name": "Active Deals"
+          },
+          {
+            "aggregation": "sum",
+            "column_name": "expected_value",
+            "data_type": "Decimal",
+            "format": "currency",
+            "measure_name": "Expected Value"
+          },
+          {
+            "data_type": "Integer",
+            "expression": {
+              "expression": "coalesce(sum(is_stalled), 0)",
+              "type": "expression"
+            },
+            "measure_name": "Stalled Deals"
+          },
+          {
+            "aggregation": "sum",
+            "column_name": "stalled_value",
+            "data_type": "Decimal",
+            "format": "currency",
+            "measure_name": "Stalled Value"
+          },
+          {
+            "data_type": "Integer",
+            "expression": {
+              "expression": "coalesce(sum(is_inactive), 0)",
+              "type": "expression"
+            },
+            "measure_name": "Inactive Deals"
+          },
+          {
+            "aggregation": "sum",
+            "column_name": "inactive_value",
+            "data_type": "Decimal",
+            "format": "currency",
+            "measure_name": "Inactive Value"
+          },
+          {
+            "data_type": "Integer",
+            "expression": {
+              "expression": "coalesce(sum(unknown_stage_age), 0)",
+              "type": "expression"
+            },
+            "measure_name": "Unknown Stage Ages"
+          },
+          {
+            "data_type": "Integer",
+            "expression": {
+              "expression": "coalesce(sum(no_recorded_interaction), 0)",
+              "type": "expression"
+            },
+            "measure_name": "No Recorded Contact"
+          }
+        ]
+      },
+      "description": "Current owner, not history log owner. Stalled and inactive amounts overlap.",
+      "folder": null,
+      "info": "Current owner, not history log owner. Stalled and inactive amounts overlap.",
+      "name": "yob-sales-ageing-owner-summary",
+      "query": "yob-sales-ageing-q-deals",
+      "sort_order": 9,
+      "title": "Active Ageing by Salesperson",
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-stage-summary": {
+      "chart_type": "Table",
+      "config": {
+        "column_widths": {
+          "Current Stage": 190
+        },
+        "columns": [],
+        "conditional_formatting": {
+          "columns": [],
+          "formats": [
+            {
+              "color": "amber",
+              "column": {
+                "column_name": "Unknown Stage Ages",
+                "type": "column"
+              },
+              "mode": "cell_rules",
+              "operator": ">",
+              "value": 0
+            },
+            {
+              "color": "amber",
+              "column": {
+                "column_name": "Stalled Deals",
+                "type": "column"
+              },
+              "mode": "cell_rules",
+              "operator": ">",
+              "value": 0
+            },
+            {
+              "color": "red",
+              "column": {
+                "column_name": "Inactive Deals",
+                "type": "column"
+              },
+              "mode": "cell_rules",
+              "operator": ">",
+              "value": 0
+            }
+          ]
+        },
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "is_active",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_formats": {
+          "Active Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Average Deal Days": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Average Stage Days": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Expected Value": {
+            "decimals": 0,
+            "prefix": "₹",
+            "shorten": false
+          },
+          "Inactive Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Inactivity Limit Days": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Known Stage Ages": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Maximum Stage Days": {
+            "decimals": 1,
+            "shorten": false
+          },
+          "Stage Limit Days": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Stalled Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Unknown Stage Ages": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Stalled Deals",
+              "type": "column"
+            },
+            "direction": "desc"
+          },
+          {
+            "column": {
+              "column_name": "Current Stage",
+              "type": "column"
+            },
+            "direction": "asc"
+          }
+        ],
+        "rows": [
+          {
+            "column_name": "status",
+            "data_type": "String",
+            "dimension_name": "Current Stage"
+          }
+        ],
+        "show_column_totals": false,
+        "show_row_totals": false,
+        "sticky_columns": [
+          "Current Stage"
+        ],
+        "text_wrap": {
+          "Current Stage": true
+        },
+        "values": [
+          {
+            "aggregation": "count_distinct",
+            "column_name": "deal_id",
+            "data_type": "Integer",
+            "measure_name": "Active Deals"
+          },
+          {
+            "aggregation": "sum",
+            "column_name": "expected_value",
+            "data_type": "Decimal",
+            "format": "currency",
+            "measure_name": "Expected Value"
+          },
+          {
+            "aggregation": "avg",
+            "column_name": "deal_days",
+            "data_type": "Decimal",
+            "measure_name": "Average Deal Days"
+          },
+          {
+            "aggregation": "avg",
+            "column_name": "stage_days",
+            "data_type": "Decimal",
+            "measure_name": "Average Stage Days"
+          },
+          {
+            "aggregation": "max",
+            "column_name": "stage_days",
+            "data_type": "Decimal",
+            "measure_name": "Maximum Stage Days"
+          },
+          {
+            "aggregation": "count",
+            "column_name": "stage_days",
+            "data_type": "Integer",
+            "measure_name": "Known Stage Ages"
+          },
+          {
+            "data_type": "Integer",
+            "expression": {
+              "expression": "coalesce(sum(unknown_stage_age), 0)",
+              "type": "expression"
+            },
+            "measure_name": "Unknown Stage Ages"
+          },
+          {
+            "aggregation": "max",
+            "column_name": "max_stage_days",
+            "data_type": "Integer",
+            "measure_name": "Stage Limit Days"
+          },
+          {
+            "aggregation": "max",
+            "column_name": "max_inactive_days",
+            "data_type": "Integer",
+            "measure_name": "Inactivity Limit Days"
+          },
+          {
+            "data_type": "Integer",
+            "expression": {
+              "expression": "coalesce(sum(is_stalled), 0)",
+              "type": "expression"
+            },
+            "measure_name": "Stalled Deals"
+          },
+          {
+            "data_type": "Integer",
+            "expression": {
+              "expression": "coalesce(sum(is_inactive), 0)",
+              "type": "expression"
+            },
+            "measure_name": "Inactive Deals"
+          }
+        ]
+      },
+      "description": "Per-stage active counts, known-age statistics, unknown-age coverage and effective limits.",
+      "folder": null,
+      "info": "Per-stage active counts, known-age statistics, unknown-age coverage and effective limits.",
+      "name": "yob-sales-ageing-stage-summary",
+      "query": "yob-sales-ageing-q-deals",
+      "sort_order": 8,
+      "title": "Active Ageing by Current Stage",
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-thresholds-by-stage": {
+      "chart_type": "Row",
+      "config": {
+        "filters": {
+          "filters": [
+            {
+              "column": {
+                "column_name": "is_active",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And"
+        },
+        "limit": 100,
+        "number_formats": {
+          "Active Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Inactive Deals": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Stage Order": {
+            "decimals": 0,
+            "shorten": false
+          },
+          "Stalled Deals": {
+            "decimals": 0,
+            "shorten": false
+          }
+        },
+        "order_by": [
+          {
+            "column": {
+              "column_name": "Stage Order",
+              "type": "column"
+            },
+            "direction": "asc"
+          }
+        ],
+        "tooltip": {
+          "measures": [
+            {
+              "aggregation": "min",
+              "column_name": "stage_position",
+              "data_type": "Integer",
+              "measure_name": "Stage Order"
+            },
+            {
+              "aggregation": "count_distinct",
+              "column_name": "deal_id",
+              "data_type": "Integer",
+              "measure_name": "Active Deals"
+            }
+          ]
+        },
+        "x_axis": {
+          "dimension": {
+            "column_name": "status",
+            "data_type": "String",
+            "dimension_name": "Current Stage"
+          }
+        },
+        "y_axis": {
+          "min": 0,
+          "series": [
+            {
+              "color": [
+                "#D97706"
+              ],
+              "measure": {
+                "data_type": "Integer",
+                "expression": {
+                  "expression": "coalesce(sum(is_stalled), 0)",
+                  "type": "expression"
+                },
+                "measure_name": "Stalled Deals"
+              },
+              "type": "bar"
+            },
+            {
+              "color": [
+                "#DC2626"
+              ],
+              "measure": {
+                "data_type": "Integer",
+                "expression": {
+                  "expression": "coalesce(sum(is_inactive), 0)",
+                  "type": "expression"
+                },
+                "measure_name": "Inactive Deals"
+              },
+              "type": "bar"
+            }
+          ],
+          "stack": false
+        }
+      },
+      "description": "Flags may overlap within a stage. Positive thresholds are stage-specific; defaults are 14 and 7 days.",
+      "folder": null,
+      "info": "Flags may overlap within a stage. Positive thresholds are stage-specific; defaults are 14 and 7 days.",
+      "name": "yob-sales-ageing-thresholds-by-stage",
+      "query": "yob-sales-ageing-q-deals",
+      "sort_order": 7,
+      "title": "Stalled and Inactive Deals by Stage",
+      "workbook": "yob-sales-ageing"
+    }
+  },
+  "creation": "2026-12-11 18:17:57.080591",
+  "dashboards": {
+    "yob-sales-ageing-sales-ageing": {
+      "items": [
+        {
+          "filter_name": "Salesperson",
+          "filter_type": "String",
+          "layout": {
+            "h": 2,
+            "i": "filter-salesperson",
+            "w": 7,
+            "x": 0,
+            "y": 0
+          },
+          "layouts": {
+            "sm": {
+              "h": 2,
+              "w": 20,
+              "x": 0,
+              "y": 0
+            }
+          },
+          "links": {
+            "yob-sales-ageing-action-queue": "`yob-sales-ageing-q-deals`.`person_display_label`",
+            "yob-sales-ageing-active-overview": "`yob-sales-ageing-q-deals`.`person_display_label`",
+            "yob-sales-ageing-attention-metrics": "`yob-sales-ageing-q-deals`.`person_display_label`",
+            "yob-sales-ageing-completed-duration-summary": "`yob-sales-ageing-q-stage`.`person_display_label`",
+            "yob-sales-ageing-completed-stage-duration": "`yob-sales-ageing-q-stage`.`person_display_label`",
+            "yob-sales-ageing-completed-stage-visits": "`yob-sales-ageing-q-stage`.`person_display_label`",
+            "yob-sales-ageing-coverage": "`yob-sales-ageing-q-deals`.`person_display_label`",
+            "yob-sales-ageing-current-exceptions": "`yob-sales-ageing-q-deals`.`person_display_label`",
+            "yob-sales-ageing-current-quality": "`yob-sales-ageing-q-deals`.`person_display_label`",
+            "yob-sales-ageing-current-stage-days": "`yob-sales-ageing-q-deals`.`person_display_label`",
+            "yob-sales-ageing-deal-age-count": "`yob-sales-ageing-q-deals`.`person_display_label`",
+            "yob-sales-ageing-deal-age-value": "`yob-sales-ageing-q-deals`.`person_display_label`",
+            "yob-sales-ageing-history-exceptions": "`yob-sales-ageing-q-stage`.`person_display_label`",
+            "yob-sales-ageing-history-metrics": "`yob-sales-ageing-q-stage`.`person_display_label`",
+            "yob-sales-ageing-history-quality": "`yob-sales-ageing-q-stage`.`person_display_label`",
+            "yob-sales-ageing-hold-details": "`yob-sales-ageing-q-deals`.`person_display_label`",
+            "yob-sales-ageing-hold-metrics": "`yob-sales-ageing-q-deals`.`person_display_label`",
+            "yob-sales-ageing-owner-summary": "`yob-sales-ageing-q-deals`.`person_display_label`",
+            "yob-sales-ageing-stage-summary": "`yob-sales-ageing-q-deals`.`person_display_label`",
+            "yob-sales-ageing-thresholds-by-stage": "`yob-sales-ageing-q-deals`.`person_display_label`"
+          },
+          "type": "filter"
+        },
+        {
+          "filter_name": "Current Stage",
+          "filter_type": "String",
+          "layout": {
+            "h": 2,
+            "i": "filter-current-stage",
+            "w": 7,
+            "x": 7,
+            "y": 0
+          },
+          "layouts": {
+            "sm": {
+              "h": 2,
+              "w": 20,
+              "x": 0,
+              "y": 2
+            }
+          },
+          "links": {
+            "yob-sales-ageing-action-queue": "`yob-sales-ageing-q-deals`.`status`",
+            "yob-sales-ageing-active-overview": "`yob-sales-ageing-q-deals`.`status`",
+            "yob-sales-ageing-attention-metrics": "`yob-sales-ageing-q-deals`.`status`",
+            "yob-sales-ageing-coverage": "`yob-sales-ageing-q-deals`.`status`",
+            "yob-sales-ageing-current-exceptions": "`yob-sales-ageing-q-deals`.`status`",
+            "yob-sales-ageing-current-quality": "`yob-sales-ageing-q-deals`.`status`",
+            "yob-sales-ageing-current-stage-days": "`yob-sales-ageing-q-deals`.`status`",
+            "yob-sales-ageing-deal-age-count": "`yob-sales-ageing-q-deals`.`status`",
+            "yob-sales-ageing-deal-age-value": "`yob-sales-ageing-q-deals`.`status`",
+            "yob-sales-ageing-hold-details": "`yob-sales-ageing-q-deals`.`status`",
+            "yob-sales-ageing-hold-metrics": "`yob-sales-ageing-q-deals`.`status`",
+            "yob-sales-ageing-owner-summary": "`yob-sales-ageing-q-deals`.`status`",
+            "yob-sales-ageing-stage-summary": "`yob-sales-ageing-q-deals`.`status`",
+            "yob-sales-ageing-thresholds-by-stage": "`yob-sales-ageing-q-deals`.`status`"
+          },
+          "type": "filter"
+        },
+        {
+          "filter_name": "Deal Age Band",
+          "filter_type": "String",
+          "layout": {
+            "h": 2,
+            "i": "filter-age-band",
+            "w": 6,
+            "x": 14,
+            "y": 0
+          },
+          "layouts": {
+            "sm": {
+              "h": 2,
+              "w": 20,
+              "x": 0,
+              "y": 4
+            }
+          },
+          "links": {
+            "yob-sales-ageing-action-queue": "`yob-sales-ageing-q-deals`.`age_band`",
+            "yob-sales-ageing-active-overview": "`yob-sales-ageing-q-deals`.`age_band`",
+            "yob-sales-ageing-attention-metrics": "`yob-sales-ageing-q-deals`.`age_band`",
+            "yob-sales-ageing-coverage": "`yob-sales-ageing-q-deals`.`age_band`",
+            "yob-sales-ageing-current-exceptions": "`yob-sales-ageing-q-deals`.`age_band`",
+            "yob-sales-ageing-current-quality": "`yob-sales-ageing-q-deals`.`age_band`",
+            "yob-sales-ageing-current-stage-days": "`yob-sales-ageing-q-deals`.`age_band`",
+            "yob-sales-ageing-deal-age-count": "`yob-sales-ageing-q-deals`.`age_band`",
+            "yob-sales-ageing-deal-age-value": "`yob-sales-ageing-q-deals`.`age_band`",
+            "yob-sales-ageing-hold-details": "`yob-sales-ageing-q-deals`.`age_band`",
+            "yob-sales-ageing-hold-metrics": "`yob-sales-ageing-q-deals`.`age_band`",
+            "yob-sales-ageing-owner-summary": "`yob-sales-ageing-q-deals`.`age_band`",
+            "yob-sales-ageing-stage-summary": "`yob-sales-ageing-q-deals`.`age_band`",
+            "yob-sales-ageing-thresholds-by-stage": "`yob-sales-ageing-q-deals`.`age_band`"
+          },
+          "type": "filter"
+        },
+        {
+          "layout": {
+            "h": 3,
+            "i": "section-active",
+            "w": 20,
+            "x": 0,
+            "y": 2
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 20,
+              "x": 0,
+              "y": 6
+            }
+          },
+          "text": "<h3>Current active sales ageing</h3><p>Open and Ongoing only. Age is in calendar days; unknown dates stay unknown. Positive INR estimates only in value totals.</p>",
+          "type": "text"
+        },
+        {
+          "chart": "yob-sales-ageing-active-overview",
+          "layout": {
+            "h": 4,
+            "i": "reading-active-overview-active-deals",
+            "w": 5,
+            "x": 0,
+            "y": 5
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 0,
+              "y": 10
+            }
+          },
+          "reading": "Active Deals",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-active-overview",
+          "layout": {
+            "h": 4,
+            "i": "reading-active-overview-active-expected-value",
+            "w": 5,
+            "x": 5,
+            "y": 5
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 10,
+              "y": 10
+            }
+          },
+          "reading": "Active Expected Value",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-active-overview",
+          "layout": {
+            "h": 4,
+            "i": "reading-active-overview-average-deal-age-days",
+            "w": 5,
+            "x": 10,
+            "y": 5
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 0,
+              "y": 14
+            }
+          },
+          "reading": "Average Deal Age (days)",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-active-overview",
+          "layout": {
+            "h": 4,
+            "i": "reading-active-overview-average-stage-age-days",
+            "w": 5,
+            "x": 15,
+            "y": 5
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 10,
+              "y": 14
+            }
+          },
+          "reading": "Average Stage Age (days)",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-attention-metrics",
+          "layout": {
+            "h": 4,
+            "i": "reading-attention-metrics-stalled-deals",
+            "w": 5,
+            "x": 0,
+            "y": 9
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 0,
+              "y": 18
+            }
+          },
+          "reading": "Stalled Deals",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-attention-metrics",
+          "layout": {
+            "h": 4,
+            "i": "reading-attention-metrics-stalled-expected-value",
+            "w": 5,
+            "x": 5,
+            "y": 9
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 10,
+              "y": 18
+            }
+          },
+          "reading": "Stalled Expected Value",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-attention-metrics",
+          "layout": {
+            "h": 4,
+            "i": "reading-attention-metrics-inactive-deals",
+            "w": 5,
+            "x": 10,
+            "y": 9
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 0,
+              "y": 22
+            }
+          },
+          "reading": "Inactive Deals",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-attention-metrics",
+          "layout": {
+            "h": 4,
+            "i": "reading-attention-metrics-inactive-expected-value",
+            "w": 5,
+            "x": 15,
+            "y": 9
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 10,
+              "y": 22
+            }
+          },
+          "reading": "Inactive Expected Value",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-deal-age-count",
+          "layout": {
+            "h": 16,
+            "i": "chart-deal-age-count",
+            "w": 10,
+            "x": 0,
+            "y": 13
+          },
+          "layouts": {
+            "sm": {
+              "h": 16,
+              "w": 20,
+              "x": 0,
+              "y": 26
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-deal-age-value",
+          "layout": {
+            "h": 16,
+            "i": "chart-deal-age-value",
+            "w": 10,
+            "x": 10,
+            "y": 13
+          },
+          "layouts": {
+            "sm": {
+              "h": 16,
+              "w": 20,
+              "x": 0,
+              "y": 42
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-current-stage-days",
+          "layout": {
+            "h": 16,
+            "i": "chart-current-stage-days",
+            "w": 10,
+            "x": 0,
+            "y": 29
+          },
+          "layouts": {
+            "sm": {
+              "h": 16,
+              "w": 20,
+              "x": 0,
+              "y": 58
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-thresholds-by-stage",
+          "layout": {
+            "h": 16,
+            "i": "chart-thresholds-by-stage",
+            "w": 10,
+            "x": 10,
+            "y": 29
+          },
+          "layouts": {
+            "sm": {
+              "h": 16,
+              "w": 20,
+              "x": 0,
+              "y": 74
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-stage-summary",
+          "layout": {
+            "h": 19,
+            "i": "chart-stage-summary",
+            "w": 20,
+            "x": 0,
+            "y": 45
+          },
+          "layouts": {
+            "sm": {
+              "h": 19,
+              "w": 20,
+              "x": 0,
+              "y": 90
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-owner-summary",
+          "layout": {
+            "h": 19,
+            "i": "chart-owner-summary",
+            "w": 20,
+            "x": 0,
+            "y": 64
+          },
+          "layouts": {
+            "sm": {
+              "h": 19,
+              "w": 20,
+              "x": 0,
+              "y": 109
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "layout": {
+            "h": 3,
+            "i": "section-queue",
+            "w": 20,
+            "x": 0,
+            "y": 83
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 20,
+              "x": 0,
+              "y": 128
+            }
+          },
+          "text": "<h3>Ageing action list</h3><p>Current active and held deals. Stalled first, then value. The scope filter below affects this table only.</p>",
+          "type": "text"
+        },
+        {
+          "filter_name": "Action List Scope",
+          "filter_type": "String",
+          "layout": {
+            "h": 2,
+            "i": "filter-detail-scope",
+            "w": 10,
+            "x": 0,
+            "y": 86
+          },
+          "layouts": {
+            "sm": {
+              "h": 2,
+              "w": 20,
+              "x": 0,
+              "y": 132
+            }
+          },
+          "links": {
+            "yob-sales-ageing-action-queue": "`yob-sales-ageing-q-deals`.`current_scope`"
+          },
+          "type": "filter"
+        },
+        {
+          "chart": "yob-sales-ageing-action-queue",
+          "layout": {
+            "h": 24,
+            "i": "chart-action-queue",
+            "w": 20,
+            "x": 0,
+            "y": 88
+          },
+          "layouts": {
+            "sm": {
+              "h": 24,
+              "w": 20,
+              "x": 0,
+              "y": 134
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "layout": {
+            "h": 3,
+            "i": "section-hold",
+            "w": 20,
+            "x": 0,
+            "y": 112
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 20,
+              "x": 0,
+              "y": 158
+            }
+          },
+          "text": "<h3>On Hold - review separately</h3><p>On Hold is not active; review dates today or earlier need attention. No automatic status changes.</p>",
+          "type": "text"
+        },
+        {
+          "chart": "yob-sales-ageing-hold-metrics",
+          "layout": {
+            "h": 4,
+            "i": "reading-hold-metrics-on-hold-deals",
+            "w": 5,
+            "x": 0,
+            "y": 115
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 0,
+              "y": 162
+            }
+          },
+          "reading": "On Hold Deals",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-hold-metrics",
+          "layout": {
+            "h": 4,
+            "i": "reading-hold-metrics-on-hold-expected-value",
+            "w": 5,
+            "x": 5,
+            "y": 115
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 10,
+              "y": 162
+            }
+          },
+          "reading": "On Hold Expected Value",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-hold-metrics",
+          "layout": {
+            "h": 4,
+            "i": "reading-hold-metrics-hold-review-due",
+            "w": 5,
+            "x": 10,
+            "y": 115
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 0,
+              "y": 166
+            }
+          },
+          "reading": "Hold Review Due",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-hold-metrics",
+          "layout": {
+            "h": 4,
+            "i": "reading-hold-metrics-missing-hold-date",
+            "w": 5,
+            "x": 15,
+            "y": 115
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 10,
+              "y": 166
+            }
+          },
+          "reading": "Missing Hold Date",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-hold-details",
+          "layout": {
+            "h": 19,
+            "i": "chart-hold-details",
+            "w": 20,
+            "x": 0,
+            "y": 119
+          },
+          "layouts": {
+            "sm": {
+              "h": 19,
+              "w": 20,
+              "x": 0,
+              "y": 170
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "layout": {
+            "h": 3,
+            "i": "section-quality",
+            "w": 20,
+            "x": 0,
+            "y": 138
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 20,
+              "x": 0,
+              "y": 189
+            }
+          },
+          "text": "<h3>Current ageing data quality</h3><p>Unknown or invalid values are never used as known ages. Missing contact uses a separately labelled creation-age fallback.</p>",
+          "type": "text"
+        },
+        {
+          "chart": "yob-sales-ageing-coverage",
+          "layout": {
+            "h": 4,
+            "i": "reading-coverage-unknown-stage-age",
+            "w": 5,
+            "x": 0,
+            "y": 141
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 0,
+              "y": 193
+            }
+          },
+          "reading": "Unknown Stage Age",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-coverage",
+          "layout": {
+            "h": 4,
+            "i": "reading-coverage-no-recorded-contact",
+            "w": 5,
+            "x": 5,
+            "y": 141
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 10,
+              "y": 193
+            }
+          },
+          "reading": "No Recorded Contact",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-coverage",
+          "layout": {
+            "h": 4,
+            "i": "reading-coverage-unknown-inactivity-age",
+            "w": 5,
+            "x": 10,
+            "y": 141
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 0,
+              "y": 197
+            }
+          },
+          "reading": "Unknown Inactivity Age",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-coverage",
+          "layout": {
+            "h": 4,
+            "i": "reading-coverage-invalid-estimates",
+            "w": 5,
+            "x": 15,
+            "y": 141
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 10,
+              "y": 197
+            }
+          },
+          "reading": "Invalid Estimates",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-current-quality",
+          "layout": {
+            "h": 4,
+            "i": "reading-current-quality-deals-with-ageing-exceptions",
+            "w": 10,
+            "x": 0,
+            "y": 145
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 20,
+              "x": 0,
+              "y": 201
+            }
+          },
+          "reading": "Deals with Ageing Exceptions",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-current-exceptions",
+          "layout": {
+            "h": 19,
+            "i": "chart-current-exceptions",
+            "w": 20,
+            "x": 0,
+            "y": 149
+          },
+          "layouts": {
+            "sm": {
+              "h": 19,
+              "w": 20,
+              "x": 0,
+              "y": 205
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "layout": {
+            "h": 3,
+            "i": "section-history",
+            "w": 20,
+            "x": 0,
+            "y": 168
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 20,
+              "x": 0,
+              "y": 224
+            }
+          },
+          "text": "<h3>Completed stage duration - separate history period</h3><p>One row per completed native status interval. Includes closed and reopened deals; owner is current deal owner. No current stage/age filters apply.</p>",
+          "type": "text"
+        },
+        {
+          "default_operator": "within",
+          "filter_name": "Interval Exit Period",
+          "filter_type": "Date",
+          "icon": "calendar",
+          "layout": {
+            "h": 2,
+            "i": "filter-exit-period",
+            "w": 10,
+            "x": 0,
+            "y": 171
+          },
+          "layouts": {
+            "sm": {
+              "h": 2,
+              "w": 20,
+              "x": 0,
+              "y": 228
+            }
+          },
+          "links": {
+            "yob-sales-ageing-completed-duration-summary": "`yob-sales-ageing-q-stage`.`exit_date`",
+            "yob-sales-ageing-completed-stage-duration": "`yob-sales-ageing-q-stage`.`exit_date`",
+            "yob-sales-ageing-completed-stage-visits": "`yob-sales-ageing-q-stage`.`exit_date`",
+            "yob-sales-ageing-history-metrics": "`yob-sales-ageing-q-stage`.`exit_date`"
+          },
+          "type": "filter"
+        },
+        {
+          "filter_name": "Completed Stage",
+          "filter_type": "String",
+          "layout": {
+            "h": 2,
+            "i": "filter-history-stage",
+            "w": 10,
+            "x": 10,
+            "y": 171
+          },
+          "layouts": {
+            "sm": {
+              "h": 2,
+              "w": 20,
+              "x": 0,
+              "y": 230
+            }
+          },
+          "links": {
+            "yob-sales-ageing-completed-duration-summary": "`yob-sales-ageing-q-stage`.`history_stage`",
+            "yob-sales-ageing-completed-stage-duration": "`yob-sales-ageing-q-stage`.`history_stage`",
+            "yob-sales-ageing-completed-stage-visits": "`yob-sales-ageing-q-stage`.`history_stage`",
+            "yob-sales-ageing-history-exceptions": "`yob-sales-ageing-q-stage`.`history_stage`",
+            "yob-sales-ageing-history-metrics": "`yob-sales-ageing-q-stage`.`history_stage`",
+            "yob-sales-ageing-history-quality": "`yob-sales-ageing-q-stage`.`history_stage`"
+          },
+          "type": "filter"
+        },
+        {
+          "chart": "yob-sales-ageing-history-metrics",
+          "layout": {
+            "h": 4,
+            "i": "reading-history-metrics-completed-intervals",
+            "w": 5,
+            "x": 0,
+            "y": 173
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 0,
+              "y": 232
+            }
+          },
+          "reading": "Completed Intervals",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-history-metrics",
+          "layout": {
+            "h": 4,
+            "i": "reading-history-metrics-average-duration-days",
+            "w": 5,
+            "x": 5,
+            "y": 173
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 10,
+              "y": 232
+            }
+          },
+          "reading": "Average Duration (days)",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-history-metrics",
+          "layout": {
+            "h": 4,
+            "i": "reading-history-metrics-maximum-duration-days",
+            "w": 5,
+            "x": 10,
+            "y": 173
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 0,
+              "y": 236
+            }
+          },
+          "reading": "Maximum Duration (days)",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-history-metrics",
+          "layout": {
+            "h": 4,
+            "i": "reading-history-metrics-distinct-deals-represented",
+            "w": 5,
+            "x": 15,
+            "y": 173
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 10,
+              "y": 236
+            }
+          },
+          "reading": "Distinct Deals Represented",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-completed-stage-duration",
+          "layout": {
+            "h": 16,
+            "i": "chart-completed-stage-duration",
+            "w": 10,
+            "x": 0,
+            "y": 177
+          },
+          "layouts": {
+            "sm": {
+              "h": 16,
+              "w": 20,
+              "x": 0,
+              "y": 240
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-completed-stage-visits",
+          "layout": {
+            "h": 16,
+            "i": "chart-completed-stage-visits",
+            "w": 10,
+            "x": 10,
+            "y": 177
+          },
+          "layouts": {
+            "sm": {
+              "h": 16,
+              "w": 20,
+              "x": 0,
+              "y": 256
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-completed-duration-summary",
+          "layout": {
+            "h": 19,
+            "i": "chart-completed-duration-summary",
+            "w": 20,
+            "x": 0,
+            "y": 193
+          },
+          "layouts": {
+            "sm": {
+              "h": 19,
+              "w": 20,
+              "x": 0,
+              "y": 272
+            }
+          },
+          "type": "chart"
+        },
+        {
+          "layout": {
+            "h": 3,
+            "i": "section-history-quality",
+            "w": 20,
+            "x": 0,
+            "y": 212
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 20,
+              "x": 0,
+              "y": 291
+            }
+          },
+          "text": "<h3>Excluded history intervals - all exit dates</h3><p>Malformed completed rows and possible synthetic initial fallback intervals are excluded from averages. Exit period does not hide these exceptions.</p>",
+          "type": "text"
+        },
+        {
+          "chart": "yob-sales-ageing-history-quality",
+          "layout": {
+            "h": 4,
+            "i": "reading-history-quality-invalid-completed-intervals",
+            "w": 10,
+            "x": 0,
+            "y": 215
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 0,
+              "y": 295
+            }
+          },
+          "reading": "Invalid Completed Intervals",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-history-quality",
+          "layout": {
+            "h": 4,
+            "i": "reading-history-quality-possible-initial-fallbacks",
+            "w": 10,
+            "x": 10,
+            "y": 215
+          },
+          "layouts": {
+            "sm": {
+              "h": 4,
+              "w": 10,
+              "x": 10,
+              "y": 295
+            }
+          },
+          "reading": "Possible Initial Fallbacks",
+          "type": "chart"
+        },
+        {
+          "chart": "yob-sales-ageing-history-exceptions",
+          "layout": {
+            "h": 20,
+            "i": "chart-history-exceptions",
+            "w": 20,
+            "x": 0,
+            "y": 219
+          },
+          "layouts": {
+            "sm": {
+              "h": 20,
+              "w": 20,
+              "x": 0,
+              "y": 299
+            }
+          },
+          "type": "chart"
+        }
+      ],
+      "name": "yob-sales-ageing-sales-ageing",
+      "title": "Sales Ageing",
+      "vertical_compact_layout": 1,
+      "visible_to_roles": [
+        {
+          "role": "CRM Business Owner"
+        },
+        {
+          "role": "Sales Manager"
+        },
+        {
+          "role": "Sales User"
+        }
+      ],
+      "workbook": "yob-sales-ageing"
+    }
+  },
+  "docstatus": 0,
+  "doctype": "Insights Workbook",
+  "folders": [],
+  "idx": 0,
+  "is_standard": 1,
+  "modified": "2026-12-12 19:44:11.626094",
+  "modified_by": "Administrator",
+  "module": "YOB CRM Dashboard",
+  "name": "yob-sales-ageing",
+  "owner": "Administrator",
+  "queries": {
+    "yob-sales-ageing-current-stage": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-ageing-current-stage",
+      "operations": [
+        {
+          "table": {
+            "query_name": "yob-sales-ageing-q-stage",
+            "type": "query",
+            "workbook": "yob-sales-ageing"
+          },
+          "type": "source"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "parent",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "history_deal_id",
+              "type": "column"
+            }
+          },
+          "join_type": "left",
+          "select_columns": [
+            {
+              "column_name": "history_count",
+              "type": "column"
+            },
+            {
+              "column_name": "open_count",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "query_name": "yob-sales-ageing-history-counts",
+            "type": "query",
+            "workbook": "yob-sales-ageing"
+          },
+          "type": "join"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "is_first_row(group_by=parent, order_by=[desc(idx), desc(from_date), desc(history_id)])",
+            "type": "expression"
+          },
+          "new_name": "latest_interval",
+          "type": "mutate"
+        },
+        {
+          "filters": [
+            {
+              "column": {
+                "column_name": "latest_interval",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": 1
+            }
+          ],
+          "logical_operator": "And",
+          "type": "filter_group"
+        },
+        {
+          "data_type": "Datetime",
+          "expression": {
+            "expression": "case((open_count == 1) & (is_open_interval == 1) & (idx > 0) & (from_stage == status) & (from_type == status_type) & is_in(status_type, 'Open', 'Ongoing', 'On Hold', 'Won', 'Lost') & is_set(created_at) & is_set(from_date) & (from_date >= created_at) & (from_date <= now()) & (coalesce(to_stage, '') == '') & (coalesce(to_type, '') == ''), from_date)",
+            "type": "expression"
+          },
+          "new_name": "stage_entered_at",
+          "type": "mutate"
+        },
+        {
+          "column": {
+            "column_name": "parent",
+            "type": "column"
+          },
+          "new_name": "stage_deal_id",
+          "type": "rename"
+        },
+        {
+          "column_names": [
+            "stage_deal_id",
+            "stage_entered_at",
+            "history_count",
+            "open_count"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 6,
+      "title": "Q_STAGE - Latest Reliable Current Interval (One Deal)",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-deal-context": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-ageing-deal-context",
+      "operations": [
+        {
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabCRM Deal",
+            "type": "table"
+          },
+          "type": "source"
+        },
+        {
+          "column_names": [
+            "name",
+            "organization",
+            "creation",
+            "status",
+            "deal_owner",
+            "currency",
+            "expected_deal_value",
+            "next_step",
+            "last_inbound_at",
+            "last_outbound_at",
+            "custom_last_manual_contact_at",
+            "custom_hold_until"
+          ],
+          "type": "select"
+        },
+        {
+          "column": {
+            "column_name": "name",
+            "type": "column"
+          },
+          "new_name": "deal_id",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "creation",
+            "type": "column"
+          },
+          "new_name": "created_at",
+          "type": "rename"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "status",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "name",
+              "type": "column"
+            }
+          },
+          "join_type": "left",
+          "select_columns": [
+            {
+              "column_name": "type",
+              "type": "column"
+            },
+            {
+              "column_name": "position",
+              "type": "column"
+            },
+            {
+              "column_name": "custom_max_stage_days",
+              "type": "column"
+            },
+            {
+              "column_name": "custom_max_inactive_days",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabCRM Deal Status",
+            "type": "table"
+          },
+          "type": "join"
+        },
+        {
+          "column": {
+            "column_name": "type",
+            "type": "column"
+          },
+          "new_name": "status_type",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "position",
+            "type": "column"
+          },
+          "new_name": "stage_position",
+          "type": "rename"
+        },
+        {
+          "column_names": [
+            "deal_id",
+            "organization",
+            "created_at",
+            "status",
+            "deal_owner",
+            "currency",
+            "expected_deal_value",
+            "next_step",
+            "last_inbound_at",
+            "last_outbound_at",
+            "custom_last_manual_contact_at",
+            "custom_hold_until",
+            "status_type",
+            "stage_position",
+            "custom_max_stage_days",
+            "custom_max_inactive_days"
+          ],
+          "type": "select"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "deal_owner",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "name",
+              "type": "column"
+            }
+          },
+          "join_type": "left",
+          "select_columns": [
+            {
+              "column_name": "full_name",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabUser",
+            "type": "table"
+          },
+          "type": "join"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case(is_not_set(deal_owner) | (deal_owner == '') | is_not_set(name), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "missing_owner",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(null_if(full_name, ''), null_if(deal_owner, ''), 'Unassigned')",
+            "type": "expression"
+          },
+          "new_name": "salesperson",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(null_if(deal_owner, ''), 'Unassigned')",
+            "type": "expression"
+          },
+          "new_name": "deal_owner",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(null_if(organization, ''), 'Not recorded')",
+            "type": "expression"
+          },
+          "new_name": "organization",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(null_if(status, ''), 'Unknown')",
+            "type": "expression"
+          },
+          "new_name": "status",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(null_if(status_type, ''), 'Unknown')",
+            "type": "expression"
+          },
+          "new_name": "status_type",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "coalesce(stage_position, 9999)",
+            "type": "expression"
+          },
+          "new_name": "stage_position",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(null_if(next_step, ''), 'Not recorded')",
+            "type": "expression"
+          },
+          "new_name": "next_step",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case(is_in(status_type, 'Open', 'Ongoing'), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "is_active",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case(status_type == 'On Hold', 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "is_on_hold",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case(~is_in(status_type, 'Open', 'Ongoing', 'On Hold', 'Won', 'Lost'), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "unknown_status",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case(custom_max_stage_days > 0, custom_max_stage_days, 14)",
+            "type": "expression"
+          },
+          "new_name": "max_stage_days",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case(custom_max_inactive_days > 0, custom_max_inactive_days, 7)",
+            "type": "expression"
+          },
+          "new_name": "max_inactive_days",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Decimal",
+          "expression": {
+            "expression": "case((currency == 'INR') & (expected_deal_value > 0), expected_deal_value)",
+            "type": "expression"
+          },
+          "new_name": "expected_value",
+          "type": "mutate"
+        },
+        {
+          "column_names": [
+            "deal_id",
+            "organization",
+            "created_at",
+            "status",
+            "deal_owner",
+            "currency",
+            "expected_deal_value",
+            "next_step",
+            "last_inbound_at",
+            "last_outbound_at",
+            "custom_last_manual_contact_at",
+            "custom_hold_until",
+            "status_type",
+            "stage_position",
+            "custom_max_stage_days",
+            "custom_max_inactive_days",
+            "salesperson",
+            "missing_owner",
+            "is_active",
+            "is_on_hold",
+            "unknown_status",
+            "max_stage_days",
+            "max_inactive_days",
+            "expected_value"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 1,
+      "title": "Deal Context - Current Status, Owner and Thresholds",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-deal-view": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-ageing-deal-view",
+      "operations": [
+        {
+          "table": {
+            "query_name": "yob-sales-ageing-deal-context",
+            "type": "query",
+            "workbook": "yob-sales-ageing"
+          },
+          "type": "source"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "salesperson",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "display_name_key",
+              "type": "column"
+            }
+          },
+          "join_type": "left",
+          "select_columns": [
+            {
+              "column_name": "display_name_id_count",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "query_name": "yob-sales-ageing-owner-name-counts",
+            "type": "query",
+            "workbook": "yob-sales-ageing"
+          },
+          "type": "join"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(coalesce(display_name_id_count, 1) > 1, concat(salesperson, ' [ID: ', deal_owner, ']'), salesperson)",
+            "type": "expression"
+          },
+          "new_name": "person_display_label",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(is_active == 1, 'Active', is_on_hold == 1, 'On Hold', unknown_status == 1, 'Unknown', 'Closed')",
+            "type": "expression"
+          },
+          "new_name": "current_scope",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case(is_not_set(created_at) | (created_at > now()), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "invalid_creation",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case(invalid_creation == 0, date_diff(now().cast('date'), created_at, 'day'))",
+            "type": "expression"
+          },
+          "new_name": "deal_days",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(is_not_set(deal_days), 'Unknown', deal_days <= 7, '0-7 days', deal_days <= 15, '8-15 days', deal_days <= 30, '16-30 days', deal_days <= 60, '31-60 days', '61+ days')",
+            "type": "expression"
+          },
+          "new_name": "age_band",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case(is_not_set(deal_days), 6, deal_days <= 7, 1, deal_days <= 15, 2, deal_days <= 30, 3, deal_days <= 60, 4, 5)",
+            "type": "expression"
+          },
+          "new_name": "age_rank",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Datetime",
+          "expression": {
+            "expression": "case(is_not_set(last_inbound_at), last_outbound_at, is_not_set(last_outbound_at), last_inbound_at, last_inbound_at >= last_outbound_at, last_inbound_at, last_outbound_at)",
+            "type": "expression"
+          },
+          "new_name": "last_contact_pair",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Datetime",
+          "expression": {
+            "expression": "case(is_not_set(last_contact_pair), custom_last_manual_contact_at, is_not_set(custom_last_manual_contact_at), last_contact_pair, last_contact_pair >= custom_last_manual_contact_at, last_contact_pair, custom_last_manual_contact_at)",
+            "type": "expression"
+          },
+          "new_name": "last_interaction_at",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case(is_not_set(last_interaction_at), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "no_recorded_interaction",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case((invalid_creation == 1) | (is_set(last_interaction_at) & ((last_interaction_at > now()) | (last_interaction_at < created_at))), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "invalid_interaction",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case((invalid_interaction == 0) & (no_recorded_interaction == 1), deal_days, invalid_interaction == 0, date_diff(now().cast('date'), last_interaction_at, 'day'))",
+            "type": "expression"
+          },
+          "new_name": "inactivity_days",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(invalid_interaction == 1, 'Unknown - invalid date', no_recorded_interaction == 1, 'No recorded contact - since creation', 'Latest recorded interaction')",
+            "type": "expression"
+          },
+          "new_name": "contact_basis",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case(is_not_set(expected_value), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "invalid_estimate",
+          "type": "mutate"
+        },
+        {
+          "column_names": [
+            "deal_id",
+            "organization",
+            "created_at",
+            "status",
+            "deal_owner",
+            "currency",
+            "expected_deal_value",
+            "next_step",
+            "last_inbound_at",
+            "last_outbound_at",
+            "custom_last_manual_contact_at",
+            "custom_hold_until",
+            "status_type",
+            "stage_position",
+            "custom_max_stage_days",
+            "custom_max_inactive_days",
+            "salesperson",
+            "missing_owner",
+            "is_active",
+            "is_on_hold",
+            "unknown_status",
+            "max_stage_days",
+            "max_inactive_days",
+            "expected_value",
+            "person_display_label",
+            "current_scope",
+            "invalid_creation",
+            "deal_days",
+            "age_band",
+            "age_rank",
+            "last_contact_pair",
+            "last_interaction_at",
+            "no_recorded_interaction",
+            "invalid_interaction",
+            "inactivity_days",
+            "contact_basis",
+            "invalid_estimate"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 3,
+      "title": "Deal Context - Age and Contact (One Deal)",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-history-counts": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-ageing-history-counts",
+      "operations": [
+        {
+          "table": {
+            "query_name": "yob-sales-ageing-q-stage",
+            "type": "query",
+            "workbook": "yob-sales-ageing"
+          },
+          "type": "source"
+        },
+        {
+          "dimensions": [
+            {
+              "column_name": "parent",
+              "data_type": "String",
+              "dimension_name": "history_deal_id"
+            }
+          ],
+          "measures": [
+            {
+              "aggregation": "count_distinct",
+              "column_name": "history_id",
+              "data_type": "Integer",
+              "measure_name": "history_count"
+            },
+            {
+              "aggregation": "sum",
+              "column_name": "is_open_interval",
+              "data_type": "Integer",
+              "measure_name": "open_count"
+            }
+          ],
+          "type": "summarize"
+        },
+        {
+          "column_names": [
+            "history_deal_id",
+            "history_count",
+            "open_count"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 5,
+      "title": "History Row and Open Interval Counts (One Deal)",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-owner-name-counts": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-ageing-owner-name-counts",
+      "operations": [
+        {
+          "table": {
+            "query_name": "yob-sales-ageing-deal-context",
+            "type": "query",
+            "workbook": "yob-sales-ageing"
+          },
+          "type": "source"
+        },
+        {
+          "column_names": [
+            "deal_owner",
+            "salesperson"
+          ],
+          "type": "select"
+        },
+        {
+          "dimensions": [
+            {
+              "column_name": "salesperson",
+              "data_type": "String",
+              "dimension_name": "display_name_key"
+            }
+          ],
+          "measures": [
+            {
+              "aggregation": "count_distinct",
+              "column_name": "deal_owner",
+              "data_type": "Integer",
+              "measure_name": "display_name_id_count"
+            }
+          ],
+          "type": "summarize"
+        },
+        {
+          "column_names": [
+            "display_name_key",
+            "display_name_id_count"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 2,
+      "title": "Salesperson Display Name Counts",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-q-deals": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-ageing-q-deals",
+      "operations": [
+        {
+          "table": {
+            "query_name": "yob-sales-ageing-deal-view",
+            "type": "query",
+            "workbook": "yob-sales-ageing"
+          },
+          "type": "source"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "deal_id",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "stage_deal_id",
+              "type": "column"
+            }
+          },
+          "join_type": "left",
+          "select_columns": [
+            {
+              "column_name": "stage_entered_at",
+              "type": "column"
+            },
+            {
+              "column_name": "history_count",
+              "type": "column"
+            },
+            {
+              "column_name": "open_count",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "query_name": "yob-sales-ageing-current-stage",
+            "type": "query",
+            "workbook": "yob-sales-ageing"
+          },
+          "type": "join"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "coalesce(history_count, 0)",
+            "type": "expression"
+          },
+          "new_name": "history_count",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "coalesce(open_count, 0)",
+            "type": "expression"
+          },
+          "new_name": "open_count",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case(is_set(stage_entered_at), date_diff(now().cast('date'), stage_entered_at, 'day'))",
+            "type": "expression"
+          },
+          "new_name": "stage_days",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case(is_not_set(stage_days), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "unknown_stage_age",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case((is_active == 1) & is_set(stage_days) & (stage_days > max_stage_days), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "is_stalled",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case((is_active == 1) & is_set(inactivity_days) & (inactivity_days > max_inactive_days), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "is_inactive",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Decimal",
+          "expression": {
+            "expression": "case(is_stalled == 1, expected_value, 0)",
+            "type": "expression"
+          },
+          "new_name": "stalled_value",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Decimal",
+          "expression": {
+            "expression": "case(is_inactive == 1, expected_value, 0)",
+            "type": "expression"
+          },
+          "new_name": "inactive_value",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case((is_on_hold == 1) & is_set(custom_hold_until) & (custom_hold_until <= now().cast('date')), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "hold_due",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case((is_on_hold == 1) & is_not_set(custom_hold_until), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "hold_date_missing",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case((is_active == 1) & is_set(custom_hold_until) & (custom_hold_until > now().cast('date')), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "active_future_hold",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(hold_date_missing == 1, 'No review date', hold_due == 1, 'Review due', is_on_hold == 1, 'Future hold', 'Not on hold')",
+            "type": "expression"
+          },
+          "new_name": "hold_review",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(is_set(deal_days), concat(deal_days.cast('string'), ' days'), 'Unknown')",
+            "type": "expression"
+          },
+          "new_name": "deal_age_label",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(is_set(stage_days), concat(stage_days.cast('string'), ' days'), 'Unknown')",
+            "type": "expression"
+          },
+          "new_name": "stage_age_label",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(is_set(inactivity_days), concat(inactivity_days.cast('string'), ' days'), 'Unknown')",
+            "type": "expression"
+          },
+          "new_name": "inactivity_label",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(is_on_hold == 1, hold_review, (is_stalled == 1) & (is_inactive == 1), 'Stalled & inactive', is_stalled == 1, 'Stalled', is_inactive == 1, 'Inactive', (unknown_stage_age == 1) | (invalid_interaction == 1), 'Unknown age', 'No ageing flag')",
+            "type": "expression"
+          },
+          "new_name": "attention",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case((current_scope != 'Closed') & ((unknown_status == 1) | (unknown_stage_age == 1) | (invalid_creation == 1) | (invalid_interaction == 1) | (invalid_estimate == 1) | (missing_owner == 1) | (hold_date_missing == 1) | (active_future_hold == 1)), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "has_current_exception",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "concat(case(unknown_status == 1, 'Unknown status; ', ''), case(history_count == 0, 'No status history; ', (unknown_stage_age == 1) & (open_count != 1), 'Missing/multiple open intervals; ', unknown_stage_age == 1, 'Current interval inconsistent; ', ''), case(invalid_creation == 1, 'Invalid creation date; ', ''), case(invalid_interaction == 1, 'Invalid interaction date; ', ''), case(invalid_estimate == 1, 'Invalid INR estimate; ', ''), case(missing_owner == 1, 'Missing owner; ', ''), case(hold_date_missing == 1, 'Hold review date missing; ', ''), case(active_future_hold == 1, 'Future hold date on active deal; ', ''))",
+            "type": "expression"
+          },
+          "new_name": "ageing_issues",
+          "type": "mutate"
+        },
+        {
+          "column_names": [
+            "deal_id",
+            "organization",
+            "created_at",
+            "status",
+            "deal_owner",
+            "currency",
+            "expected_deal_value",
+            "next_step",
+            "last_inbound_at",
+            "last_outbound_at",
+            "custom_last_manual_contact_at",
+            "custom_hold_until",
+            "status_type",
+            "stage_position",
+            "custom_max_stage_days",
+            "custom_max_inactive_days",
+            "salesperson",
+            "missing_owner",
+            "is_active",
+            "is_on_hold",
+            "unknown_status",
+            "max_stage_days",
+            "max_inactive_days",
+            "expected_value",
+            "person_display_label",
+            "current_scope",
+            "invalid_creation",
+            "deal_days",
+            "age_band",
+            "age_rank",
+            "last_contact_pair",
+            "last_interaction_at",
+            "no_recorded_interaction",
+            "invalid_interaction",
+            "inactivity_days",
+            "contact_basis",
+            "invalid_estimate",
+            "stage_entered_at",
+            "history_count",
+            "open_count",
+            "stage_days",
+            "unknown_stage_age",
+            "is_stalled",
+            "is_inactive",
+            "stalled_value",
+            "inactive_value",
+            "hold_due",
+            "hold_date_missing",
+            "active_future_hold",
+            "hold_review",
+            "deal_age_label",
+            "stage_age_label",
+            "inactivity_label",
+            "attention",
+            "has_current_exception",
+            "ageing_issues"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 7,
+      "title": "Q_DEALS - Current Sales Ageing (One Deal)",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-ageing"
+    },
+    "yob-sales-ageing-q-stage": {
+      "folder": null,
+      "is_builder_query": 1,
+      "is_native_query": 0,
+      "is_script_query": 0,
+      "name": "yob-sales-ageing-q-stage",
+      "operations": [
+        {
+          "table": {
+            "data_source": "Site DB",
+            "table_name": "tabCRM Status Change Log",
+            "type": "table"
+          },
+          "type": "source"
+        },
+        {
+          "column_names": [
+            "parent",
+            "parenttype",
+            "parentfield",
+            "name",
+            "idx",
+            "from",
+            "from_type",
+            "from_date",
+            "to",
+            "to_type",
+            "to_date",
+            "duration"
+          ],
+          "type": "select"
+        },
+        {
+          "filters": [
+            {
+              "column": {
+                "column_name": "parenttype",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": "CRM Deal"
+            },
+            {
+              "column": {
+                "column_name": "parentfield",
+                "type": "column"
+              },
+              "operator": "=",
+              "value": "status_change_log"
+            }
+          ],
+          "logical_operator": "And",
+          "type": "filter_group"
+        },
+        {
+          "column": {
+            "column_name": "name",
+            "type": "column"
+          },
+          "new_name": "history_id",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "from",
+            "type": "column"
+          },
+          "new_name": "from_stage",
+          "type": "rename"
+        },
+        {
+          "column": {
+            "column_name": "to",
+            "type": "column"
+          },
+          "new_name": "to_stage",
+          "type": "rename"
+        },
+        {
+          "join_condition": {
+            "left_column": {
+              "column_name": "parent",
+              "type": "column"
+            },
+            "right_column": {
+              "column_name": "deal_id",
+              "type": "column"
+            }
+          },
+          "join_type": "inner",
+          "select_columns": [
+            {
+              "column_name": "created_at",
+              "type": "column"
+            },
+            {
+              "column_name": "status",
+              "type": "column"
+            },
+            {
+              "column_name": "status_type",
+              "type": "column"
+            },
+            {
+              "column_name": "deal_owner",
+              "type": "column"
+            },
+            {
+              "column_name": "person_display_label",
+              "type": "column"
+            },
+            {
+              "column_name": "organization",
+              "type": "column"
+            }
+          ],
+          "table": {
+            "query_name": "yob-sales-ageing-deal-view",
+            "type": "query",
+            "workbook": "yob-sales-ageing"
+          },
+          "type": "join"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case(is_not_set(to_date), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "is_open_interval",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case(is_set(to_date), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "completed_interval",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case((completed_interval == 1) & is_set(created_at) & (created_at <= now()) & is_set(from_date) & (from_date >= created_at) & (from_date <= to_date) & (to_date <= now()) & (idx > 0) & is_set(from_stage) & (from_stage != '') & is_set(to_stage) & (to_stage != '') & is_in(from_type, 'Open', 'Ongoing', 'On Hold', 'Won', 'Lost') & is_in(to_type, 'Open', 'Ongoing', 'On Hold', 'Won', 'Lost') & is_set(duration) & (duration >= 0) & (abs(duration - date_diff(to_date, from_date, 'second')) <= 2), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "valid_completed_base",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case((valid_completed_base == 1) & (idx == 1) & (duration >= 59) & (duration <= 62) & (date_diff(from_date, created_at, 'second') > 120), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "suspected_initial_fallback",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case((valid_completed_base == 1) & (suspected_initial_fallback == 0), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "valid_completed",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Integer",
+          "expression": {
+            "expression": "case((completed_interval == 1) & (valid_completed == 0), 1, 0)",
+            "type": "expression"
+          },
+          "new_name": "invalid_completed",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Date",
+          "expression": {
+            "expression": "case(is_set(to_date), to_date.cast('date'))",
+            "type": "expression"
+          },
+          "new_name": "exit_date",
+          "type": "mutate"
+        },
+        {
+          "data_type": "Decimal",
+          "expression": {
+            "expression": "case(valid_completed == 1, duration / 86400.0)",
+            "type": "expression"
+          },
+          "new_name": "duration_days",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "coalesce(null_if(from_stage, ''), 'Unknown')",
+            "type": "expression"
+          },
+          "new_name": "history_stage",
+          "type": "mutate"
+        },
+        {
+          "data_type": "String",
+          "expression": {
+            "expression": "case(suspected_initial_fallback == 1, 'Possible synthetic initial interval', invalid_completed == 1, 'Invalid completed interval', is_open_interval == 1, 'Open interval', 'Valid completed interval')",
+            "type": "expression"
+          },
+          "new_name": "history_issue",
+          "type": "mutate"
+        },
+        {
+          "column_names": [
+            "parent",
+            "history_id",
+            "idx",
+            "from_stage",
+            "from_type",
+            "from_date",
+            "to_stage",
+            "to_type",
+            "to_date",
+            "duration",
+            "created_at",
+            "status",
+            "status_type",
+            "deal_owner",
+            "person_display_label",
+            "organization",
+            "is_open_interval",
+            "completed_interval",
+            "valid_completed_base",
+            "suspected_initial_fallback",
+            "valid_completed",
+            "invalid_completed",
+            "exit_date",
+            "duration_days",
+            "history_stage",
+            "history_issue"
+          ],
+          "type": "select"
+        }
+      ],
+      "sort_order": 4,
+      "title": "Q_STAGE - Native Deal Status Intervals",
+      "use_live_connection": 1,
+      "workbook": "yob-sales-ageing"
+    }
+  },
+  "title": "Sales Ageing"
+}

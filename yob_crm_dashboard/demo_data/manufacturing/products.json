@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "profile": "manufacturing",
+  "currency": "INR",
+  "price_basis": "pre_tax",
+  "note": "Fictional demo catalogue; not a real manufacturer price list. Category is a profile key, not a presumed ERPNext Item Group name.",
+  "products": [
+    {
+      "code": "YOB-DEMO-MFG-M01",
+      "name": "Automatic Concrete Block Making Machine",
+      "category": "Machinery",
+      "selling_rate": 2800000,
+      "uom": "Nos",
+      "description": "Automatic production of concrete blocks."
+    },
+    {
+      "code": "YOB-DEMO-MFG-M02",
+      "name": "Semi-Automatic Block Making Machine",
+      "category": "Machinery",
+      "selling_rate": 1250000,
+      "uom": "Nos",
+      "description": "Semi-automatic concrete block production system."
+    },
+    {
+      "code": "YOB-DEMO-MFG-M03",
+      "name": "Paver Block Making Machine",
+      "category": "Machinery",
+      "selling_rate": 1800000,
+      "uom": "Nos",
+      "description": "Machine for interlocking concrete pavers."
+    },
+    {
+      "code": "YOB-DEMO-MFG-M04",
+      "name": "Concrete Batching Plant",
+      "category": "Machinery",
+      "selling_rate": 4500000,
+      "uom": "Nos",
+      "description": "Concrete mixing and batching equipment."
+    },
+    {
+      "code": "YOB-DEMO-MFG-M05",
+      "name": "Hydraulic Press Machine",
+      "category": "Machinery",
+      "selling_rate": 1600000,
+      "uom": "Nos",
+      "description": "Hydraulic pressing equipment for concrete products."
+    },
+    {
+      "code": "YOB-DEMO-MFG-M06",
+      "name": "Fly Ash Brick Making Machine",
+      "category": "Machinery",
+      "selling_rate": 1450000,
+      "uom": "Nos",
+      "description": "Brick production equipment for fly ash mixes."
+    },
+    {
+      "code": "YOB-DEMO-MFG-M07",
+      "name": "Hollow Block Making Machine",
+      "category": "Machinery",
+      "selling_rate": 2100000,
+      "uom": "Nos",
+      "description": "Production equipment for hollow concrete blocks."
+    },
+    {
+      "code": "YOB-DEMO-MFG-M08",
+      "name": "Cement Silo and Feeding System",
+      "category": "Machinery",
+      "selling_rate": 780000,
+      "uom": "Nos",
+      "description": "Cement storage and material feeding system."
+    },
+    {
+      "code": "YOB-DEMO-MFG-A01",
+      "name": "Pan Mixer",
+      "category": "Accessories",
+      "selling_rate": 250000,
+      "uom": "Nos",
+      "description": "Mixer for concrete block production."
+    },
+    {
+      "code": "YOB-DEMO-MFG-A02",
+      "name": "Concrete Conveyor System",
+      "category": "Accessories",
+      "selling_rate": 350000,
+      "uom": "Nos",
+      "description": "Material handling conveyor assembly."
+    },
+    {
+      "code": "YOB-DEMO-MFG-A03",
+      "name": "Block Mould Set",
+      "category": "Accessories",
+      "selling_rate": 85000,
+      "uom": "Nos",
+      "description": "Interchangeable mould set for concrete blocks."
+    },
+    {
+      "code": "YOB-DEMO-MFG-A04",
+      "name": "Paver Mould Set",
+      "category": "Accessories",
+      "selling_rate": 110000,
+      "uom": "Nos",
+      "description": "Interchangeable mould set for paving blocks."
+    },
+    {
+      "code": "YOB-DEMO-MFG-A05",
+      "name": "Hydraulic Power Pack",
+      "category": "Accessories",
+      "selling_rate": 185000,
+      "uom": "Nos",
+      "description": "Hydraulic power supply assembly."
+    },
+    {
+      "code": "YOB-DEMO-MFG-A06",
+      "name": "Machine Control Panel",
+      "category": "Accessories",
+      "selling_rate": 240000,
+      "uom": "Nos",
+      "description": "Electrical control panel for production equipment."
+    },
+    {
+      "code": "YOB-DEMO-MFG-S01",
+      "name": "Hydraulic Cylinder Assembly",
+      "category": "Spare Parts",
+      "selling_rate": 65000,
+      "uom": "Nos",
+      "description": "Replacement hydraulic cylinder assembly."
+    },
+    {
+      "code": "YOB-DEMO-MFG-S02",
+      "name": "Vibration Motor Assembly",
+      "category": "Spare Parts",
+      "selling_rate": 48000,
+      "uom": "Nos",
+      "description": "Replacement vibration motor assembly."
+    },
+    {
+      "code": "YOB-DEMO-MFG-S03",
+      "name": "Preventive Maintenance Spare Kit",
+      "category": "Spare Parts",
+      "selling_rate": 55000,
+      "uom": "Nos",
+      "description": "Routine maintenance replacement parts kit."
+    },
+    {
+      "code": "YOB-DEMO-MFG-V01",
+      "name": "Installation and Commissioning",
+      "category": "Services",
+      "selling_rate": 150000,
+      "uom": "Nos",
+      "description": "On-site installation and commissioning service."
+    },
+    {
+      "code": "YOB-DEMO-MFG-V02",
+      "name": "Operator Training",
+      "category": "Services",
+      "selling_rate": 35000,
+      "uom": "Nos",
+      "description": "Equipment operation and maintenance training."
+    },
+    {
+      "code": "YOB-DEMO-MFG-V03",
+      "name": "Annual Maintenance Service",
+      "category": "Services",
+      "selling_rate": 75000,
+      "uom": "Nos",
+      "description": "Annual preventive maintenance service package."
+    }
+  ]
+}

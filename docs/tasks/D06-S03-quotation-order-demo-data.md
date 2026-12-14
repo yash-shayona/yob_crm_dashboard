@@ -1,0 +1,68 @@
+# D06-S03 - Additive quotation and sales order demo data
+
+## Objective and handoff context
+Prepare a small, reproducible manufacturing demo fixture for Dashboard 06 (Quotation Tracking), so the dashboard can demonstrate genuine quotation-to-order conversion, partial orders, lost quotes, amendments and pending reasons. D01-D05 are complete; do not edit them. D06-S01 confirmed the native selling integration and Insights reader access. D06-S02 (revised) was reported done by the owner; live migration/schema verification is still a preflight requirement, not an assumed result.
+
+Target app Git root: `/home/frappe/frappe-bench/apps/yob_crm_dashboard`; site: `crm-demo.localhost` only. Last confirmed versions: app 0.0.1, Frappe 16.65.0, ERPNext 16.63.0, CRM 16.8.0, Insights 3.51.2; recheck locally. Company selected by the existing same-site integration is INR; reporting timezone Asia/Kolkata. The 11 Dec 2026 audit found 30 original quotations (18 valid pending, 6 expired unresolved, 3 draft, 3 cancelled), 24 eligible submitted quotes, zero orders. These are reference counts, not hardcoded current-state expectations.
+
+**Revised requirement:** only `custom_pending_reason` is needed. No `custom_sent_on`, send timestamps, sent-age/coverage metrics, email sending or transmission automation. Quotation age uses `transaction_date`, not a presumed actual send event.
+
+## Scope and source of truth
+Inspect existing `yob_crm_dashboard/demo_data/quotations.py`, `demo_data/manufacturing/quotations.json`, `demo_data/manufacturing/deals.json` (paths relative to the Python package), product/master setup, and `yob_crm_dashboard/yob_crm_dashboard/custom/quotation.json` from the app root. The existing 30-quote importer/dataset must remain unchanged; its one-quote-per-deal guard is intentional for that seed. Do not run it again as part of this task.
+
+Native references (check installed source first):
+- https://github.com/frappe/erpnext/blob/316a03a7b6/erpnext/selling/doctype/quotation/quotation.py (`make_sales_order`, mapping of `prevdoc_docname` and `quotation_item`, `declare_enquiry_lost`)
+- https://github.com/frappe/erpnext/blob/316a03a7b6/erpnext/selling/doctype/sales_order/sales_order.py
+- https://github.com/frappe/crm/blob/b625726a5/crm/fcrm/doctype/erpnext_crm_settings/erpnext_crm_settings.py (native Customer handling)
+- https://github.com/frappe/crm/blob/b625726a5/crm/hooks.py (Sales Order `before_validate`)
+
+Allowed new files, relative to app Git root (confirm convention first):
+- `yob_crm_dashboard/demo_data/quotation_tracking.py`
+- `yob_crm_dashboard/demo_data/manufacturing/quotation_tracking.json`
+
+Use existing native patterns and read-only helpers where suitable. No edits to existing importers, their data, workbooks, permissions, customization exports, hooks, migrations, or native apps. No new fields, DocTypes, automatic seeds or dependencies. If an existing prerequisite is missing, report it instead of widening scope.
+
+## Required fixture cases
+Use explicit stable lead/deal references in JSON, selected after inspecting actual existing demo data. Choose distinct eligible existing demo deals with zero quotations/orders at baseline and exclude ALL 30 original seed deals. Verify each candidate's identity, stage/history, owner, organization, INR products and valid document dates; prefer suitable Won/Lost deals for corresponding final outcomes when native workflow permits, and active deals for pending/partial cases. Do not invent IDs, change existing deal stages/values/history or generate new leads/deals to satisfy this task. If insufficient suitable candidates exist, report a blocker and proposed minimal alternative before creating data. Spread among existing salespeople where practical.
+
+| Case | Required native outcome |
+| --- | --- |
+| Full order | Submitted valid quotation with one submitted Sales Order covering all quoted quantities; native status Ordered. Prefer multiple mapped item rows to exercise deduplication. |
+| Partial order | Submitted valid quotation and one submitted Sales Order covering only part of its quantities/items; native status Partially Ordered. Choose a genuinely divisible/multi-line quote; no zero-quantity trick. |
+| Lost | Submitted quotation marked Lost using native action and an existing valid Quotation Lost Reason (not a direct status assignment). |
+| Pending A | Valid submitted Open/Replied quote, Pending Reason = Awaiting approval. |
+| Pending B | Valid submitted Open/Replied quote, Pending Reason = Price (or another existing approved option if justified). |
+| Pending blank | Valid submitted Open/Replied quote, blank reason, reported as Not recorded. |
+| Expired | Submitted unresolved quotation with past validity and realistic historical document date; native status may remain Open. A populated approved reason is useful here. |
+| Amended | Create and submit an original, cancel through native lifecycle, then create and submit its native amended successor (`amended_from` points to original). Current successor valid pending with a different approved reason. |
+
+Target: 8 distinct cases, 9 quotation documents (8 current submitted, 1 cancelled ancestor), 2 submitted Sales Orders. This small proposed size is a design choice for demonstrability, not a requirement to fabricate unsuitable records. Use correct positive INR pre-tax totals, mapped products, discounts/quantities and native dates from actual demo candidates. Use explicit reproducible date offsets or fixed dates with a documented as-of anchor; validate dates against deal history, use valid order dates/delivery dates, do not redate existing fixtures on rerun. Keep independent offers distinct; never choose newest quotation per deal as a blanket revision policy.
+
+## Implementation steps and safety
+1. Confirm repo/branch, Git status, site, installed versions, selected company/currency, required native fields, `custom_pending_reason` effective Select options and `allow_on_submit=1`, physical column, and Insights visibility. If owner has not migrated the revised export, stop and tell owner; do not run migrate. Ignore any previously installed Sent On field (no deletion). Inspect exact native sales order/customer/stock-reservation hooks, Lost and amendment workflows, and current selling master prerequisites. Preflight without any writes; use existing app conventions for permissions and stable IDs. Do not alter global settings to make seeds pass.
+2. Define a separate deterministic JSON fixture and explicit entry point `yob_crm_dashboard.demo_data.quotation_tracking.import_quotation_tracking(dry_run=True)`. Validate fixture structure, unique case identities, disjointness from original seed, one expected case graph per chosen deal, valid reasons and dates, item/customer/company/price-list prerequisites. Default preview is strictly read-only (do not call native order mapper or customer-creation path during preview if they can write). Preview lists expected new docs/links/statuses, amounts, potential native Customer creation/linking, and any blockers. Require explicit boolean `dry_run=False` for writes; hard guard site and integration. No auto-run on install/migrate, no production access.
+3. For apply, use native document insert/submit, native quotation-to-order mapper plus validated partial quantity/item selection, native Lost action, and native cancel/amend workflow. Let native statuses be derived; never set `docstatus`/`status` by SQL or `db_set` to fabricate lifecycle. Verify `Sales Order Item.prevdoc_docname`, `quotation_item`, `parenttype='Sales Order'`, `parentfield='items'`, child/parent submitted status, actual full/partial quantities and totals. Reuse linked Customers; only permit necessary native demo Customer creation/linking for the selected cases, disclose it in preview/report. No changes to unrelated masters or CRM stages. Use no external email/notification action, invoices, deliveries, payments or stock movements; ensure new orders do not reserve inventory (use supported document-level option if applicable; otherwise report blocker). Inspect native side effects before apply; do not suppress validation or bypass permissions to make the fixture work. If the native path would require broader settings/master changes or modify unrelated data, stop.
+4. Idempotency: identify each case by explicit existing demo deal and exact expected document/link graph; distinguish already-complete fixtures from foreign/partial/conflicting docs. On successful rerun create zero new quotes/orders/Customers. Never overwrite an existing quotation/order or choose arbitrary existing records by newest date. Do not auto-repair partial failures or cancel/delete old data; fail safely and report exact created/pending state. Preflight all cases before writes. Use native transaction handling, check for internal commits and irreversible side effects, avoid per-case commits; rollback on errors where supported and report anything that cannot be rolled back. Do not run destructive cleanup. No direct DB writes outside native document APIs.
+5. Verify code/JSON statically, run focused tests of selection/validation/idempotency logic where possible without writes, and run the real read-only preview. Apply only when owner explicitly runs the command after reviewing the preview and taking their normal demo backup. Do not create real records during coding-agent verification. Return exact expected case IDs/amounts and apply/verification instructions. No extra permanent test/report files unless owner approves; temporary checks outside repo are fine. Format changed Python with Black and run `black --check` if installed; report tooling blockers rather than installing packages.
+
+## Acceptance and post-apply verification
+- Code/dataset parse; only the two new task-owned files changed. Existing 30 quote documents, their item values/statuses, original seed files, D01-D05, unrelated records, roles and settings remain intact. No Sent On field/reference in new implementation.
+- Preview: no DB writes, no Customer/order creation, explicit candidate and planned counts, valid dates and native prerequisites. Recheck current metadata and actual baseline; do not claim schema ready without evidence.
+- After owner-authorized apply, reconcile exact graph: one full and one partial native submitted Sales Order, one native Lost quote, valid pending reasons + blank, expired unresolved, cancelled original and current amended successor. Only current submitted quotes enter conversion denominator, not cancelled ancestor/draft. Distinct linked current submitted quote IDs with actual submitted SO parents form numerator (one full and one partial = 2 converted for the proposed 8-case fixture, or 25% within this isolated added cohort; overall site conversion differs). Deduplicate multiple order-item rows. Existing 24 original eligible quotes plus 8 new would give 32 submitted, 2 converted (6.25%) only if live baseline still matches and dates/filter scope include all. Do not force expected values on changed live data. Pending/expired counts and INR net totals must reconcile from actual data. No unapproved customer/stock/record side effects. Second read-only preview after apply shows zero missing cases; apply rerun must be safe/no duplicates. Distinguish native persisted states from effective expiry and from CRM Deal status. Check existing Insights reader access without expanding roles.
+- Separate SOP unit fixture still applies later for workbook verification: 200,000 expired + 300,000 valid pending = 500,000 unresolved; one of four eligible submitted quotes has a submitted order (25%). Do not confuse that controlled fixture with this live demo dataset.
+
+## Git, resources and report
+Confirm branch and preserve unrelated staged/untracked files. Static/preview verification only, no build, migration, restart, dependency install, cache clear or service start. Reuse existing needed session resources; clean task-owned temporary files/state; never stop unrelated processes. After successful scoped checks, create an isolated local commit of only the two new task-created files (`feat: add quotation tracking demo fixtures`) if safe; explicit paths only, no blanket staging, no push. If existing user Git policy or collisions prevent safe isolation, report rather than force. Never commit secrets.
+
+Return in Codex response: branch/site/versions, field readiness, actual candidate IDs and baseline, changed paths, planned case/amount inventory, native workflow and potential Customer/stock side effects, preview results, static tests, Git hash or blocker, remaining resources and exact apply/verification commands. Mark `PREVIEW_READY` only after successful read-only checks; `LIVE_DATA_READY` only after actual authorized apply and reconciliation. Do not claim live success from preview.
+
+Owner execution from bench root (after successful preview/review and backup):
+
+```bash
+bench --site crm-demo.localhost execute yob_crm_dashboard.demo_data.quotation_tracking.import_quotation_tracking
+bench --site crm-demo.localhost execute yob_crm_dashboard.demo_data.quotation_tracking.import_quotation_tracking --kwargs '{"dry_run": false}'
+bench --site crm-demo.localhost execute yob_crm_dashboard.demo_data.quotation_tracking.import_quotation_tracking
+```
+
+## Exact next handoff
+Stop after fixture implementation, static checks and read-only preview. Owner applies the fixture and returns the live reconciliation report. Next is direct D06 workbook JSON + reference Markdown with native builder queries, compact neutral KPI cards, meaningful categorical/conditional colors, readable table heights, cohort vs all-date snapshot filter routing and no Sent On metric. Do not start D07 or alter completed dashboards.

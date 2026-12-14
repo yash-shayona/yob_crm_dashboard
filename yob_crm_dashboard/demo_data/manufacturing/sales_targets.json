@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "profile": "manufacturing",
+  "currency": "INR",
+  "targets": [
+    {
+      "salesperson": "yob.mfg.amit@example.com",
+      "month_offset": -3,
+      "revenue_target": 3000000,
+      "deal_count_target": 2
+    },
+    {
+      "salesperson": "yob.mfg.amit@example.com",
+      "month_offset": -2,
+      "revenue_target": 3200000,
+      "deal_count_target": 3
+    },
+    {
+      "salesperson": "yob.mfg.amit@example.com",
+      "month_offset": -1,
+      "revenue_target": 15000000,
+      "deal_count_target": 5
+    },
+    {
+      "salesperson": "yob.mfg.amit@example.com",
+      "month_offset": 0,
+      "revenue_target": 10000000,
+      "deal_count_target": 4
+    },
+    {
+      "salesperson": "yob.mfg.priya@example.com",
+      "month_offset": -3,
+      "revenue_target": 600000,
+      "deal_count_target": 2
+    },
+    {
+      "salesperson": "yob.mfg.priya@example.com",
+      "month_offset": -2,
+      "revenue_target": 1500000,
+      "deal_count_target": 2
+    },
+    {
+      "salesperson": "yob.mfg.priya@example.com",
+      "month_offset": -1,
+      "revenue_target": 4000000,
+      "deal_count_target": 4
+    },
+    {
+      "salesperson": "yob.mfg.priya@example.com",
+      "month_offset": 0,
+      "revenue_target": 8000000,
+      "deal_count_target": 5
+    },
+    {
+      "salesperson": "yob.mfg.rahul@example.com",
+      "month_offset": -3,
+      "revenue_target": 4000000,
+      "deal_count_target": 3
+    },
+    {
+      "salesperson": "yob.mfg.rahul@example.com",
+      "month_offset": -2,
+      "revenue_target": 3800000,
+      "deal_count_target": 3
+    },
+    {
+      "salesperson": "yob.mfg.rahul@example.com",
+      "month_offset": -1,
+      "revenue_target": 3500000,
+      "deal_count_target": 2
+    },
+    {
+      "salesperson": "yob.mfg.rahul@example.com",
+      "month_offset": 0,
+      "revenue_target": 3600000,
+      "deal_count_target": 3
+    },
+    {
+      "salesperson": "yob.mfg.karan@example.com",
+      "month_offset": -3,
+      "revenue_target": 1000000,
+      "deal_count_target": 1
+    },
+    {
+      "salesperson": "yob.mfg.karan@example.com",
+      "month_offset": -2,
+      "revenue_target": 1500000,
+      "deal_count_target": 2
+    },
+    {
+      "salesperson": "yob.mfg.karan@example.com",
+      "month_offset": -1,
+      "revenue_target": 2000000,
+      "deal_count_target": 3
+    },
+    {
+      "salesperson": "yob.mfg.karan@example.com",
+      "month_offset": 0,
+      "revenue_target": 3000000,
+      "deal_count_target": 3
+    },
+    {
+      "salesperson": "yob.mfg.vikram@example.com",
+      "month_offset": -3,
+      "revenue_target": 3500000,
+      "deal_count_target": 2
+    },
+    {
+      "salesperson": "yob.mfg.vikram@example.com",
+      "month_offset": -2,
+      "revenue_target": 4500000,
+      "deal_count_target": 2
+    },
+    {
+      "salesperson": "yob.mfg.vikram@example.com",
+      "month_offset": -1,
+      "revenue_target": 4000000,
+      "deal_count_target": 2
+    },
+    {
+      "salesperson": "yob.mfg.vikram@example.com",
+      "month_offset": 0,
+      "revenue_target": 2500000,
+      "deal_count_target": 2
+    }
+  ]
+}

@@ -112,15 +112,80 @@ def verify_product(product, price_list, item_group):
     print(f"  CRM Product: {products[0].name}")
 
 
-def _import_products(item_group, *, dry_run, limit=None):
-    data = load_products()
-    products = data["products"]
+def _product_hsn_codes(products, supplied=None):
+    """Validate approved codes against the site's native India Compliance settings."""
+    if "india_compliance" not in frappe.get_installed_apps():
+        if supplied:
+            frappe.throw("HSN/SAC mapping requires India Compliance on this site.")
+        return {}
 
-    if limit is not None:
-        if type(limit) is not int or limit < 1:
-            frappe.throw("Limit must be greater than zero.")
-        products = products[:limit]
+    from india_compliance.gst_india.doctype.gst_hsn_code.gst_hsn_code import (
+        validate_hsn_code,
+    )
+    from india_compliance.gst_india.utils import get_hsn_settings
 
+    if supplied is not None and not isinstance(supplied, dict):
+        frappe.throw("hsn_codes must map manufacturing Item codes to HSN/SAC strings.")
+    supplied = supplied or {}
+    fixture_codes = {product["code"] for product in load_products()["products"]}
+    if supplied.keys() - fixture_codes:
+        frappe.throw("hsn_codes contains an unknown manufacturing Item code.")
+
+    mandatory, _ = get_hsn_settings()
+    has_fixture_codes = any(product.get("gst_hsn_code") for product in products)
+    if (mandatory or supplied or has_fixture_codes) and not frappe.get_meta(
+        "Item"
+    ).has_field("gst_hsn_code"):
+        frappe.throw(
+            "Item.gst_hsn_code is missing. Sync India Compliance before importing."
+        )
+
+    missing = []
+    resolved = {}
+    for product in products:
+        item_code = product["code"]
+        existing = frappe.db.exists("Item", item_code)
+        override = supplied.get(item_code)
+        if existing:
+            if not mandatory and override is None:
+                continue
+            code = frappe.db.get_value("Item", item_code, "gst_hsn_code")
+            if override is not None and override != code:
+                frappe.throw(
+                    f"{item_code}: approved HSN/SAC differs from the existing Item."
+                )
+        else:
+            code = supplied.get(item_code, product.get("gst_hsn_code"))
+
+        if code is None or code == "":
+            if mandatory:
+                missing.append(f"{item_code} ({product['name']})")
+            continue
+        if not isinstance(code, str) or not code.isascii() or not code.isdigit():
+            frappe.throw(f"{item_code}: HSN/SAC must be a string of digits.")
+        try:
+            validate_hsn_code(code)
+        except frappe.ValidationError as error:
+            error.add_note(f"Manufacturing Item: {item_code}.")
+            raise
+        if not frappe.db.exists("GST HSN Code", code):
+            frappe.throw(
+                f"{item_code}: HSN/SAC {code} is missing from this site's GST HSN Code master."
+            )
+        if not existing:
+            resolved[item_code] = code
+
+    if missing:
+        frappe.throw(
+            "India Compliance requires approved HSN/SAC codes. Set gst_hsn_code in the fixture "
+            "or pass hsn_codes for new Items. Review existing Items with missing codes. Missing: "
+            + ", ".join(missing),
+            frappe.MandatoryError,
+        )
+    return resolved
+
+
+def _check_product_setup(item_group):
     settings = frappe.get_single("ERPNext CRM Settings")
 
     if not settings.enabled or settings.is_erpnext_in_different_site:
@@ -154,6 +219,18 @@ def _import_products(item_group, *, dry_run, limit=None):
         {"name": item_group, "is_group": 0},
     ):
         frappe.throw(f"Invalid Item Group: {item_group}")
+
+    return price_list
+
+
+def _import_products(item_group, *, dry_run, limit=None, hsn_codes=None):
+    products = load_products()["products"]
+    if limit is not None:
+        if type(limit) is not int or limit < 1:
+            frappe.throw("Limit must be greater than zero.")
+        products = products[:limit]
+    price_list = _check_product_setup(item_group)
+    codes = _product_hsn_codes(products, hsn_codes)
 
     missing = []
     # Preflight checks before insertion
@@ -205,6 +282,7 @@ def _import_products(item_group, *, dry_run, limit=None):
                 "standard_rate": product["selling_rate"],
                 "is_stock_item": 0,
                 "is_sales_item": 1,
+                **({"gst_hsn_code": codes[code]} if code in codes else {}),
             }
         ).insert()
 
@@ -704,7 +782,9 @@ def _import_leads(*, dry_run, limit=None):
     return SeedResult(len(prepared), len(prepared), skipped)
 
 
-def import_products(item_group, profile="manufacturing", limit=None, *, dry_run=True):
+def import_products(
+    item_group, profile="manufacturing", limit=None, *, dry_run=True, hsn_codes=None
+):
     from .seed import run_dataset
 
     return run_dataset(
@@ -713,6 +793,7 @@ def import_products(item_group, profile="manufacturing", limit=None, *, dry_run=
         dry_run=dry_run,
         item_group=item_group,
         limit=limit,
+        hsn_codes=hsn_codes,
     )
 
 

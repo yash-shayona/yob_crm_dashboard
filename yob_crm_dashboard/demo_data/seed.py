@@ -45,7 +45,7 @@ BUSINESS_WRITES = {
 }
 
 
-def run(dry_run=True):
+def run(dry_run=True, hsn_codes=None):
     """Preview the available preflights, or explicitly prepare and seed the site."""
     require_boolean(dry_run)
     frappe.only_for("System Manager")
@@ -76,7 +76,10 @@ def run(dry_run=True):
             "Organizations and contacts", loader._import_organizations, masters
         )
         products = step(
-            "Products", partial(loader._import_products, bootstrap.item_group())
+            "Products",
+            partial(
+                loader._import_products, bootstrap.item_group(), hsn_codes=hsn_codes
+            ),
         )
         leads = step("Leads", loader._import_leads, organizations, users)
         deals_ready = step("Deals", deals._import_deals, leads, products)
@@ -96,11 +99,18 @@ def run(dry_run=True):
 
     if dry_run:
         with frappe.db.read_only():
+            loader._product_hsn_codes(loader.load_products()["products"], hsn_codes)
             bootstrap.verify(bootstrap.item_group())
             seed()
         return
 
-    _apply(seed, prepare=True)
+    _apply(
+        seed,
+        prepare=True,
+        preflight=lambda: loader._product_hsn_codes(
+            loader.load_products()["products"], hsn_codes
+        ),
+    )
     print(f"Manufacturing demo import complete on {frappe.local.site}.")
     bootstrap.print_cleanup_commands()
 
@@ -125,7 +135,7 @@ def run_dataset(importer, *, dry_run, profile="manufacturing", limit=None, **kwa
     return _apply(seed, prepare=False)
 
 
-def _apply(importer, *, prepare):
+def _apply(importer, *, prepare, preflight=None):
     from frappe.utils.background_jobs import defer_enqueue_after_commit
 
     from .ownership import record
@@ -139,11 +149,14 @@ def _apply(importer, *, prepare):
             return result
 
     return write_transaction(
-        tracked_import, prepare=prepare, write_types=BUSINESS_WRITES
+        tracked_import,
+        prepare=prepare,
+        write_types=BUSINESS_WRITES,
+        preflight=preflight,
     )
 
 
-def write_transaction(operation, *, prepare=False, write_types=()):
+def write_transaction(operation, *, prepare=False, write_types=(), preflight=None):
     frappe.only_for("System Manager")
     db = frappe.db
     if (
@@ -176,9 +189,13 @@ def write_transaction(operation, *, prepare=False, write_types=()):
     try:
         db.rollback()  # Refresh any snapshot opened before the site lock.
         with skip_automations():
+            if preflight:
+                phase = "preflight"
+                preflight()
             if write_types:
                 check_write_environment(write_types)
             if prepare:
+                phase = "native setup"
                 bootstrap.prepare()
                 # Native Custom Field updates may run DDL. Finish setup before writing business fixtures.
                 db.commit()

@@ -297,7 +297,7 @@ def verify(group):
     deals._check_settings()
     quotations._settings()
     quotation_tracking._check_schema()
-    loader._import_products(group, dry_run=True, limit=1)
+    loader._check_product_setup(group)
     loader._import_users(dry_run=True)
     for doctype, fields in {
         "CRM Lead": ("custom_last_manual_contact_at",),

@@ -46,6 +46,35 @@ migration. Its upgrade patch takes a database backup before removing the
 manager's Desk and DocType metadata. The native migration retains the old
 manager tables on disk. Migrations do not import manufacturing data.
 
+### India Compliance sites
+
+Store approved HSN/SAC classifications as optional `gst_hsn_code` strings in
+`demo_data/manufacturing/products.json`. Sites with India Compliance validate
+these values against their **GST HSN Code** master. Sites without India
+Compliance ignore the optional fixture field. The shipping catalogue includes
+HSN/SAC codes for all 20 fictional Items. Use the `hsn_codes` argument if a demo
+site needs different values for new Items. Preview lists any Items still
+missing a required code. Existing Items use their stored codes, and site GST
+settings and shared HSN master records are preserved.
+
+The demo treats the hydraulic press as dedicated concrete-forming equipment,
+the batching plant as mixer-led, the silo package as a continuous screw feeder,
+and the conveyor as belt-driven. The hydraulic power pack is gear-pump driven,
+the panel is rated at or below 1,000 V, the vibration motor is a three-phase
+squirrel-cage unit above 750 W and at most 75 kW, and the spare kit contains
+dedicated block-machine wear parts. Installation, training and maintenance are
+separately sold services. These assumptions describe the fictional catalogue.
+[Indian goods tariff schedule](https://www.commerce.gov.in/wp-content/uploads/2025/07/02A-a-India-Schedule-of-Commitment-for-Goods.pdf) ·
+[CBIC service classification](https://cbic-gst.gov.in/hindi/pdf/central-tax-rate/Notification11-CGST-Annexure.pdf)
+
+For an override, put the approved mapping in a JSON file as an object of Item code to HSN/SAC
+string. From the bench directory, pass it as follows:
+
+```bash
+bench --site YOUR_SITE execute yob_crm_dashboard.demo_data.seed.run --kwargs "{'hsn_codes': $(cat ./approved-hsn.json)}"
+bench --site YOUR_SITE execute yob_crm_dashboard.demo_data.seed.run --kwargs "{'dry_run': False, 'hsn_codes': $(cat ./approved-hsn.json)}"
+```
+
 ### Remove manufacturing demo data
 
 Upgrade existing app installations with the normal site migration to sync the

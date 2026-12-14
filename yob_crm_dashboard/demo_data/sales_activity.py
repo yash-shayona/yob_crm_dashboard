@@ -12,19 +12,21 @@ from .tasks import (
     _activity_values,
     _check,
     _history_cap,
+    _has_native_all_day,
     _load,
     _reference,
     _task_key,
 )
 
 
-def _planned_values(spec, doc, reference, status_type, now):
+def _planned_values(spec, doc, reference, status_type, now, *, has_all_day=True):
     _check(
         all(
             doc.get(field) == spec[field]
-            for field in ("assigned_to", "status", "priority", "all_day", "description")
+            for field in ("assigned_to", "status", "priority", "description")
         )
-        and doc.custom_activity_type == spec["activity_type"],
+        and doc.custom_activity_type == spec["activity_type"]
+        and (not has_all_day or doc.all_day == spec["all_day"]),
         "Task differs from fixture.",
     )
     event_at = None
@@ -37,7 +39,8 @@ def _planned_values(spec, doc, reference, status_type, now):
             "Historical task dates differ from seed.",
         )
         cap = _history_cap(spec, reference, status_type, now)
-        if doc.all_day:
+        # Legacy CRM stores the fixture deadline at midnight without an all_day field.
+        if spec["all_day"]:
             _check(due.time() == time.min, "Invalid all-day deadline.")
             # Midnight stores the calendar day only. Recover a bounded synthetic
             # time on that day, preserving any previously seeded valid event.
@@ -68,11 +71,20 @@ def backfill(dry_run=True):
 
 def _import_fields(*, dry_run):
     result = _run(dry_run)
-    _check(
-        not result["missing"] and not result["conflicts"],
-        f"Task fixture conflicts: {result['missing']} {result['conflicts']}",
-    )
+    _check_fixture_result(result["missing"], result["conflicts"])
     return SeedResult(result["would_update"], result["updated"], result["skipped"])
+
+
+def _check_fixture_result(missing, conflicts):
+    if not missing and not conflicts:
+        return
+    examples = [f"{key}: {reason}" for key, reason in list(conflicts.items())[:8]]
+    if missing:
+        examples.append("Missing task IDs: " + ", ".join(missing[:8]))
+    frappe.throw(
+        f"Task activity preflight found {len(missing)} missing tasks and "
+        f"{len(conflicts)} fixture conflicts. " + " | ".join(examples)
+    )
 
 
 def _run(dry_run):
@@ -86,6 +98,7 @@ def _run(dry_run):
             meta.has_field(field) and frappe.db.has_column("CRM Task", field),
             "Sync CRM Task activity fields first.",
         )
+    has_all_day = _has_native_all_day(meta)
     now = now_datetime()
     updates = []
     missing = []
@@ -129,7 +142,9 @@ def _run(dry_run):
                 and assignments[0].status == expected_status,
                 "Assignment changed.",
             )
-            changes = _planned_values(spec, doc, ref, status_type, now)
+            changes = _planned_values(
+                spec, doc, ref, status_type, now, has_all_day=has_all_day
+            )
         except frappe.ValidationError as exc:
             conflicts[spec["id"]] = (
                 str(exc) if ref.name not in str(exc) else "Invalid reference history."
@@ -149,10 +164,7 @@ def _run(dry_run):
             skipped += 1
 
     if not dry_run:
-        _check(
-            not missing and not conflicts,
-            "Unsafe preflight. Run preview for fixture exceptions.",
-        )
+        _check_fixture_result(missing, conflicts)
         from .ownership import require_owned
 
         for name, changes in updates:

@@ -252,6 +252,10 @@ def _sync_assignment(doc):
     todo.save()
 
 
+def _has_native_all_day(meta):
+    return meta.has_field("all_day") and frappe.db.has_column("CRM Task", "all_day")
+
+
 def _import_tasks(*, dry_run, limit=None):
     """Preview by default. Apply explicitly on the isolated demo site only."""
     meta = frappe.get_meta("CRM Task")
@@ -266,6 +270,7 @@ def _import_tasks(*, dry_run, limit=None):
         ),
         "Sync CRM Task activity fields before importing.",
     )
+    has_all_day = _has_native_all_day(meta)
     rows = _load()
     if limit is not None:
         _check(type(limit) is int and 1 <= limit <= len(rows), "Invalid limit.")
@@ -305,9 +310,10 @@ def _import_tasks(*, dry_run, limit=None):
                 "custom_activity_type": spec["activity_type"],
                 "start_date": start,
                 "due_date": due,
-                "all_day": spec["all_day"],
             }
         )
+        if has_all_day:
+            doc.all_day = spec["all_day"]
         doc.update(_activity_values(spec, event_at))
         doc.insert()
         doc.reload()

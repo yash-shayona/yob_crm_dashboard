@@ -66,6 +66,19 @@ class SalesActivityTests(TestCase):
         self.assertEqual(
             changes["custom_completed_on"], ref.custom_last_manual_contact_at
         )
+        legacy_doc = frappe._dict(doc)
+        del legacy_doc["all_day"]
+        self.assertEqual(
+            sales_activity._planned_values(
+                spec,
+                legacy_doc,
+                ref,
+                "Open",
+                due + timedelta(days=10),
+                has_all_day=False,
+            ),
+            changes,
+        )
         doc.update(changes)
         self.assertEqual(
             sales_activity._planned_values(

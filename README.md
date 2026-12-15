@@ -49,6 +49,11 @@ migration. Its upgrade patch takes a database backup before removing the
 manager's Desk and DocType metadata. The native migration retains the old
 manager tables on disk. Migrations do not import manufacturing data.
 
+After upgrading and migrating legacy CRM to v16, rerun the same seed command
+to fill newly available all-day flags and missing outbound timestamps from
+tracked demo tasks and completed outgoing calls. Other task fields and existing
+outbound timestamps keep their values.
+
 ### Dashboard visibility
 
 The app creates the `CRM Business Owner` role before Insights imports its

@@ -20,7 +20,7 @@ from .tasks import (
 )
 
 
-def _planned_values(spec, doc, reference, status_type, now, *, has_all_day=True):
+def _planned_values(spec, doc, reference, status_type, now):
     _check(
         all(
             doc.get(field) == spec[field]
@@ -29,19 +29,6 @@ def _planned_values(spec, doc, reference, status_type, now, *, has_all_day=True)
         and doc.custom_activity_type == spec["activity_type"],
         "Task differs from fixture.",
     )
-    changes = {}
-    if has_all_day and doc.all_day != spec["all_day"]:
-        _check(
-            spec["all_day"]
-            and doc.due_date
-            and doc.due_date.time() == time.min
-            and ownership.legacy_task_fingerprint_matches(
-                doc, ownership.stored_fingerprint(doc.doctype, doc.name)
-            ),
-            "Task all-day flag differs from fixture.",
-        )
-        changes["all_day"] = spec["all_day"]
-
     event_at = None
     if doc.status not in OPEN_TASK_STATUSES:
         due = doc.due_date
@@ -52,9 +39,9 @@ def _planned_values(spec, doc, reference, status_type, now, *, has_all_day=True)
             "Historical task dates differ from seed.",
         )
         cap = _history_cap(spec, reference, status_type, now)
-        # Legacy CRM stores the fixture deadline at midnight without an all_day field.
-        if spec["all_day"]:
-            _check(due.time() == time.min, "Invalid all-day deadline.")
+        # Use the stored deadline. Legacy all-day fixtures use a midnight
+        # deadline even when CRM stores no matching display flag.
+        if spec["all_day"] and due.time() == time.min:
             # Midnight stores the calendar day only. Recover a bounded synthetic
             # time on that day, preserving any previously seeded valid event.
             event_at = doc.custom_completed_on or min(
@@ -72,10 +59,7 @@ def _planned_values(spec, doc, reference, status_type, now, *, has_all_day=True)
             not doc.get(field) or doc.get(field) == expected.get(field),
             "Existing activity value conflicts with seed.",
         )
-    changes.update(
-        {field: value for field, value in expected.items() if not doc.get(field)}
-    )
-    return changes
+    return {field: value for field, value in expected.items() if not doc.get(field)}
 
 
 def backfill(dry_run=True):
@@ -158,9 +142,16 @@ def _run(dry_run):
                 and assignments[0].status == expected_status,
                 "Assignment changed.",
             )
-            changes = _planned_values(
-                spec, doc, ref, status_type, now, has_all_day=has_all_day
-            )
+            changes = _planned_values(spec, doc, ref, status_type, now)
+            if (
+                has_all_day
+                and spec["all_day"]
+                and not doc.all_day
+                and doc.due_date
+                and doc.due_date.time() == time.min
+                and ownership.upgrade_candidate(doc, track=not dry_run)
+            ):
+                changes["all_day"] = 1
         except frappe.ValidationError as exc:
             conflicts[spec["id"]] = (
                 str(exc) if ref.name not in str(exc) else "Invalid reference history."
@@ -182,9 +173,15 @@ def _run(dry_run):
     if not dry_run:
         _check_fixture_result(missing, conflicts)
         for name, changes in updates:
-            ownership.require_owned("CRM Task", name)
+            if changes.keys() - {"all_day"}:
+                ownership.require_owned("CRM Task", name)
             # Document.save() / db_set() run controller or on_change hooks.
             frappe.db.set_value("CRM Task", name, changes, update_modified=False)
+    all_day_count = sum("all_day" in fields for _, fields in updates)
+    if all_day_count:
+        print(
+            f"All-day flags {'planned' if dry_run else 'backfilled'}: {all_day_count}"
+        )
     return dict(
         matched=matched,
         would_update=len(updates),

@@ -75,7 +75,13 @@ class SalesActivityTests(TestCase):
                 ref,
                 "Open",
                 due + timedelta(days=10),
-                has_all_day=False,
+            ),
+            changes,
+        )
+        legacy_doc["all_day"] = 0
+        self.assertEqual(
+            sales_activity._planned_values(
+                spec, legacy_doc, ref, "Open", due + timedelta(days=10)
             ),
             changes,
         )
@@ -126,19 +132,46 @@ class SalesActivityTests(TestCase):
         )
         old_hash = ownership.fingerprint(doc, omit_fields=("all_day",))
         self.assertTrue(ownership.matches_fingerprint(doc, old_hash))
-        with patch.object(ownership, "stored_fingerprint", return_value=old_hash):
-            self.assertEqual(
-                sales_activity._planned_values(spec, doc, None, "Open", due),
-                {"all_day": 1},
-            )
+        self.assertEqual(
+            sales_activity._planned_values(spec, doc, None, "Open", due), {}
+        )
+        self.assertEqual(doc.all_day, 0)
         doc.description = "Edited"
         self.assertFalse(ownership.matches_fingerprint(doc, old_hash))
-        doc.description = "demo"
         with (
-            patch.object(
-                ownership, "stored_fingerprint", return_value=ownership.fingerprint(doc)
-            ),
             patch.object(frappe, "throw", side_effect=frappe.ValidationError),
             self.assertRaises(frappe.ValidationError),
         ):
             sales_activity._planned_values(spec, doc, None, "Open", due)
+
+    def test_upgrade_backfills_blank_outbound_without_replacing_existing_contact_history(
+        self,
+    ):
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+
+        from . import activities, ownership
+
+        outbound = datetime(2026, 10, 1, 12)
+        inbound = outbound + timedelta(hours=1)
+        blank = frappe._dict(
+            last_inbound_at=inbound, last_outbound_at=None, check_permission=Mock()
+        )
+        existing = frappe._dict(last_outbound_at=inbound)
+        db = SimpleNamespace(set_value=Mock())
+        with (
+            patch.object(frappe.local, "db", db, create=True),
+            patch.object(frappe, "get_doc", side_effect=[blank, existing]),
+            patch.object(ownership, "upgrade_candidate", return_value=True),
+            patch("builtins.print"),
+        ):
+            activities._backfill_outbound(
+                {("CRM Lead", "Lead 1"): outbound, ("CRM Lead", "Lead 2"): outbound},
+                dry_run=False,
+            )
+        db.set_value.assert_called_once_with(
+            "CRM Lead",
+            "Lead 1",
+            {"last_outbound_at": outbound, "awaiting_reply_since": inbound},
+            update_modified=False,
+        )

@@ -6,6 +6,7 @@ from contextvars import ContextVar
 from hashlib import sha256
 
 import frappe
+from frappe.utils import get_datetime
 
 DOCTYPE = "YOB Demo Ownership"
 INTERNAL = object()
@@ -56,14 +57,39 @@ def legacy_task_fingerprint_matches(doc, expected):
     )
 
 
+INTERACTION_FIELDS = ("last_inbound_at", "last_outbound_at", "awaiting_reply_since")
+
+
 def matches_fingerprint(doc, expected):
-    return fingerprint(doc) == expected or legacy_task_fingerprint_matches(
-        doc, expected
+    if fingerprint(doc) == expected or legacy_task_fingerprint_matches(doc, expected):
+        return True
+    return (
+        doc.doctype in ("CRM Lead", "CRM Deal")
+        and not any(doc.get(field) for field in INTERACTION_FIELDS)
+        and fingerprint(doc, omit_fields=INTERACTION_FIELDS) == expected
     )
 
 
 def stored_fingerprint(doctype, name):
     return frappe.db.get_value(DOCTYPE, digest((doctype, str(name))), "fingerprint")
+
+
+def upgrade_candidate(doc, *, track=False):
+    """Permit fixture-verified backfill on records tracked before an upgrade."""
+    identity = digest((doc.doctype, str(doc.name)))
+    snapshot = frappe.db.get_value(
+        DOCTYPE, identity, ["fingerprint", "modified"], as_dict=True
+    )
+    if not snapshot:
+        return False
+    if matches_fingerprint(doc, snapshot.fingerprint):
+        if track and (changed := updates.get()) is not None:
+            changed[doc.doctype, str(doc.name)] = identity
+        return True
+
+    # A schema change can alter the hash of an otherwise untouched row. A
+    # narrow backfill may still fill new fields, but don't re-baseline cleanup.
+    return get_datetime(doc.modified) <= get_datetime(snapshot.modified)
 
 
 def on_insert(doc, method=None):

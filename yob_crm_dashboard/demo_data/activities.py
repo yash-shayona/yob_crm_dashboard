@@ -8,6 +8,7 @@ from html import unescape
 
 import frappe
 
+from . import ownership
 from .safety import SeedResult, refuse_mixed_seed
 from frappe.utils import get_datetime, now_datetime
 
@@ -244,6 +245,33 @@ def _insert(doctype, fields, owner, created_at):
     return doc
 
 
+def _backfill_outbound(candidates, *, dry_run):
+    from crm.api.interactions import get_awaiting_reply_since
+
+    updated = 0
+    for (doctype, name), at in sorted(candidates.items()):
+        reference = frappe.get_doc(doctype, name, for_update=not dry_run)
+        if reference.last_outbound_at or not ownership.upgrade_candidate(
+            reference, track=not dry_run
+        ):
+            continue
+        if not dry_run:
+            reference.check_permission("write")
+            frappe.db.set_value(
+                doctype,
+                name,
+                {
+                    "last_outbound_at": at,
+                    "awaiting_reply_since": get_awaiting_reply_since(
+                        reference.last_inbound_at, at
+                    ),
+                },
+                update_modified=False,
+            )
+        updated += 1
+    print(f"Outbound timestamps {'planned' if dry_run else 'backfilled'}: {updated}")
+
+
 def _import_activities(*, dry_run, limit=None):
     """Preview by default; limit applies separately to calls and notes."""
     calls, notes = _load()
@@ -258,7 +286,9 @@ def _import_activities(*, dry_run, limit=None):
     outbound_columns = {
         dt
         for dt in ("CRM Lead", "CRM Deal")
-        if frappe.db.has_column(dt, "last_outbound_at")
+        if all(
+            frappe.db.has_column(dt, field) for field in ownership.INTERACTION_FIELDS
+        )
     }
     now = now_datetime()
     cache = {}
@@ -276,8 +306,21 @@ def _import_activities(*, dry_run, limit=None):
         refuse_mixed_seed("activities", missing, len(prepared) - len(missing))
 
     counts = Counter()
+    outbound = {}
     for doctype, spec, reference, existing, payload in prepared:
+        verify_outbound = (
+            doctype == CALL_DOCTYPE
+            and reference.doctype in outbound_columns
+            and spec["type"] == "Outgoing"
+            and spec["status"] == "Completed"
+        )
         if existing:
+            if verify_outbound and not reference.get("last_outbound_at"):
+                call = frappe.get_doc(CALL_DOCTYPE, existing)
+                if ownership.upgrade_candidate(call):
+                    key = reference.doctype, str(reference.name)
+                    at = get_datetime(call.end_time)
+                    outbound[key] = max(at, outbound.get(key, at))
             counts[(doctype, "Skipped")] += 1
             print(f"Skipped: {doctype} {existing}")
             continue
@@ -288,25 +331,17 @@ def _import_activities(*, dry_run, limit=None):
         )
         if dry_run:
             continue
-        verify_outbound = (
-            doctype == CALL_DOCTYPE
-            and reference.doctype in outbound_columns
-            and spec["type"] == "Outgoing"
-            and spec["status"] == "Completed"
-        )
         if verify_outbound:
-            from .ownership import require_owned
-
-            require_owned(reference.doctype, reference.name)
+            ownership.require_owned(reference.doctype, reference.name)
         doc = _insert(doctype, fields, spec["user"], created_at)
         if doctype == CALL_DOCTYPE:
             _check_call(doc, _call_fields(spec, reference))
             if verify_outbound:
-                outbound = frappe.db.get_value(
+                latest = frappe.db.get_value(
                     reference.doctype, reference.name, "last_outbound_at"
                 )
                 _check(
-                    outbound and get_datetime(outbound) >= get_datetime(doc.end_time),
+                    latest and get_datetime(latest) >= get_datetime(doc.end_time),
                     f"Native outbound interaction not recorded: {doc.name}",
                 )
         else:
@@ -318,6 +353,8 @@ def _import_activities(*, dry_run, limit=None):
                 f"Note verification failed: {doc.name}",
             )
         counts[(doctype, "Created")] += 1
+    if outbound:
+        _backfill_outbound(outbound, dry_run=dry_run)
     print("-" * 50)
     for doctype in (CALL_DOCTYPE, NOTE_DOCTYPE):
         print(doctype)

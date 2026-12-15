@@ -112,7 +112,8 @@ bench --site manufacturing-demo.localhost execute yob_crm_dashboard.demo_data.cl
 bench --site manufacturing-demo.localhost execute yob_crm_dashboard.demo_data.cleanup.apply --kwargs '{"confirmation": "<value from preview>"}'
 ```
 
-Preview lists the exact tracked records, counts and conflicts. Apply checks the
+Preview shows record counts, retained counts, up to 10 conflicts and the
+confirmation when cleanup is safe. Apply checks the exact tracked plan and
 confirmation for the same site and administrator, validates the plan again and
 verifies a fresh database backup before deleting. It uses native cancellation
 and deletion in dependency order. An external reference or edit blocks the

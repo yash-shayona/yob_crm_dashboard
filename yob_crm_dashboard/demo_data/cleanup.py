@@ -110,7 +110,10 @@ def _plan(*, lock_rows=False):
     dynamic = get_dynamic_links() if targets else ()
     for dt, names in by_type.items():
         for name, ref, ordered in _references(dt, names, dynamic):
-            key = dt, name
+            # Ownership stores document names as Data, while native autoname
+            # columns (such as CRM Task.name) can be returned as integers.
+            key = dt, str(name)
+            ref = ref[0], str(ref[1])
             if ref == key:
                 continue
             if ref not in targets:
@@ -143,11 +146,24 @@ def _plan(*, lock_rows=False):
 
 
 def preview():
-    """Show exact tracked records, counts, conflicts and a confirmation value."""
+    """Summarize the tracked cleanup plan and show its confirmation value."""
     frappe.only_for("System Manager")
     with frappe.db.read_only():
-        result, _, _ = _plan()
-    if not result["records"]:
+        plan, _, _ = _plan()
+    conflicts = plan["conflicts"]
+    result = {
+        "record_count": len(plan["records"]),
+        "counts": plan["counts"],
+        "retained": plan["retained"],
+        "conflict_count": len(conflicts),
+    }
+    if conflicts:
+        result["conflicts"] = conflicts[:10]
+        if len(conflicts) > 10:
+            result["more_conflicts"] = len(conflicts) - 10
+    if "confirmation" in plan:
+        result["confirmation"] = plan["confirmation"]
+    if not plan["records"]:
         result["message"] = (
             "No tracked demo business records. Earlier untracked imports require reviewed cleanup."
         )
@@ -218,6 +234,7 @@ def _backup():
 
 def apply(confirmation=None):
     """Revalidate the exact preview, back up the database and delete atomically."""
+    print("Manufacturing demo cleanup: validating tracked records...", flush=True)
 
     def remove():
         plan, ordered, targets = _plan(lock_rows=True)
@@ -236,8 +253,10 @@ def apply(confirmation=None):
         check_write_environment(
             sorted({*seed.BUSINESS_WRITES, *(dt for dt, _ in ordered)})
         )
+        print("Manufacturing demo cleanup: creating database backup...", flush=True)
         backup_path = _backup()
-        for dt, name in ordered:
+        print(f"Manufacturing demo cleanup: deleting {len(ordered)} records...", flush=True)
+        for index, (dt, name) in enumerate(ordered, start=1):
             if frappe.db.exists(dt, name):
                 doc = frappe.get_doc(dt, name)
                 if doc.docstatus == 1:
@@ -250,6 +269,10 @@ def apply(confirmation=None):
                 ignore_permissions=True,
                 delete_permanently=True,
             )
+            if index % 500 == 0:
+                print(f"Manufacturing demo cleanup: processed {index}/{len(ordered)}...", flush=True)
         return {"deleted": len(ordered), "database_backup": backup_path}
 
-    return seed.write_transaction(remove)
+    result = seed.write_transaction(remove)
+    print(f"Manufacturing demo cleanup complete: {result['deleted']} records deleted.", flush=True)
+    return result

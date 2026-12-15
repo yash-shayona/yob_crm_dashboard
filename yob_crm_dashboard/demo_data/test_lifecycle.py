@@ -1,5 +1,5 @@
 from collections import defaultdict
-from contextlib import redirect_stdout
+from contextlib import nullcontext, redirect_stdout
 from io import StringIO
 from types import SimpleNamespace
 from unittest import TestCase
@@ -56,6 +56,86 @@ class SeedOutputTest(TestCase):
 
 
 class CleanupDependencyTest(TestCase):
+    def test_preview_shows_counts_without_record_list(self):
+        plan = {
+            "records": [{"doctype": "CRM Task", "name": "881"}],
+            "counts": {"CRM Task": 1},
+            "retained": {"User": 1},
+            "conflicts": [],
+            "confirmation": "token",
+        }
+        with (
+            patch.object(frappe, "only_for"),
+            patch.object(frappe.local, "db", SimpleNamespace(read_only=nullcontext), create=True),
+            patch.object(cleanup, "_plan", return_value=(plan, [], {})),
+        ):
+            result = cleanup.preview()
+
+        self.assertEqual(result, {
+            "record_count": 1,
+            "counts": {"CRM Task": 1},
+            "retained": {"User": 1},
+            "conflict_count": 0,
+            "confirmation": "token",
+        })
+
+    def test_preview_limits_conflicts_and_omits_confirmation(self):
+        plan = {
+            "records": [{"doctype": "CRM Task", "name": "881"}],
+            "counts": {"CRM Task": 1},
+            "retained": {},
+            "conflicts": [f"conflict {n}" for n in range(12)],
+        }
+        with (
+            patch.object(frappe, "only_for"),
+            patch.object(frappe.local, "db", SimpleNamespace(read_only=nullcontext), create=True),
+            patch.object(cleanup, "_plan", return_value=(plan, [], {})),
+        ):
+            result = cleanup.preview()
+
+        self.assertEqual(result["conflict_count"], 12)
+        self.assertEqual(len(result["conflicts"]), 10)
+        self.assertEqual(result["more_conflicts"], 2)
+        self.assertNotIn("confirmation", result)
+
+    def test_numeric_native_reference_matches_tracked_document(self):
+        evidence = [
+            SimpleNamespace(
+                name="lead-evidence",
+                document_type="CRM Lead",
+                document_name="LEAD-1",
+                fingerprint="snapshot",
+            ),
+            SimpleNamespace(
+                name="task-evidence",
+                document_type="CRM Task",
+                document_name="881",
+                fingerprint="snapshot",
+            ),
+        ]
+
+        def references(doctype, names, dynamic):
+            return [("LEAD-1", ("CRM Task", 881), True)] if doctype == "CRM Lead" else []
+
+        with (
+            patch.object(frappe, "get_all", return_value=evidence),
+            patch.object(frappe, "get_doc", return_value=SimpleNamespace()),
+            patch.object(
+                frappe.local, "db", SimpleNamespace(exists=lambda dt, name: True), create=True
+            ),
+            patch.object(frappe.local, "site", "demo.localhost", create=True),
+            patch.object(frappe.local, "session", SimpleNamespace(user="Administrator"), create=True),
+            patch.object(cleanup.ownership, "matches_fingerprint", return_value=True),
+            patch.object(cleanup.ownership, "digest", return_value="confirmation"),
+            patch.object(cleanup, "get_dynamic_links", return_value=[]),
+            patch.object(cleanup, "_references", side_effect=references),
+        ):
+            result, ordered, _ = cleanup._plan()
+
+        self.assertEqual(result["conflicts"], [])
+        self.assertEqual(result["confirmation"], "confirmation")
+        self.assertLess(ordered.index(("CRM Task", "881")), ordered.index(("CRM Lead", "LEAD-1")))
+
     def test_order_before_quotation_and_quotation_before_deal(self):
         deal, quote, order = ("CRM Deal", "d"), ("Quotation", "q"), ("Sales Order", "s")
         incoming = defaultdict(set, {deal: {quote}, quote: {order}})
@@ -90,6 +170,19 @@ class CleanupDependencyTest(TestCase):
         ):
             cleanup.apply("old")
         backup.assert_not_called()
+
+    def test_apply_prints_completion_after_transaction_returns(self):
+        output = StringIO()
+        with (
+            patch.object(cleanup.seed, "write_transaction", return_value={"deleted": 10}) as transaction,
+            redirect_stdout(output),
+        ):
+            result = cleanup.apply("token")
+
+        transaction.assert_called_once()
+        self.assertEqual(result, {"deleted": 10})
+        self.assertIn("validating tracked records", output.getvalue())
+        self.assertIn("complete: 10 records deleted", output.getvalue())
 
 
 class ExistingCatalogueSetupTest(TestCase):

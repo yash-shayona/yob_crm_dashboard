@@ -1,6 +1,4 @@
-import json
-from pathlib import Path
-from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 from unittest import TestCase
 from unittest.mock import Mock, patch
 
@@ -28,35 +26,50 @@ class DashboardVisibilityTest(TestCase):
             )
             get_doc.return_value.insert.assert_called_once_with()
 
-    def test_seed_reimports_only_workbooks_missing_expected_visibility(self):
-        with TemporaryDirectory() as folder:
-            paths = {}
-            for name in ("already-matching", "missing-owner-role"):
-                path = Path(folder, name, f"{name}.json")
-                path.parent.mkdir()
-                path.write_text(
-                    json.dumps(
-                        {
-                            "name": name,
-                            "dashboards": {
-                                f"{name}-dashboard": {
-                                    "visible_to_roles": [{"role": "CRM Business Owner"}]
-                                }
-                            },
-                        }
-                    ),
-                    encoding="utf-8",
-                )
-                paths[name] = path
+    def test_existing_dashboard_updates_roles_without_reimporting_workbook(self):
+        workbook = {"name": "owner-workbook", "module": "YOB CRM Dashboard"}
+        dashboard = Mock(visibility="Roles", visible_to_roles=[])
+        db = Mock()
+        db.get_value.side_effect = [
+            SimpleNamespace(is_standard=1, module=workbook["module"]),
+            workbook["name"],
+        ]
 
-            with (
-                patch.object(frappe, "get_app_path", return_value=folder),
-                patch.object(dashboard_visibility, "ensure_owner_role") as ensure,
-                patch.object(
-                    dashboard_visibility, "_matches", side_effect=[True, False, True]
-                ),
-                patch.object(standard, "import_file") as reimport,
-            ):
-                dashboard_visibility.repair_shipped_visibility()
-                ensure.assert_called_once_with()
-                reimport.assert_called_once_with(str(paths["missing-owner-role"]))
+        with (
+            patch.object(frappe.local, "db", db, create=True),
+            patch.object(frappe.local, "flags", frappe._dict(), create=True),
+            patch.object(frappe.local, "conf", frappe._dict(), create=True),
+            patch.object(frappe, "get_doc", return_value=dashboard),
+            patch.object(standard, "import_file") as reimport,
+        ):
+            issues = dashboard_visibility._repair_workbook(
+                "workbook.json", workbook, {"owner-dashboard": ["CRM Business Owner"]}
+            )
+        self.assertEqual(issues, [])
+        reimport.assert_not_called()
+        dashboard.update.assert_called_once_with(
+            {
+                "visibility": "Roles",
+                "visible_to_roles": [{"role": "CRM Business Owner"}],
+            }
+        )
+        dashboard.save.assert_called_once_with()
+
+    def test_dashboard_from_another_workbook_remains_untouched(self):
+        workbook = {"name": "owner-workbook", "module": "YOB CRM Dashboard"}
+        db = Mock()
+        db.get_value.side_effect = [
+            SimpleNamespace(is_standard=1, module=workbook["module"]),
+            "another-workbook",
+        ]
+        with (
+            patch.object(frappe.local, "db", db, create=True),
+            patch.object(frappe.local, "flags", frappe._dict(), create=True),
+            patch.object(frappe.local, "conf", frappe._dict(), create=True),
+            patch.object(frappe, "get_doc") as get_doc,
+        ):
+            issues = dashboard_visibility._repair_workbook(
+                "workbook.json", workbook, {"owner-dashboard": ["CRM Business Owner"]}
+            )
+        self.assertIn("another-workbook", issues[0])
+        get_doc.assert_not_called()

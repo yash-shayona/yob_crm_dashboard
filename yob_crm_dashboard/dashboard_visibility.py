@@ -6,6 +6,7 @@ from pathlib import Path
 import frappe
 
 OWNER_ROLE = "CRM Business Owner"
+WORKBOOK = "Insights Workbook"
 DASHBOARD = "Insights Dashboard v3"
 
 
@@ -14,30 +15,58 @@ def ensure_owner_role():
         frappe.get_doc({"doctype": "Role", "role_name": OWNER_ROLE}).insert()
 
 
-def _matches(workbook, roles):
+def _repair_workbook(path, workbook, roles):
     from insights.insights.doctype.insights_workbook.insights_workbook import (
-        ROLES,
         standard_dashboard_visibility,
     )
+    from insights.standard import import_file
 
-    for name, expected_roles in roles.items():
-        if not frappe.db.exists(DASHBOARD, name):
-            return False
-        dashboard = frappe.get_doc(DASHBOARD, name)
-        expected = standard_dashboard_visibility(expected_roles)["visible_to_roles"]
-        if (
-            dashboard.workbook != workbook
-            or dashboard.visibility != ROLES
-            or {row.role for row in (dashboard.visible_to_roles or ())}
-            != {row["role"] for row in expected}
-        ):
-            return False
-    return True
+    name = workbook["name"]
+    if not frappe.db.exists(WORKBOOK, name):
+        import_file(str(path))
+
+    installed = frappe.db.get_value(
+        WORKBOOK, name, ["is_standard", "module"], as_dict=True
+    )
+    if not installed:
+        return [
+            f"{name}: shipped workbook is missing. Review the Insights import error in Error Log."
+        ]
+    if not installed.is_standard or installed.module != workbook["module"]:
+        return [
+            f"{name}: an existing workbook owns this name. Review its module and standard status."
+        ]
+
+    issues = []
+    was_importing = frappe.flags.in_import
+    try:
+        # Insights permits standard member saves during native imports. The
+        # checked-in standard workbook supplies the roles and owns these rows.
+        frappe.flags.in_import = True
+        for dashboard_name, configured in roles.items():
+            holder = frappe.db.get_value(DASHBOARD, dashboard_name, "workbook")
+            if not holder:
+                issues.append(f"{dashboard_name}: shipped dashboard is missing.")
+                continue
+            if holder != name:
+                issues.append(
+                    f"{dashboard_name}: existing dashboard belongs to {holder}."
+                )
+                continue
+            dashboard = frappe.get_doc(DASHBOARD, dashboard_name, for_update=True)
+            expected = standard_dashboard_visibility(configured)
+            if dashboard.visibility == expected["visibility"] and {
+                row.role for row in (dashboard.visible_to_roles or ())
+            } == {row["role"] for row in expected["visible_to_roles"]}:
+                continue
+            dashboard.update(expected)
+            dashboard.save()
+    finally:
+        frappe.flags.in_import = was_importing
+    return issues
 
 
 def repair_shipped_visibility():
-    from insights.standard import import_file
-
     ensure_owner_role()
     folder = Path(
         frappe.get_app_path(
@@ -53,10 +82,13 @@ def repair_shipped_visibility():
             ]
             if OWNER_ROLE in configured:
                 roles[name] = configured
-        if not roles or _matches(workbook["name"], roles):
+        if not roles:
             continue
-        import_file(str(path))
-        if not _matches(workbook["name"], roles):
-            frappe.throw(
-                f"Could not restore shipped dashboard visibility for {workbook['name']}. Check Error Log."
-            )
+        frappe.db.savepoint("yob_dashboard_visibility")
+        try:
+            issues = _repair_workbook(path, workbook, roles)
+        except (frappe.ValidationError, frappe.PermissionError) as error:
+            frappe.db.rollback(save_point="yob_dashboard_visibility")
+            issues = [f"{workbook['name']}: {error}"]
+        for issue in issues:
+            print(f"Dashboard visibility needs review: {issue}", flush=True)

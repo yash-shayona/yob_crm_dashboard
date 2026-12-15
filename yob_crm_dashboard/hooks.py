@@ -54,7 +54,7 @@ required_apps = ["erpnext", "crm", "insights"]
 # include js in doctype views
 
 doctype_js = {
-    "CRM View Settings": "public/js/crm_view_settings.js",
+	"CRM View Settings": "public/js/crm_view_settings.js",
 }
 
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}

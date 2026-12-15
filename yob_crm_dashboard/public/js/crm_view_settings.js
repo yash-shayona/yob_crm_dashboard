@@ -77,7 +77,10 @@
 		const rows = Object.entries(original).map(([fieldname, filter]) => {
 			let [operator, value] = Array.isArray(filter) ? filter : ["=", filter];
 			operator = deskOperators.get(String(operator).toLowerCase());
-			if (fieldsByName.get(fieldname)?.fieldtype === "Check" && ["=", "!="].includes(operator)) {
+			if (
+				fieldsByName.get(fieldname)?.fieldtype === "Check" &&
+				["=", "!="].includes(operator)
+			) {
 				value = Number(value);
 			}
 			return [dt, fieldname, operator, value];
@@ -98,10 +101,12 @@
 		if (!$editor[0].isConnected) return;
 
 		const initialFilters = new Map(
-			filterGroup.get_filters().map(([, fieldname, condition, value]) => [
-				fieldname,
-				JSON.stringify([condition, value]),
-			])
+			filterGroup
+				.get_filters()
+				.map(([, fieldname, condition, value]) => [
+					fieldname,
+					JSON.stringify([condition, value]),
+				])
 		);
 		if (initialFilters.size !== rows.length) {
 			filterGroup.clear_filters();
@@ -116,79 +121,107 @@
 			.css({ borderTop: "1px solid var(--border-color)", gap: "8px" })
 			.appendTo($editor);
 		$status.addClass("mb-0").appendTo($footer);
-		const $apply = frappe.ui.button({
-			label: __("Apply"),
-			variant: "solid",
-			onclick: async () => {
-				if (frm.doc.name !== name || frm.doc.dt !== dt || frm.doc.filters !== formFilters) {
-					$status.text(__("The view changed. Reload the form to edit its current filters."));
-					return;
-				}
-				if (filterGroup.filters.some((row) => row.field && !filterGroup.is_complete(row))) {
-					$status.text(__("Complete or remove each filter before applying."));
-					return;
-				}
-
-				const filters = new Map();
-				for (const [doctype, fieldname, condition, value] of filterGroup.get_filters()) {
-					const operator = condition.toLowerCase();
-					const field = fieldsByName.get(fieldname);
-					if (doctype !== dt || !field || !deskOperators.has(operator)) {
-						$status.text(__("Choose a field and operator supported by CRM."));
+		const $apply = frappe.ui
+			.button({
+				label: __("Apply"),
+				variant: "solid",
+				onclick: async () => {
+					if (
+						frm.doc.name !== name ||
+						frm.doc.dt !== dt ||
+						frm.doc.filters !== formFilters
+					) {
+						$status.text(
+							__("The view changed. Reload the form to edit its current filters.")
+						);
 						return;
 					}
-					if (filters.has(fieldname)) {
-						$status.text(__("Use one filter per field."));
+					if (
+						filterGroup.filters.some(
+							(row) => row.field && !filterGroup.is_complete(row)
+						)
+					) {
+						$status.text(__("Complete or remove each filter before applying."));
 						return;
 					}
 
-					if (initialFilters.get(fieldname) === JSON.stringify([condition, value])) {
-						filters.set(fieldname, original[fieldname]);
-					} else if (operator === "=") {
-						filters.set(fieldname, field.fieldtype === "Check" ? Boolean(value) : value);
-					} else {
-						const crmOperator = ["like", "not like"].includes(operator)
-							? operator.toUpperCase()
-							: operator;
-						filters.set(fieldname, [crmOperator, value]);
-					}
-				}
-
-				const updated = JSON.stringify(Object.fromEntries(filters));
-				const filtersChanged = updated !== JSON.stringify(JSON.parse(formFilters || "{}"));
-				if (frm.is_dirty() && pendingDocument !== JSON.stringify(frm.doc)) {
-					$status.text(__("Save or discard your other form changes before applying filters."));
-					return;
-				}
-				if (!filtersChanged && !pendingDocument) {
-					$status.text(__("No filter changes to save."));
-					return;
-				}
-				if (!frappe.ui.form.check_mandatory(frm)) return;
-
-				if (filtersChanged) {
-					await frm.set_value("filters", updated);
-					formFilters = frm.doc.filters;
-				}
-				pendingDocument = JSON.stringify(frm.doc);
-				$status.text(__("Saving filters…"));
-				const showSaveError = () => {
-					$status.text(__("Filters could not be saved. Review the error and try again."));
-				};
-				await frm.save(
-					"Save",
-					(response) => {
-						if (response?.exc) {
-							showSaveError();
+					const filters = new Map();
+					for (const [
+						doctype,
+						fieldname,
+						condition,
+						value,
+					] of filterGroup.get_filters()) {
+						const operator = condition.toLowerCase();
+						const field = fieldsByName.get(fieldname);
+						if (doctype !== dt || !field || !deskOperators.has(operator)) {
+							$status.text(__("Choose a field and operator supported by CRM."));
 							return;
 						}
-						frappe.show_alert({ message: __("Filters saved"), indicator: "green" });
-					},
-					$apply,
-					showSaveError
-				);
-			},
-		}).appendTo($footer);
+						if (filters.has(fieldname)) {
+							$status.text(__("Use one filter per field."));
+							return;
+						}
+
+						if (initialFilters.get(fieldname) === JSON.stringify([condition, value])) {
+							filters.set(fieldname, original[fieldname]);
+						} else if (operator === "=") {
+							filters.set(
+								fieldname,
+								field.fieldtype === "Check" ? Boolean(value) : value
+							);
+						} else {
+							const crmOperator = ["like", "not like"].includes(operator)
+								? operator.toUpperCase()
+								: operator;
+							filters.set(fieldname, [crmOperator, value]);
+						}
+					}
+
+					const updated = JSON.stringify(Object.fromEntries(filters));
+					const filtersChanged =
+						updated !== JSON.stringify(JSON.parse(formFilters || "{}"));
+					if (frm.is_dirty() && pendingDocument !== JSON.stringify(frm.doc)) {
+						$status.text(
+							__("Save or discard your other form changes before applying filters.")
+						);
+						return;
+					}
+					if (!filtersChanged && !pendingDocument) {
+						$status.text(__("No filter changes to save."));
+						return;
+					}
+					if (!frappe.ui.form.check_mandatory(frm)) return;
+
+					if (filtersChanged) {
+						await frm.set_value("filters", updated);
+						formFilters = frm.doc.filters;
+					}
+					pendingDocument = JSON.stringify(frm.doc);
+					$status.text(__("Saving filters…"));
+					const showSaveError = () => {
+						$status.text(
+							__("Filters could not be saved. Review the error and try again.")
+						);
+					};
+					await frm.save(
+						"Save",
+						(response) => {
+							if (response?.exc) {
+								showSaveError();
+								return;
+							}
+							frappe.show_alert({
+								message: __("Filters saved"),
+								indicator: "green",
+							});
+						},
+						$apply,
+						showSaveError
+					);
+				},
+			})
+			.appendTo($footer);
 		$status.empty();
 	}
 })();

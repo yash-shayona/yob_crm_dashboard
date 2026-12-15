@@ -406,14 +406,25 @@ def _import_users(*, dry_run):
         if frappe.db.exists("User", user["email"]):
             existing = frappe.get_doc("User", user["email"])
 
+            conflicts = []
             if (
                 existing.first_name != user["first_name"]
                 or existing.last_name != user["last_name"]
-                or not existing.enabled
-                or existing.user_type != "System User"
-                or set(r.role for r in existing.roles) != set(user["roles"])
             ):
-                frappe.throw(f"Existing user conflict: {user['email']}")
+                conflicts.append("name differs from the fixture")
+            if not existing.enabled:
+                conflicts.append("account is disabled")
+            if existing.user_type != "System User":
+                conflicts.append("account is not a System User")
+            missing_roles = set(user["roles"]) - {row.role for row in existing.roles}
+            if missing_roles:
+                conflicts.append(
+                    "missing fixture roles: " + ", ".join(sorted(missing_roles))
+                )
+            if conflicts:
+                frappe.throw(
+                    f"Existing user conflict: {user['email']}. " + " | ".join(conflicts)
+                )
 
         elif frappe.db.exists(
             "Contact Email", {"email_id": user["email"], "parenttype": "Contact"}

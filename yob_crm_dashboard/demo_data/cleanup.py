@@ -154,6 +154,46 @@ def preview():
     return result
 
 
+def diagnose_task(name):
+    """Explain a flagged CRM Task without writing or returning its contents."""
+    frappe.only_for("System Manager")
+    name = str(name)
+    with frappe.db.read_only():
+        evidence = frappe.db.get_value(
+            ownership.DOCTYPE,
+            {"document_type": "CRM Task", "document_name": name},
+            ["creation", "modified", "fingerprint"],
+            as_dict=True,
+        )
+        if not evidence:
+            frappe.throw(f"No demo ownership evidence exists for CRM Task {name}.")
+        doc = frappe.get_doc("CRM Task", name)
+        has_all_day = doc.meta.has_field("all_day") and frappe.db.has_column(
+            "CRM Task", "all_day"
+        )
+        return {
+            "task": name,
+            "snapshot_at": evidence.modified,
+            "task_modified_at": doc.modified,
+            "fingerprint_matches": ownership.fingerprint(doc) == evidence.fingerprint,
+            "has_native_all_day": has_all_day,
+            "matches_without_all_day": (
+                ownership.fingerprint(doc, omit_fields=("all_day",))
+                == evidence.fingerprint
+                if has_all_day
+                else None
+            ),
+            "versions_since_snapshot": frappe.db.count(
+                "Version",
+                {
+                    "ref_doctype": "CRM Task",
+                    "docname": name,
+                    "creation": [">=", evidence.modified],
+                },
+            ),
+        }
+
+
 def _backup():
     from frappe.utils.backups import BackupGenerator
 

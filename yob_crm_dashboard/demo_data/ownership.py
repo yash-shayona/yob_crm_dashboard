@@ -29,11 +29,11 @@ def digest(value):
     return sha256(json.dumps(value, sort_keys=True, default=str).encode()).hexdigest()
 
 
-def fingerprint(doc):
+def fingerprint(doc, *, omit_fields=()):
     # Persisted values and child rows only. Access logs and document views are
     # independently checked as references by cleanup.
     columns = doc.meta.get_valid_columns()
-    values = {key: doc.get(key) for key in columns}
+    values = {key: doc.get(key) for key in columns if key not in omit_fields}
     if doc.doctype == "CRM Sales Hierarchy":
         # Native nested-set positions change when unrelated nodes are added.
         values.pop("lft", None)

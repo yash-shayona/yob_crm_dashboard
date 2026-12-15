@@ -100,7 +100,7 @@ doctype_js = {
 # ------------
 
 # before_install = "yob_crm_dashboard.install.before_install"
-# after_install = "yob_crm_dashboard.install.after_install"
+after_install = "yob_crm_dashboard.dashboard_visibility.ensure_owner_role"
 after_sync = "yob_crm_dashboard.demo_data.bootstrap.after_sync"
 
 # Uninstallation

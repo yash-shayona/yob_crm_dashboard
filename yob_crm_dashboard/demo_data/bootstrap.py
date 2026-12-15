@@ -280,10 +280,6 @@ def prepare():
     )
 
     _statuses(populated)
-    owner_role = "CRM Business Owner"
-    if not frappe.db.exists("Role", owner_role):
-        frappe.get_doc(dict(doctype="Role", role_name=owner_role)).insert()
-
     loader._import_masters(dry_run=False)
     reason, _ = quotation_tracking._fixture()
     if not quotation_tracking._lost_reason_exists(reason):

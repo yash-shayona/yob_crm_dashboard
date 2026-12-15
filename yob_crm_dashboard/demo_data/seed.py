@@ -199,6 +199,10 @@ def write_transaction(operation, *, prepare=False, write_types=(), preflight=Non
             if write_types:
                 check_write_environment(write_types)
             if prepare:
+                from ..dashboard_visibility import repair_shipped_visibility
+
+                phase = "dashboard visibility"
+                repair_shipped_visibility()
                 phase = "native setup"
                 bootstrap.prepare()
                 # Native Custom Field updates may run DDL. Finish setup before writing business fixtures.

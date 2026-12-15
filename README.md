@@ -49,6 +49,15 @@ migration. Its upgrade patch takes a database backup before removing the
 manager's Desk and DocType metadata. The native migration retains the old
 manager tables on disk. Migrations do not import manufacturing data.
 
+### Dashboard visibility
+
+The app creates the `CRM Business Owner` role before Insights imports its
+workbooks on install. A normal migration ensures the role exists before Insights
+resynchronizes the dashboards. The seed also repairs affected shipped workbooks
+on earlier installations. Assign the role through the site's normal user
+administration to grant Business Owner dashboard access. Repeat seed preserves
+extra roles on existing demo users whose required fixture roles are present.
+
 ### Demo sales hierarchy
 
 Where native CRM Sales Hierarchy is available, seeding adds reporting lines for

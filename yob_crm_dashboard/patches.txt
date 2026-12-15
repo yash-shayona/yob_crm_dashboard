@@ -5,3 +5,4 @@
 [post_model_sync]
 # Patches added in this section will be executed after doctypes are migrated
 yob_crm_dashboard.patches.remove_demo_manager
+yob_crm_dashboard.patches.ensure_dashboard_owner_role

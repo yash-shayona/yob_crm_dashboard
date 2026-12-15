@@ -1,7 +1,9 @@
 """Preview and remove only records with evidence from a tracked demo import."""
 
 import gzip
+import json
 from collections import Counter, defaultdict
+from shlex import quote
 
 import frappe
 from frappe.model.dynamic_links import get_dynamic_links
@@ -183,6 +185,13 @@ def preview():
 	if not plan["records"]:
 		result["message"] = (
 			"No tracked demo business records. Earlier untracked imports require reviewed cleanup."
+		)
+	if plan["records"] and not conflicts and result.get("confirmation"):
+		kwargs = json.dumps({"confirmation": result["confirmation"]})
+		print("Apply this cleanup plan:")
+		print(
+			f"bench --site {quote(frappe.local.site)} execute "
+			f"yob_crm_dashboard.demo_data.cleanup.apply --kwargs {quote(kwargs)}"
 		)
 	return result
 

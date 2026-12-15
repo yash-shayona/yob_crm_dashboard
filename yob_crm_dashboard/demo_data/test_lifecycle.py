@@ -53,6 +53,7 @@ class SeedOutputTest(TestCase):
 
 class CleanupDependencyTest(TestCase):
 	def test_preview_shows_counts_without_record_list(self):
+		output = StringIO()
 		plan = {
 			"records": [{"doctype": "CRM Task", "name": "881"}],
 			"counts": {"CRM Task": 1},
@@ -64,9 +65,16 @@ class CleanupDependencyTest(TestCase):
 			patch.object(frappe, "only_for"),
 			patch.object(frappe.local, "db", SimpleNamespace(read_only=nullcontext), create=True),
 			patch.object(cleanup, "_plan", return_value=(plan, [], {})),
+			patch.object(frappe.local, "site", "demo.localhost", create=True),
+			redirect_stdout(output),
 		):
 			result = cleanup.preview()
 
+		self.assertEqual(
+			output.getvalue().splitlines()[-1],
+			"bench --site demo.localhost execute yob_crm_dashboard.demo_data.cleanup.apply "
+			'--kwargs \'{"confirmation": "token"}\'',
+		)
 		self.assertEqual(
 			result,
 			{
@@ -79,6 +87,7 @@ class CleanupDependencyTest(TestCase):
 		)
 
 	def test_preview_limits_conflicts_and_omits_confirmation(self):
+		output = StringIO()
 		plan = {
 			"records": [{"doctype": "CRM Task", "name": "881"}],
 			"counts": {"CRM Task": 1},
@@ -89,6 +98,7 @@ class CleanupDependencyTest(TestCase):
 			patch.object(frappe, "only_for"),
 			patch.object(frappe.local, "db", SimpleNamespace(read_only=nullcontext), create=True),
 			patch.object(cleanup, "_plan", return_value=(plan, [], {})),
+			redirect_stdout(output),
 		):
 			result = cleanup.preview()
 
@@ -96,6 +106,20 @@ class CleanupDependencyTest(TestCase):
 		self.assertEqual(len(result["conflicts"]), 10)
 		self.assertEqual(result["more_conflicts"], 2)
 		self.assertNotIn("confirmation", result)
+		self.assertNotIn("cleanup.apply", output.getvalue())
+
+	def test_empty_preview_does_not_print_apply_command(self):
+		plan = {"records": [], "counts": {}, "retained": {}, "conflicts": []}
+		output = StringIO()
+		with (
+			patch.object(frappe, "only_for"),
+			patch.object(frappe.local, "db", SimpleNamespace(read_only=nullcontext), create=True),
+			patch.object(cleanup, "_plan", return_value=(plan, [], {})),
+			redirect_stdout(output),
+		):
+			result = cleanup.preview()
+		self.assertIn("No tracked demo business records", result["message"])
+		self.assertNotIn("cleanup.apply", output.getvalue())
 
 	def test_numeric_native_reference_matches_tracked_document(self):
 		evidence = [

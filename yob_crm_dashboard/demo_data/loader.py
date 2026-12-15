@@ -3,6 +3,7 @@ import json
 import frappe
 
 from . import profiles
+from .console import print_detail
 from .safety import SeedResult, refuse_mixed_seed, require_no_assignment_email
 
 
@@ -21,19 +22,19 @@ def preview_products(profile="manufacturing"):
 		pluck="name",
 	)
 
-	print("Profile:", profile)
-	print("Currency:", data["currency"])
-	print("Total Products:", len(data["products"]))
-	print("Selling Price List:", price_list)
-	print("Available Item Groups:", item_groups)
-	print("Nos UOM Exists:", bool(frappe.db.exists("UOM", "Nos")))
+	print_detail("Profile:", profile)
+	print_detail("Currency:", data["currency"])
+	print_detail("Total Products:", len(data["products"]))
+	print_detail("Selling Price List:", price_list)
+	print_detail("Available Item Groups:", item_groups)
+	print_detail("Nos UOM Exists:", bool(frappe.db.exists("UOM", "Nos")))
 
-	print("-" * 60)
+	print_detail("-" * 60)
 
 	for product in data["products"]:
 		exists = frappe.db.exists("Item", product["code"])
 
-		print(
+		print_detail(
 			product["code"],
 			product["name"],
 			product["selling_rate"],
@@ -98,9 +99,9 @@ def verify_product(product, price_list, item_group):
 	):
 		frappe.throw(f"CRM Product mismatch: {code}")
 
-	print(f"Verified: {code}")
-	print(f"  Item Price: {prices[0].name}")
-	print(f"  CRM Product: {products[0].name}")
+	print_detail(f"Verified: {code}")
+	print_detail(f"  Item Price: {prices[0].name}")
+	print_detail(f"  CRM Product: {products[0].name}")
 
 
 def _product_hsn_codes(products, supplied=None):
@@ -247,7 +248,7 @@ def _import_products(item_group, *, dry_run, limit=None, hsn_codes=None):
 
 		if frappe.db.exists("Item", code):
 			skipped += 1
-			print(f"Skipped: {code}")
+			print_detail(f"Skipped: {code}")
 			continue
 
 		planned += 1
@@ -297,11 +298,11 @@ def _import_products(item_group, *, dry_run, limit=None, hsn_codes=None):
 		verify_product(product, price_list, item_group)
 
 		created += 1
-		print(f"Created: {code}")
+		print_detail(f"Created: {code}")
 
-	print("-" * 50)
-	print(f"Created: {created}")
-	print(f"Skipped: {skipped}")
+	print_detail("-" * 50)
+	print_detail(f"Created: {created}")
+	print_detail(f"Skipped: {skipped}")
 	return SeedResult(planned, created, skipped)
 
 
@@ -392,7 +393,7 @@ def _import_users(*, dry_run):
 
 		if frappe.db.exists("User", email):
 			skipped += 1
-			print(f"Skipped: {email}")
+			print_detail(f"Skipped: {email}")
 			continue
 
 		planned += 1
@@ -422,11 +423,11 @@ def _import_users(*, dry_run):
 
 		create_contact(doc, ignore_mandatory=True)
 		created += 1
-		print(f"Created: {email}")
+		print_detail(f"Created: {email}")
 
-	print("-" * 50)
-	print(f"Created: {created}")
-	print(f"Skipped: {skipped}")
+	print_detail("-" * 50)
+	print_detail(f"Created: {created}")
+	print_detail(f"Skipped: {skipped}")
 	return SeedResult(planned, created, skipped)
 
 

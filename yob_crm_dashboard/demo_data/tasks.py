@@ -8,6 +8,7 @@ import frappe
 from frappe.utils import get_datetime, now_datetime
 
 from . import profiles
+from .console import print_detail
 from .safety import SeedResult, refuse_mixed_seed, require_no_assignment_email
 
 OPEN_TASK_STATUSES = {"Backlog", "Todo", "In Progress"}
@@ -271,12 +272,12 @@ def _import_tasks(*, dry_run, limit=None):
 	for spec, reference, existing, dates in prepared:
 		if existing:
 			skipped += 1
-			print(f"Skipped: {existing} | {spec['title']}")
+			print_detail(f"Skipped: {existing} | {spec['title']}")
 			continue
 		due, start, creation, event_at = dates
 		buckets[spec["date_bucket"]] += 1
 		planned += 1
-		print(
+		print_detail(
 			f"{'Preview' if dry_run else 'Creating'}: {reference.name} | "
 			f"{spec['status']} | {spec['title']} | {due or 'No due date'}"
 		)
@@ -317,12 +318,12 @@ def _import_tasks(*, dry_run, limit=None):
 			f"Task assignee changed: {doc.name}",
 		)
 		created += 1
-	print("-" * 50)
-	print(f"Planned: {planned}")
-	print(f"Created: {created}")
-	print(f"Skipped: {skipped}")
-	print(f"Dry Run: {dry_run}")
-	print(f"New task date buckets: {dict(buckets)}")
+	print_detail("-" * 50)
+	print_detail(f"Planned: {planned}")
+	print_detail(f"Created: {created}")
+	print_detail(f"Skipped: {skipped}")
+	print_detail(f"Dry Run: {dry_run}")
+	print_detail(f"New task date buckets: {dict(buckets)}")
 
 	return SeedResult(planned, created, skipped)
 

@@ -22,6 +22,7 @@ from erpnext.selling.doctype.quotation.quotation import make_sales_order
 from frappe.utils import cint, getdate, nowdate
 
 from . import profiles
+from .console import print_detail
 from .quotations import _check, _money, _settings
 from .safety import SeedResult
 
@@ -727,8 +728,8 @@ def _apply_case(plan, anchor, reason):
 
 
 def _print_plan(plans, anchor, reason, reason_exists):
-	print(f"Quotation Lost Reason {reason}: {'reuse' if reason_exists else 'create during apply'}")
-	print(f"First-apply date anchor: {anchor} (site date)")
+	print_detail(f"Quotation Lost Reason {reason}: {'reuse' if reason_exists else 'create during apply'}")
+	print_detail(f"First-apply date anchor: {anchor} (site date)")
 	for plan in plans:
 		kind = plan.kind
 		date_range = f"{plan.day(anchor, 'quotation_day')} to {plan.day(anchor, 'valid_until_day')}"
@@ -748,10 +749,10 @@ def _print_plan(plans, anchor, reason, reason_exists):
 				f"INR {_total(plan.order_items):,.2f}, delivery {anchor + timedelta(days=DELIVERY_DAYS)}; "
 				f"{'reuse existing Customer' if plan.customer else 'native Customer creation and demo Deal/Contact/Address linking'}"
 			)
-		print(detail)
+		print_detail(detail)
 	amendments = sum(plan.kind == "amended" for plan in plans)
 	orders = sum(bool(plan.order_items) for plan in plans)
-	print(
+	print_detail(
 		f"Planned: {len(plans)} cases, {len(plans) + amendments} quotations "
 		f"({len(plans)} submitted and {amendments} cancelled), {orders} submitted orders, "
 		f"{sum(bool(plan.order_items and not plan.customer) for plan in plans)} new Customers, "
@@ -782,8 +783,8 @@ def _reconcile(results, today):
 			pending_count += 1
 			pending_value += amount
 			detail += "; valid pending"
-		print(detail)
-	print(
+		print_detail(detail)
+	print_detail(
 		f"Fixture conversion: {converted}/{len(results)} ({converted / len(results):.1%}); "
 		f"pending {pending_count}, INR {pending_value:,.2f}; "
 		f"expired unresolved {expired_count}, INR {expired_value:,.2f}."
@@ -859,7 +860,7 @@ def _run(dry_run):
 			_validate_dates(plan, anchor)
 			results.append((plan.kind, _verify_case(plan, anchor, today, reason, plan.customer)))
 		_reconcile(results, today)
-		print("Planned: 0 missing cases, quotations, orders, Customers or Lost Reasons.")
+		print_detail("Planned: 0 missing cases, quotations, orders, Customers or Lost Reasons.")
 		return SeedResult(0, 0, len(plans))
 
 	_check_permission("Quotation", "create", "submit", "cancel", "amend", "write")
@@ -904,7 +905,7 @@ def _run(dry_run):
 			f"Apply failed before commit. Verified within the transaction: {verified or 'no completed cases'}."
 		)
 		raise
-	print("Verified in the current transaction:")
+	print_detail("Verified in the current transaction:")
 	_reconcile(completed, today)
 	return SeedResult(len(plans), len(completed), 0)
 

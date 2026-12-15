@@ -7,6 +7,7 @@ import frappe
 from frappe.utils import now_datetime
 
 from . import ownership
+from .console import print_detail
 from .safety import SeedResult
 from .tasks import (
 	OPEN_TASK_STATUSES,
@@ -166,7 +167,7 @@ def _run(dry_run):
 			frappe.db.set_value("CRM Task", name, changes, update_modified=False)
 	all_day_count = sum("all_day" in fields for _, fields in updates)
 	if all_day_count:
-		print(f"All-day flags {'planned' if dry_run else 'backfilled'}: {all_day_count}")
+		print_detail(f"All-day flags {'planned' if dry_run else 'backfilled'}: {all_day_count}")
 	return dict(
 		matched=matched,
 		would_update=len(updates),

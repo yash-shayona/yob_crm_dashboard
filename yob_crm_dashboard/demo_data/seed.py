@@ -9,6 +9,7 @@ from frappe.automation_engine.settings import skip_automations
 from . import (
 	activities,
 	bootstrap,
+	console,
 	deals,
 	loader,
 	profiles,
@@ -66,12 +67,14 @@ def run(dry_run=True, hsn_codes=None, profile="manufacturing"):
 				print("Preflight deferred until the preceding fixture data is available.")
 				return False
 			try:
-				result = importer(dry_run=dry_run)
+				with console.summarized():
+					result = importer(dry_run=dry_run)
 			except Exception as error:
 				error.add_note(f"{profiles.get().key} dataset: {label}.")
 				raise
 			print(
-				f"Planned {result.planned}, created or updated {result.created}, existing {result.existing}."
+				f"{label}: planned {result.planned}, created or updated {result.created}, existing {result.existing}.",
+				flush=True,
 			)
 			return not result.planned
 

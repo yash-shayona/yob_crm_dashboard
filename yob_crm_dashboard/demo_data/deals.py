@@ -9,6 +9,7 @@ from crm.fcrm.doctype.crm_lead.crm_lead import convert_to_deal
 from frappe.utils import cint, get_datetime, now_datetime
 
 from . import profiles
+from .console import print_detail
 from .safety import SeedResult, refuse_mixed_seed, require_no_assignment_email
 
 
@@ -295,7 +296,7 @@ def _import_deals(*, dry_run, limit=None):
 	for spec, lead, existing, contact, products, history in prepared:
 		if existing:
 			skipped += 1
-			print(f"Skipped: {existing} | {lead.name}")
+			print_detail(f"Skipped: {existing} | {lead.name}")
 			continue
 		status = spec["status"]
 		start, stage_at, logs = history
@@ -307,7 +308,7 @@ def _import_deals(*, dry_run, limit=None):
 		if status == "On Hold":
 			hold_until = max(start.date(), now.date() + timedelta(days=spec["hold_days_offset"]))
 		planned += 1
-		print(
+		print_detail(
 			f"{'Preview' if dry_run else 'Converting'}: {lead.name} | {lead.organization} | {status} | INR {spec['expected_deal_value']}"
 		)
 		if dry_run:
@@ -401,12 +402,12 @@ def _import_deals(*, dry_run, limit=None):
 			update_modified=False,
 		)
 		created += 1
-		print(f"Created: {name}")
-	print("-" * 50)
-	print(f"Planned: {planned}")
-	print(f"Created: {created}")
-	print(f"Skipped: {skipped}")
-	print(f"Dry Run: {dry_run}")
+		print_detail(f"Created: {name}")
+	print_detail("-" * 50)
+	print_detail(f"Planned: {planned}")
+	print_detail(f"Created: {created}")
+	print_detail(f"Skipped: {skipped}")
+	print_detail(f"Dry Run: {dry_run}")
 
 	return SeedResult(planned, created, skipped)
 

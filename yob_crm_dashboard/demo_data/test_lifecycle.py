@@ -1,5 +1,5 @@
 from collections import defaultdict
-from contextlib import nullcontext, redirect_stdout
+from contextlib import ExitStack, nullcontext, redirect_stdout
 from io import StringIO
 from types import SimpleNamespace
 from unittest import TestCase
@@ -7,7 +7,8 @@ from unittest.mock import patch
 
 import frappe
 
-from . import bootstrap, cleanup, seed
+from . import bootstrap, cleanup, console, seed
+from .safety import SeedResult
 
 
 class ExistingSiteInstallTest(TestCase):
@@ -30,6 +31,56 @@ class ExistingSiteInstallTest(TestCase):
 
 
 class SeedOutputTest(TestCase):
+	def test_full_seed_summarizes_importers_and_preserves_warnings(self):
+		output = StringIO()
+		calls = []
+
+		def importer(*args, dry_run, **kwargs):
+			calls.append(dry_run)
+			console.print_detail("Created: individual-record")
+			print("Native warning remains visible")
+			return SeedResult(2, 2, 1)
+
+		with ExitStack() as stack:
+			for module, name in (
+				(seed.loader, "_import_masters"),
+				(seed.loader, "_import_users"),
+				(seed.sales_hierarchy, "seed"),
+				(seed.loader, "_import_organizations"),
+				(seed.loader, "_import_products"),
+				(seed.loader, "_import_leads"),
+				(seed.deals, "_import_deals"),
+				(seed.tasks, "_import_tasks"),
+				(seed.activities, "_import_activities"),
+				(seed.quotations, "_import_quotations"),
+				(seed.quotation_tracking, "_run"),
+				(seed.sales_activity, "_import_fields"),
+				(seed.sales_targets, "_import_sales_targets"),
+			):
+				stack.enter_context(patch.object(module, name, side_effect=importer))
+			stack.enter_context(patch.object(seed, "_apply", side_effect=lambda run, **kwargs: run()))
+			stack.enter_context(patch.object(bootstrap, "item_group", return_value="Products"))
+			stack.enter_context(patch.object(frappe, "only_for"))
+			stack.enter_context(patch.object(frappe, "get_installed_apps", return_value=[bootstrap.APP]))
+			stack.enter_context(patch.object(frappe.local, "site", "example.localhost", create=True))
+			stack.enter_context(redirect_stdout(output))
+			seed.run(dry_run=False)
+		self.assertEqual(calls, [False] * 13)
+		self.assertNotIn("individual-record", output.getvalue())
+		self.assertIn("Native warning remains visible", output.getvalue())
+		for label in ("Leads", "Deals", "Tasks", "Sales targets"):
+			self.assertIn(f"{label}: planned 2, created or updated 2, existing 1.", output.getvalue())
+
+	def test_detail_output_is_restored_after_failure(self):
+		output = StringIO()
+		with redirect_stdout(output):
+			with self.assertRaisesRegex(ValueError, "conflicting record"):
+				with console.summarized():
+					console.print_detail("hidden record")
+					raise ValueError("conflicting record")
+			console.print_detail("standalone detail")
+		self.assertEqual(output.getvalue(), "standalone detail\n")
+
 	def test_full_apply_prints_cleanup_commands_after_success(self):
 		output = StringIO()
 		with (

@@ -13,6 +13,7 @@ from crm.fcrm.doctype.erpnext_crm_settings.erpnext_crm_settings import (
 from frappe.utils import cint, getdate, nowdate
 
 from . import profiles
+from .console import print_detail
 from .safety import SeedResult, refuse_mixed_seed
 
 KINDS = {"pending": 1, "expired": 1, "draft": 0, "cancelled": 2}
@@ -229,10 +230,10 @@ def _import_quotations(*, dry_run, limit=None):
 	for spec, deal, existing, payload in prepared:
 		if existing:
 			skipped += 1
-			print(f"Skipped: {existing} | {deal.name}")
+			print_detail(f"Skipped: {existing} | {deal.name}")
 			continue
 		planned += 1
-		print(
+		print_detail(
 			f"{'Preview' if dry_run else 'Creating'}: {deal.name} | {spec['kind']} | INR {spec['expected_net_total']}"
 		)
 		if dry_run:
@@ -256,8 +257,8 @@ def _import_quotations(*, dry_run, limit=None):
 			f"Native quotation verification failed: {quote.name}",
 		)
 		created += 1
-		print(f"Created: {quote.name} | {quote.status} | {quote.net_total}")
-	print(f"Planned: {planned}\nCreated: {created}\nSkipped: {skipped}\nDry Run: {dry_run}")
+		print_detail(f"Created: {quote.name} | {quote.status} | {quote.net_total}")
+	print_detail(f"Planned: {planned}\nCreated: {created}\nSkipped: {skipped}\nDry Run: {dry_run}")
 
 	return SeedResult(planned, created, skipped)
 

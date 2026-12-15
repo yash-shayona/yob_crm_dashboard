@@ -10,6 +10,7 @@ import frappe
 from frappe.utils import get_datetime, now_datetime
 
 from . import ownership, profiles
+from .console import print_detail
 from .safety import SeedResult, refuse_mixed_seed
 
 CALL_DOCTYPE = "CRM Call Log"
@@ -251,7 +252,7 @@ def _backfill_outbound(candidates, *, dry_run):
 				update_modified=False,
 			)
 		updated += 1
-	print(f"Outbound timestamps {'planned' if dry_run else 'backfilled'}: {updated}")
+	print_detail(f"Outbound timestamps {'planned' if dry_run else 'backfilled'}: {updated}")
 
 
 def _import_activities(*, dry_run, limit=None):
@@ -302,11 +303,11 @@ def _import_activities(*, dry_run, limit=None):
 					at = get_datetime(call.end_time)
 					outbound[key] = max(at, outbound.get(key, at))
 			counts[(doctype, "Skipped")] += 1
-			print(f"Skipped: {doctype} {existing}")
+			print_detail(f"Skipped: {doctype} {existing}")
 			continue
 		counts[(doctype, "Planned")] += 1
 		fields, created_at = payload
-		print(
+		print_detail(
 			f"{'Preview' if dry_run else 'Creating'}: {doctype} | {reference.name} | {spec['id']} | {created_at}"
 		)
 		if dry_run:
@@ -333,12 +334,12 @@ def _import_activities(*, dry_run, limit=None):
 		counts[(doctype, "Created")] += 1
 	if outbound:
 		_backfill_outbound(outbound, dry_run=dry_run)
-	print("-" * 50)
+	print_detail("-" * 50)
 	for doctype in (CALL_DOCTYPE, NOTE_DOCTYPE):
-		print(doctype)
+		print_detail(doctype)
 		for label in ("Planned", "Created", "Skipped"):
-			print(f"  {label}: {counts[(doctype, label)]}")
-	print(f"Dry Run: {dry_run}")
+			print_detail(f"  {label}: {counts[(doctype, label)]}")
+	print_detail(f"Dry Run: {dry_run}")
 
 	return SeedResult(
 		sum(counts[(doctype, "Planned")] for doctype in (CALL_DOCTYPE, NOTE_DOCTYPE)),

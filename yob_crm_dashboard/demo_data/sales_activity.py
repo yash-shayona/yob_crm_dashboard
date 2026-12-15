@@ -6,6 +6,7 @@ from datetime import datetime, time, timedelta
 import frappe
 from frappe.utils import now_datetime
 
+from . import ownership
 from .safety import SeedResult
 from .tasks import (
     OPEN_TASK_STATUSES,
@@ -25,10 +26,22 @@ def _planned_values(spec, doc, reference, status_type, now, *, has_all_day=True)
             doc.get(field) == spec[field]
             for field in ("assigned_to", "status", "priority", "description")
         )
-        and doc.custom_activity_type == spec["activity_type"]
-        and (not has_all_day or doc.all_day == spec["all_day"]),
+        and doc.custom_activity_type == spec["activity_type"],
         "Task differs from fixture.",
     )
+    changes = {}
+    if has_all_day and doc.all_day != spec["all_day"]:
+        _check(
+            spec["all_day"]
+            and doc.due_date
+            and doc.due_date.time() == time.min
+            and ownership.legacy_task_fingerprint_matches(
+                doc, ownership.stored_fingerprint(doc.doctype, doc.name)
+            ),
+            "Task all-day flag differs from fixture.",
+        )
+        changes["all_day"] = spec["all_day"]
+
     event_at = None
     if doc.status not in OPEN_TASK_STATUSES:
         due = doc.due_date
@@ -59,7 +72,10 @@ def _planned_values(spec, doc, reference, status_type, now, *, has_all_day=True)
             not doc.get(field) or doc.get(field) == expected.get(field),
             "Existing activity value conflicts with seed.",
         )
-    return {field: value for field, value in expected.items() if not doc.get(field)}
+    changes.update(
+        {field: value for field, value in expected.items() if not doc.get(field)}
+    )
+    return changes
 
 
 def backfill(dry_run=True):
@@ -165,10 +181,8 @@ def _run(dry_run):
 
     if not dry_run:
         _check_fixture_result(missing, conflicts)
-        from .ownership import require_owned
-
         for name, changes in updates:
-            require_owned("CRM Task", name)
+            ownership.require_owned("CRM Task", name)
             # Document.save() / db_set() run controller or on_change hooks.
             frappe.db.set_value("CRM Task", name, changes, update_modified=False)
     return dict(

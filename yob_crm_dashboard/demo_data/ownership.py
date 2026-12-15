@@ -45,6 +45,27 @@ def fingerprint(doc, *, omit_fields=()):
     return digest(values)
 
 
+def legacy_task_fingerprint_matches(doc, expected):
+    """Accept the exact old snapshot when CRM adds all_day at its default."""
+    return (
+        bool(expected)
+        and doc.doctype == "CRM Task"
+        and doc.meta.has_field("all_day")
+        and doc.get("all_day") in (None, 0)
+        and fingerprint(doc, omit_fields=("all_day",)) == expected
+    )
+
+
+def matches_fingerprint(doc, expected):
+    return fingerprint(doc) == expected or legacy_task_fingerprint_matches(
+        doc, expected
+    )
+
+
+def stored_fingerprint(doctype, name):
+    return frappe.db.get_value(DOCTYPE, digest((doctype, str(name))), "fingerprint")
+
+
 def on_insert(doc, method=None):
     captured = insertions.get()
     if captured is not None and doc.doctype != DOCTYPE and not doc.meta.istable:
@@ -57,10 +78,9 @@ def require_owned(doctype, name):
     if key in (insertions.get() or ()) or (changed is not None and key in changed):
         return
     identity = digest(key)
-    evidence = frappe.db.get_value(DOCTYPE, identity, "fingerprint")
-    if (
-        not evidence
-        or fingerprint(frappe.get_doc(doctype, name, for_update=True)) != evidence
+    evidence = stored_fingerprint(doctype, name)
+    if not evidence or not matches_fingerprint(
+        frappe.get_doc(doctype, name, for_update=True), evidence
     ):
         frappe.throw(
             f"{doctype} {name} has no unchanged demo ownership evidence. Review it before applying this fixture."

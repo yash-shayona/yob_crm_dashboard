@@ -92,3 +92,53 @@ class SalesActivityTests(TestCase):
                 sales_activity._planned_values(
                     spec, doc, ref, "Open", due + timedelta(days=20)
                 )
+
+    def test_new_default_all_day_field_preserves_legacy_ownership(self):
+        from types import SimpleNamespace
+
+        from . import ownership
+
+        due = datetime(2026, 10, 1)
+        spec = dict(
+            id="MFG-T-001",
+            status="Todo",
+            all_day=1,
+            assigned_to="demo",
+            priority="High",
+            description="demo",
+            activity_type="Follow-up",
+        )
+        meta = SimpleNamespace(
+            get_valid_columns=lambda: ["name", "description", "all_day"],
+            get_table_fields=list,
+            has_field=lambda field: field == "all_day",
+        )
+        doc = frappe._dict(
+            {
+                **spec,
+                "name": "1",
+                "doctype": "CRM Task",
+                "all_day": 0,
+                "due_date": due,
+                "custom_activity_type": "Follow-up",
+                "meta": meta,
+            },
+        )
+        old_hash = ownership.fingerprint(doc, omit_fields=("all_day",))
+        self.assertTrue(ownership.matches_fingerprint(doc, old_hash))
+        with patch.object(ownership, "stored_fingerprint", return_value=old_hash):
+            self.assertEqual(
+                sales_activity._planned_values(spec, doc, None, "Open", due),
+                {"all_day": 1},
+            )
+        doc.description = "Edited"
+        self.assertFalse(ownership.matches_fingerprint(doc, old_hash))
+        doc.description = "demo"
+        with (
+            patch.object(
+                ownership, "stored_fingerprint", return_value=ownership.fingerprint(doc)
+            ),
+            patch.object(frappe, "throw", side_effect=frappe.ValidationError),
+            self.assertRaises(frappe.ValidationError),
+        ):
+            sales_activity._planned_values(spec, doc, None, "Open", due)

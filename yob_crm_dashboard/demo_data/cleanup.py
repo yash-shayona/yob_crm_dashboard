@@ -100,7 +100,7 @@ def _plan(*, lock_rows=False):
             conflicts.add(f"Missing tracked record: {dt} {name}")
             continue
         doc = frappe.get_doc(dt, name, for_update=lock_rows)
-        if ownership.fingerprint(doc) != row.fingerprint:
+        if not ownership.matches_fingerprint(doc, row.fingerprint):
             conflicts.add(f"Edited tracked record: {dt} {name}")
 
     incoming = defaultdict(set)

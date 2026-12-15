@@ -55,8 +55,9 @@ def check_write_environment(doctypes):
 
 
 def require_profile(profile):
-	if profile != "manufacturing":
-		frappe.throw("Unsupported demo profile.")
+	from .profiles import get
+
+	return get(profile)
 
 
 def require_boolean(value):

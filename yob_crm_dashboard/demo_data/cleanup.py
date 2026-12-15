@@ -7,7 +7,7 @@ import frappe
 from frappe.model.dynamic_links import get_dynamic_links
 from frappe.model.rename_doc import get_link_fields
 
-from . import ownership, seed
+from . import ownership, profiles, seed
 
 # The ERPNext integration and Frappe timeline also store references in Data
 # fields. Native Link validation alone does not cover those.
@@ -78,6 +78,32 @@ def _plan(*, lock_rows=False):
 	targets = {}
 	retained = Counter()
 	conflicts = set()
+	cohorts = set()
+	for row in evidence:
+		if row.document_type in ("User", "Item", "CRM Sales Target"):
+			for config in profiles.PROFILES.values():
+				prefix = {
+					"User": config.user_prefix,
+					"Item": config.item_prefix,
+					"CRM Sales Target": config.target_prefix,
+				}[row.document_type]
+				if row.document_name.startswith(prefix):
+					cohorts.add(config.key)
+	for config in profiles.PROFILES.values():
+		for doctype, prefix in (
+			("User", config.user_prefix),
+			("Item", config.item_prefix),
+			("CRM Sales Target", config.target_prefix),
+		):
+			if doctype == "CRM Sales Target" and not getattr(frappe.db, "table_exists", lambda _: False)(
+				doctype
+			):
+				continue
+			identities = frappe.get_all(doctype, filters={"name": ["like", prefix + "%"]}, pluck="name")
+			if any(isinstance(name, str) and name.startswith(prefix) for name in identities):
+				cohorts.add(config.key)
+	if len(cohorts) > 1:
+		conflicts.add("Mixed demo profile cohorts require individual review before cleanup.")
 	for row in evidence:
 		dt, name = row.document_type, row.document_name
 		if (
@@ -222,7 +248,7 @@ def _backup():
 
 def apply(confirmation=None):
 	"""Revalidate the exact preview, back up the database and delete atomically."""
-	print("Manufacturing demo cleanup: validating tracked records...", flush=True)
+	print("Demo cleanup: validating tracked records...", flush=True)
 
 	def remove():
 		plan, ordered, targets = _plan(lock_rows=True)
@@ -233,9 +259,9 @@ def apply(confirmation=None):
 		from .safety import check_write_environment
 
 		check_write_environment(sorted({*seed.BUSINESS_WRITES, *(dt for dt, _ in ordered)}))
-		print("Manufacturing demo cleanup: creating database backup...", flush=True)
+		print("Demo cleanup: creating database backup...", flush=True)
 		backup_path = _backup()
-		print(f"Manufacturing demo cleanup: deleting {len(ordered)} records...", flush=True)
+		print(f"Demo cleanup: deleting {len(ordered)} records...", flush=True)
 		for index, (dt, name) in enumerate(ordered, start=1):
 			if frappe.db.exists(dt, name):
 				doc = frappe.get_doc(dt, name)
@@ -250,9 +276,9 @@ def apply(confirmation=None):
 				delete_permanently=True,
 			)
 			if index % 500 == 0:
-				print(f"Manufacturing demo cleanup: processed {index}/{len(ordered)}...", flush=True)
+				print(f"Demo cleanup: processed {index}/{len(ordered)}...", flush=True)
 		return {"deleted": len(ordered), "database_backup": backup_path}
 
 	result = seed.write_transaction(remove)
-	print(f"Manufacturing demo cleanup complete: {result['deleted']} records deleted.", flush=True)
+	print(f"Demo cleanup complete: {result['deleted']} records deleted.", flush=True)
 	return result

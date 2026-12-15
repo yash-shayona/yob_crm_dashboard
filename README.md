@@ -14,12 +14,12 @@ bench --site manufacturing-demo.localhost install-app yob_crm_dashboard
 ```
 
 Replace `manufacturing-demo.localhost` with your site name. Frappe installs
-the required apps in ERPNext, CRM, Insights order from the bench. On a clean site,
-dashboard installation also prepares the native INR company, selling defaults,
-CRM forecasting, same-site integration, statuses and fixture masters. On an
-existing site, installation leaves shared business settings alone. Manufacturing
-import checks the site's compatibility separately. Insights loads the shipped
-workbooks through its own app-install hook.
+the required apps in ERPNext, CRM, Insights order from the bench. Installation
+syncs the app's native customizations and dashboards, including the Business
+Owner role. It does not create a profile company or import business fixtures.
+The explicit apply command prepares the selected profile's native INR company,
+selling defaults, CRM forecasting, same-site integration, statuses and masters
+before importing business fixtures. Existing compatible INR companies are reused.
 
 Use the command below to apply the full manufacturing fixture set. On an
 existing site it requires compatible shared settings, including an INR company
@@ -43,6 +43,26 @@ conflict before retrying. Activities can seed on legacy CRM without
 tables that have that column. Workbooks that query native interaction fields
 still require a CRM release with those fields and a migrated site. Open
 `/insights` on the site and choose a YOB CRM workbook.
+
+The default profile is `manufacturing`; an explicit selection is equivalent:
+
+```bash
+bench --site manufacturing-demo.localhost execute yob_crm_dashboard.demo_data.seed.run --kwargs '{"profile": "manufacturing", "dry_run": False}'
+```
+
+`it_services` is registered but its full fixture set is pending ITS02. These
+commands will reject it as incomplete until that dataset ships:
+
+```bash
+bench --site it-services.localhost execute yob_crm_dashboard.demo_data.seed.run --kwargs '{"profile": "it_services"}'
+bench --site it-services.localhost execute yob_crm_dashboard.demo_data.seed.run --kwargs '{"profile": "it_services", "dry_run": False}'
+```
+
+Use one profile per demo site. The importer checks retained demo users,
+fixture identities and tracked ownership before native setup. It refuses
+conflicting profiles and never falls back to another dataset. A fresh site
+needs no manual setup flag; apply is the only business seed path. Migration
+does not replay an import.
 
 For sites that previously used Demo Data Manager, run the ordinary app
 migration. Its upgrade patch takes a database backup before removing the
@@ -102,7 +122,7 @@ bench --site YOUR_SITE execute yob_crm_dashboard.demo_data.seed.run --kwargs "{'
 bench --site YOUR_SITE execute yob_crm_dashboard.demo_data.seed.run --kwargs "{'dry_run': False, 'hsn_codes': $(cat ./approved-hsn.json)}"
 ```
 
-### Remove manufacturing demo data
+### Remove tracked demo data
 
 Upgrade existing app installations with the normal site migration to sync the
 ownership DocType before using the new import or cleanup commands.

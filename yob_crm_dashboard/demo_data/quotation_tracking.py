@@ -21,10 +21,10 @@ from erpnext.crm.frappe_crm_api import contact_exists
 from erpnext.selling.doctype.quotation.quotation import make_sales_order
 from frappe.utils import cint, getdate, nowdate
 
+from . import profiles
 from .quotations import _check, _money, _settings
 from .safety import SeedResult
 
-PROFILE = "manufacturing"
 CASE_STATUS = {
 	"full_order": "Ordered",
 	"partial_order": "Partially Ordered",
@@ -88,9 +88,7 @@ class CasePlan:
 
 
 def _dataset(name):
-	root = Path(frappe.get_app_path("yob_crm_dashboard", "demo_data", PROFILE))
-	with (root / f"{name}.json").open(encoding="utf-8") as source:
-		return json.load(source)
+	return profiles.load(name)
 
 
 def _fixture():
@@ -98,25 +96,31 @@ def _fixture():
 	cases = data.get("cases")
 	_check(
 		data.get("schema_version") == 1
-		and data.get("profile") == PROFILE
+		and data.get("profile") == profiles.get().key
 		and data.get("currency") == "INR"
 		and data.get("quotation_lost_reason") == "Price"
 		and isinstance(cases, list)
-		and len(cases) == len(CASE_STATUS)
+		and bool(cases)
 		and all(isinstance(case, dict) for case in cases),
 		"Invalid D06 quotation tracking fixture.",
 	)
-	for key, expected in (
-		("case", set(CASE_STATUS)),
-		("lead", None),
-		("deal", None),
+	for key in (
+		"case",
+		"lead" if profiles.get().key == "manufacturing" else "lead_id",
 	):
 		values = [case.get(key) for case in cases]
 		_check(
 			all(isinstance(value, str) and value for value in values)
-			and len(set(values)) == len(cases)
-			and (expected is None or set(values) == expected),
+			and (key == "case" or len(set(values)) == len(cases))
+			and (key != "case" or set(values) <= set(CASE_STATUS)),
 			f"Invalid or duplicate D06 fixture {key}.",
+		)
+	if profiles.get().key == "manufacturing":
+		_check(
+			len(cases) == len(CASE_STATUS)
+			and {case["case"] for case in cases} == set(CASE_STATUS)
+			and len({case.get("deal") for case in cases}) == len(cases),
+			"Invalid legacy manufacturing quotation cases.",
 		)
 
 	for case in cases:
@@ -783,11 +787,29 @@ def _reconcile(results, today):
 	)
 
 
+def _case_lead_id(case):
+	if profiles.get().key == "manufacturing":
+		# Shipped D06 cases retain legacy CRM autonames.
+		_check(
+			case["lead"].startswith("CRM-LEAD-")
+			and case["deal"].startswith("CRM-DEAL-")
+			and case["lead"].rsplit("-", 1)[1] == case["deal"].rsplit("-", 1)[1],
+			"Invalid legacy case reference.",
+		)
+		return "MFG-L-" + case["lead"].rsplit("-", 1)[1][-3:]
+	return case["lead_id"]
+
+
 def _run(dry_run):
 	reason, specs = _fixture()
 	leads = {row["id"]: row["email"] for row in _dataset("leads")["leads"]}
+	deal_fixture_ids = {row["lead_id"] for row in _dataset("deals")["deals"]}
 	for case in specs:
-		fixture_id = "MFG-L-" + case["lead"].rsplit("-", 1)[1][-3:]
+		fixture_id = _case_lead_id(case)
+		_check(
+			fixture_id in leads and fixture_id in deal_fixture_ids,
+			f"Unknown case lead: {fixture_id}.",
+		)
 		names = frappe.get_all("CRM Lead", {"email": leads[fixture_id]}, pluck="name", limit=2)
 		_check(len(names) == 1, f"{fixture_id}: missing or ambiguous lead.")
 		case["lead"] = names[0]
@@ -884,7 +906,7 @@ def _run(dry_run):
 	return SeedResult(len(plans), len(completed), 0)
 
 
-def import_quotation_tracking(dry_run=True):
+def import_quotation_tracking(dry_run=True, profile="manufacturing"):
 	from .seed import run_dataset
 
-	return run_dataset(_run, dry_run=dry_run)
+	return run_dataset(_run, dry_run=dry_run, profile=profile)

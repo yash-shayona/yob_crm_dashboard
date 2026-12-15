@@ -2,21 +2,12 @@ import json
 
 import frappe
 
+from . import profiles
 from .safety import SeedResult, refuse_mixed_seed, require_no_assignment_email
 
 
-def load_products(profile="manufacturing"):
-	if profile != "manufacturing":
-		frappe.throw("Unsupported demo profile.")
-	path = frappe.get_app_path(
-		"yob_crm_dashboard",
-		"demo_data",
-		profile,
-		"products.json",
-	)
-
-	with open(path, encoding="utf-8") as file:
-		return json.load(file)
+def load_products(profile=None):
+	return profiles.load("products", profile)
 
 
 def preview_products(profile="manufacturing"):
@@ -125,11 +116,11 @@ def _product_hsn_codes(products, supplied=None):
 	from india_compliance.gst_india.utils import get_hsn_settings
 
 	if supplied is not None and not isinstance(supplied, dict):
-		frappe.throw("hsn_codes must map manufacturing Item codes to HSN/SAC strings.")
+		frappe.throw("hsn_codes must map demo Item codes to HSN/SAC strings.")
 	supplied = supplied or {}
 	fixture_codes = {product["code"] for product in load_products()["products"]}
 	if supplied.keys() - fixture_codes:
-		frappe.throw("hsn_codes contains an unknown manufacturing Item code.")
+		frappe.throw("hsn_codes contains an unknown demo Item code.")
 
 	mandatory, _ = get_hsn_settings()
 	has_fixture_codes = any(product.get("gst_hsn_code") for product in products)
@@ -314,18 +305,8 @@ def _import_products(item_group, *, dry_run, limit=None, hsn_codes=None):
 	return SeedResult(planned, created, skipped)
 
 
-def load_masters(profile="manufacturing"):
-	if profile != "manufacturing":
-		frappe.throw("Unsupported demo profile.")
-	path = frappe.get_app_path(
-		"yob_crm_dashboard",
-		"demo_data",
-		profile,
-		"masters.json",
-	)
-
-	with open(path, encoding="utf-8") as file:
-		return json.load(file)
+def load_masters(profile=None):
+	return profiles.load("masters", profile)
 
 
 def _import_masters(*, dry_run):
@@ -367,15 +348,7 @@ def _import_masters(*, dry_run):
 
 
 def _load_users():
-	path = frappe.get_app_path(
-		"yob_crm_dashboard",
-		"demo_data",
-		"manufacturing",
-		"users.json",
-	)
-
-	with open(path, encoding="utf-8") as file:
-		return json.load(file)
+	return profiles.load("users")
 
 
 def _import_users(*, dry_run):
@@ -458,15 +431,7 @@ def _import_users(*, dry_run):
 
 
 def _import_organizations(*, dry_run, limit=None):
-	path = frappe.get_app_path(
-		"yob_crm_dashboard",
-		"demo_data",
-		"manufacturing",
-		"organizations.json",
-	)
-
-	with open(path, encoding="utf-8") as file:
-		data = json.load(file)
+	data = profiles.load("organizations")
 
 	organizations = data["organizations"]
 
@@ -594,15 +559,7 @@ def _import_leads(*, dry_run, limit=None):
 
 	from frappe.utils import now_datetime
 
-	path = frappe.get_app_path(
-		"yob_crm_dashboard",
-		"demo_data",
-		"manufacturing",
-		"leads.json",
-	)
-
-	with open(path, encoding="utf-8") as file:
-		leads = json.load(file)["leads"]
+	leads = profiles.load("leads")["leads"]
 
 	fixture_emails = {lead["email"] for lead in leads}
 	if limit is not None:

@@ -5,15 +5,14 @@ import json
 import frappe
 from frappe.utils import get_first_day, get_last_day, nowdate
 
+from . import profiles
 from .safety import SeedResult, refuse_mixed_seed
 
 DOCTYPE = "CRM Sales Target"
 
 
 def _fixture(filename):
-	path = frappe.get_app_path("yob_crm_dashboard", "demo_data", "manufacturing", filename)
-	with open(path, encoding="utf-8") as stream:
-		return json.load(stream)
+	return profiles.load(filename.removesuffix(".json"))
 
 
 def _import_sales_targets(*, dry_run=True):
@@ -24,10 +23,10 @@ def _import_sales_targets(*, dry_run=True):
 	fixture = _fixture("sales_targets.json")
 	if (fixture["schema_version"], fixture["profile"], fixture["currency"]) != (
 		1,
-		"manufacturing",
+		profiles.get().key,
 		"INR",
 	):
-		frappe.throw("Invalid manufacturing sales target fixture.")
+		frappe.throw("Invalid demo sales target fixture.")
 	users = {user["email"]: user for user in _fixture("users.json")}
 	targets = fixture["targets"]
 	owners = {row["salesperson"] for row in targets}
@@ -54,14 +53,20 @@ def _import_sales_targets(*, dry_run=True):
 
 	# Recover the window from stable existing document names, including legacy
 	# imports. Repeated imports in a later month must use that same window.
-	cohort = set(frappe.get_all(DOCTYPE, filters={"name": ["like", "MFG-TARGET-%"]}, pluck="name"))
+	cohort = set(
+		frappe.get_all(
+			DOCTYPE,
+			filters={"name": ["like", profiles.get().target_prefix + "%"]},
+			pluck="name",
+		)
+	)
 	anchor = nowdate()
 	if cohort:
 		latest = max(cohort)
 		try:
-			anchor = get_first_day(latest[len("MFG-TARGET-") :][:7] + "-01")
+			anchor = get_first_day(latest[len(profiles.get().target_prefix) :][:7] + "-01")
 		except TypeError, ValueError:
-			frappe.throw(f"Invalid manufacturing target identity: {latest}.")
+			frappe.throw(f"Invalid demo target identity: {latest}.")
 
 	pending = []
 	existing = 0
@@ -74,7 +79,7 @@ def _import_sales_targets(*, dry_run=True):
 		keys.add((owner, offset))
 		start = get_first_day(anchor, d_months=offset)
 		end = get_last_day(start)
-		identity = f"MFG-TARGET-{start:%Y-%m}-{owner}"
+		identity = f"{profiles.get().target_prefix}{start:%Y-%m}-{owner}"
 		identities.add(identity)
 		values = dict(
 			salesperson=owner,
@@ -111,7 +116,7 @@ def _import_sales_targets(*, dry_run=True):
 	if len(keys) != 4 * len(owners):
 		frappe.throw("Each fixture salesperson must cover all four months.")
 	if unexpected := cohort - identities:
-		frappe.throw(f"Unexpected manufacturing target identities: {', '.join(sorted(unexpected)[:5])}.")
+		frappe.throw(f"Unexpected demo target identities: {', '.join(sorted(unexpected)[:5])}.")
 	refuse_mixed_seed("sales targets", [identity for _, identity in pending], existing)
 	if not dry_run:
 		for doc, identity in pending:
@@ -119,7 +124,7 @@ def _import_sales_targets(*, dry_run=True):
 	return SeedResult(len(pending), 0 if dry_run else len(pending), existing)
 
 
-def import_sales_targets(dry_run=True):
+def import_sales_targets(dry_run=True, profile="manufacturing"):
 	from .seed import run_dataset
 
-	return run_dataset(_import_sales_targets, dry_run=dry_run)
+	return run_dataset(_import_sales_targets, dry_run=dry_run, profile=profile)

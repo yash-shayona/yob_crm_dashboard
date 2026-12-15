@@ -12,6 +12,7 @@ from crm.fcrm.doctype.erpnext_crm_settings.erpnext_crm_settings import (
 )
 from frappe.utils import cint, getdate, nowdate
 
+from . import profiles
 from .safety import SeedResult, refuse_mixed_seed
 
 KINDS = {"pending": 1, "expired": 1, "draft": 0, "cancelled": 2}
@@ -27,16 +28,13 @@ def _money(value):
 
 
 def _load():
-	path = frappe.get_app_path("yob_crm_dashboard", "demo_data", "manufacturing", "quotations.json")
-	with open(path, encoding="utf-8") as file:
-		data = json.load(file)
+	data = profiles.load("quotations")
 	rows = data["quotations"]
 	_check(
 		data["schema_version"] == 1
-		and data["profile"] == "manufacturing"
+		and data["profile"] == profiles.get().key
 		and data["currency"] == "INR"
-		and len(rows) == 30
-		and len({row["lead_email"] for row in rows}) == 30,
+		and len({row["lead_email"] for row in rows}) == len(rows),
 		"Invalid quotation dataset.",
 	)
 	return rows
@@ -264,7 +262,7 @@ def _import_quotations(*, dry_run, limit=None):
 	return SeedResult(planned, created, skipped)
 
 
-def import_quotations(limit=None, dry_run=True):
+def import_quotations(limit=None, dry_run=True, profile="manufacturing"):
 	from .seed import run_dataset
 
-	return run_dataset(_import_quotations, dry_run=dry_run, limit=limit)
+	return run_dataset(_import_quotations, dry_run=dry_run, limit=limit, profile=profile)

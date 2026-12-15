@@ -3,7 +3,7 @@
 import frappe
 from frappe.utils import cint, getdate
 
-from . import deals, loader, quotation_tracking, quotations
+from . import deals, loader, profiles, quotation_tracking, quotations
 from .safety import check_write_environment
 
 DEFAULT_ITEM_GROUP = "Products"
@@ -47,7 +47,7 @@ def _company():
 	companies = frappe.get_all("Company", fields=["name", "default_currency"], limit=2)
 	if companies:
 		if len(companies) != 1 or companies[0].default_currency != "INR":
-			frappe.throw("Manufacturing setup requires a single INR company.")
+			frappe.throw("Demo setup requires a single INR company.")
 		return companies[0].name
 	return None
 
@@ -57,11 +57,12 @@ def _make_company():
 
 	today = getdate()
 	year = today.year - (today.month < 4)
-	name = "YOB Demo Manufacturing"
+	config = profiles.get()
+	name = config.company
 	setup_complete(
 		frappe._dict(
 			company_name=name,
-			company_abbr="YDM",
+			company_abbr=config.abbreviation,
 			country="India",
 			currency="INR",
 			chart_of_accounts="Standard",
@@ -76,7 +77,7 @@ def item_group():
 	codes = [row["code"] for row in loader.load_products()["products"]]
 	groups = set(frappe.get_all("Item", filters={"name": ["in", codes]}, pluck="item_group"))
 	if len(groups) > 1:
-		frappe.throw("Existing manufacturing products use multiple Item Groups. Review their fixture links.")
+		frappe.throw("Existing demo products use multiple Item Groups. Review their fixture links.")
 	return next(iter(groups), DEFAULT_ITEM_GROUP)
 
 
@@ -117,7 +118,7 @@ def _statuses(populated):
 	}
 	for doctype, types in (
 		("CRM Lead Status", lead_types),
-		("CRM Deal Status", deals.STATUS_TYPES),
+		("CRM Deal Status", profiles.status_types()),
 	):
 		for status, expected in types.items():
 			current = frappe.db.get_value(doctype, status, "type")
@@ -125,6 +126,36 @@ def _statuses(populated):
 				frappe.throw(f"{doctype} {status!r} has type {current!r}. Expected {expected!r}.")
 	add_default_lead_statuses()
 	add_default_deal_statuses()
+	if profiles.get().key == "it_services":
+		for position, (stage, kind, probability) in enumerate(profiles.get().stages, 1):
+			row = frappe.db.get_value("CRM Deal Status", stage, ["type", "probability"], as_dict=True)
+			if row:
+				if row.type != kind:
+					frappe.throw(f"CRM Deal Status {stage!r} conflicts with the selected pipeline.")
+				if float(row.probability or 0) != probability:
+					if (
+						stage != "Negotiation"
+						or float(row.probability or 0) != 70
+						or frappe.db.exists("CRM Deal", {})
+					):
+						frappe.throw(
+							f"CRM Deal Status {stage!r} probability conflicts with the selected pipeline."
+						)
+					doc = frappe.get_doc("CRM Deal Status", stage)
+					doc.probability = probability
+					doc.save()
+				continue
+			frappe.get_doc(
+				dict(
+					doctype="CRM Deal Status",
+					deal_status=stage,
+					type=kind,
+					probability=probability,
+					position=position,
+					color="gray",
+				)
+			).insert()
+		return
 	if not frappe.db.exists("CRM Deal Status", "On Hold"):
 		position_on_hold = 6
 		if populated:
@@ -150,7 +181,25 @@ def _statuses(populated):
 		).insert()
 
 
+def _check_stage_conflicts():
+	if profiles.get().key != "it_services":
+		return
+	established = frappe.db.exists("CRM Deal", {})
+	for stage, kind, probability in profiles.get().stages:
+		row = frappe.db.get_value("CRM Deal Status", stage, ["type", "probability"], as_dict=True)
+		if not row:
+			continue
+		current = float(row.probability or 0)
+		if row.type != kind or (
+			current != probability and (stage != "Negotiation" or current != 70 or established)
+		):
+			frappe.throw(f"CRM Deal Status {stage!r} conflicts with the selected pipeline.")
+
+
 def prepare():
+	profiles.validate()
+	profiles.require_single_site_profile()
+	_check_stage_conflicts()
 	populated = _business_data()
 	check_write_environment(
 		{
@@ -277,23 +326,17 @@ def verify(group):
 def after_sync():
 	from shlex import quote
 
-	from frappe.automation_engine.settings import skip_automations
-
-	# An existing site can install the dashboards independently of demo readiness.
-	# Shared settings on such sites are only checked by the explicit import.
 	site = frappe.local.site
-	if _business_data() or frappe.db.exists("Company", {}):
-		print(f"{APP} on {site}: dashboards installed. Preview demo import to check compatibility.")
-	else:
-		with skip_automations():
-			prepare()
-		print(f"{APP} on {site}: native manufacturing setup ready. Demo import pending.")
+	print(f"{APP} on {site}: dashboards installed. Profile setup runs during explicit apply.")
 
 	command = f"bench --site {quote(site)} execute {APP}.demo_data"
 	print("Preview demo import:")
 	print(f"  {command}.seed.run")
 	print("Import manufacturing demo data:")
 	print(f"""  {command}.seed.run --kwargs '{{"dry_run": False}}'""")
+	print("IT Services fixture set pending ITS02; preview and apply are unavailable until it ships.")
+	print(f"""  {command}.seed.run --kwargs '{{"profile": "it_services"}}'""")
+	print(f"""  {command}.seed.run --kwargs '{{"profile": "it_services", "dry_run": False}}'""")
 	print_cleanup_commands()
 	insights = (frappe.conf.insights_path or "insights").strip("/")
 	print(f"Open /{insights} on {site} and select a YOB CRM dashboard.")

@@ -9,7 +9,7 @@ from html import unescape
 import frappe
 from frappe.utils import get_datetime, now_datetime
 
-from . import ownership
+from . import ownership, profiles
 from .safety import SeedResult, refuse_mixed_seed
 
 CALL_DOCTYPE = "CRM Call Log"
@@ -22,18 +22,15 @@ def _check(condition, message):
 
 
 def _load():
-	path = frappe.get_app_path("yob_crm_dashboard", "demo_data", "manufacturing", "activities.json")
-	with open(path, encoding="utf-8") as file:
-		data = json.load(file)
+	data = profiles.load("activities")
 	_check(
-		data["profile"] == "manufacturing" and data["schema_version"] == 1,
+		data["profile"] == profiles.get().key and data["schema_version"] == 1,
 		"Invalid activity dataset.",
 	)
 	calls, notes = data["calls"], data["notes"]
 	_check(
-		len(calls) == len({row["id"] for row in calls}) == 240
-		and len(notes) == len({row["id"] for row in notes}) == 180,
-		"Expected 240 unique calls and 180 unique notes.",
+		len(calls) == len({row["id"] for row in calls}) and len(notes) == len({row["id"] for row in notes}),
+		"Expected unique calls and notes.",
 	)
 	_check(
 		len({(r["reference_doctype"], r["lead_email"], r["title"]) for r in notes}) == len(notes),
@@ -350,7 +347,7 @@ def _import_activities(*, dry_run, limit=None):
 	)
 
 
-def import_activities(limit=None, dry_run=True):
+def import_activities(limit=None, dry_run=True, profile="manufacturing"):
 	from .seed import run_dataset
 
-	return run_dataset(_import_activities, dry_run=dry_run, limit=limit)
+	return run_dataset(_import_activities, dry_run=dry_run, limit=limit, profile=profile)

@@ -8,40 +8,8 @@ import frappe
 from crm.fcrm.doctype.crm_lead.crm_lead import convert_to_deal
 from frappe.utils import cint, get_datetime, now_datetime
 
+from . import profiles
 from .safety import SeedResult, refuse_mixed_seed, require_no_assignment_email
-
-STATUS_TYPES = {
-	"Qualification": "Open",
-	"Demo/Making": "Ongoing",
-	"Proposal/Quotation": "Ongoing",
-	"Negotiation": "Ongoing",
-	"Ready to Close": "Ongoing",
-	"On Hold": "On Hold",
-	"Won": "Won",
-	"Lost": "Lost",
-}
-
-STAGE_PATHS = {
-	"Qualification": [],
-	"Demo/Making": ["Qualification"],
-	"Proposal/Quotation": ["Qualification", "Demo/Making"],
-	"Negotiation": ["Qualification", "Demo/Making", "Proposal/Quotation"],
-	"Ready to Close": [
-		"Qualification",
-		"Demo/Making",
-		"Proposal/Quotation",
-		"Negotiation",
-	],
-	"On Hold": ["Qualification", "Demo/Making", "Proposal/Quotation"],
-	"Won": [
-		"Qualification",
-		"Demo/Making",
-		"Proposal/Quotation",
-		"Negotiation",
-		"Ready to Close",
-	],
-	"Lost": ["Qualification", "Demo/Making", "Proposal/Quotation", "Negotiation"],
-}
 
 
 def _check(condition, message):
@@ -50,17 +18,15 @@ def _check(condition, message):
 
 
 def _load():
-	path = frappe.get_app_path("yob_crm_dashboard", "demo_data", "manufacturing", "deals.json")
-	with open(path, encoding="utf-8") as file:
-		data = json.load(file)
+	data = profiles.load("deals")
 	_check(
-		data["profile"] == "manufacturing" and data["currency"] == "INR",
+		data["profile"] == profiles.get().key and data["currency"] == "INR",
 		"Invalid demo dataset.",
 	)
 	rows = data["deals"]
 	_check(
-		len(rows) == 120 and len({r["lead_email"] for r in rows}) == 120,
-		"Expected 120 unique conversion candidates.",
+		bool(rows) and len({r["lead_email"] for r in rows}) == len(rows),
+		"Expected unique conversion candidates.",
 	)
 	return rows
 
@@ -83,7 +49,7 @@ def _check_settings():
 	for field in ("custom_last_manual_contact_at", "custom_hold_until"):
 		_check(frappe.get_meta("CRM Deal").has_field(field), f"Missing Deal field: {field}")
 	probabilities = {}
-	for status, status_type in STATUS_TYPES.items():
+	for status, status_type in profiles.status_types().items():
 		row = frappe.db.get_value("CRM Deal Status", status, ["type", "probability"], as_dict=True)
 		_check(row and row.type == status_type, f"Invalid Deal status: {status}")
 		probability = float(row.probability or 0)
@@ -286,7 +252,7 @@ def _history(lead, spec, now):
 	start = max(get_datetime(lead.creation), get_datetime(qualified[0].from_date))
 	_check(start <= now, f"Future qualification date: {lead.name}")
 	status = spec["status"]
-	stages = STAGE_PATHS[status]
+	stages = profiles.stage_paths()[status]
 	stage_at = max(start, now - timedelta(days=spec["stage_days_ago"])) if stages else start
 	logs = []
 	# Native CRM inserts the final/current interval; seed only the preceding intervals.
@@ -297,9 +263,9 @@ def _history(lead, spec, now):
 		logs.append(
 			{
 				"from": previous,
-				"from_type": STATUS_TYPES[previous],
+				"from_type": profiles.status_types()[previous],
 				"to": next_status,
-				"to_type": STATUS_TYPES[next_status],
+				"to_type": profiles.status_types()[next_status],
 				"from_date": start_at,
 				"to_date": end_at,
 				"duration": (end_at - start_at).total_seconds(),
@@ -445,7 +411,7 @@ def _import_deals(*, dry_run, limit=None):
 	return SeedResult(planned, created, skipped)
 
 
-def import_deals(limit=None, dry_run=True):
+def import_deals(limit=None, dry_run=True, profile="manufacturing"):
 	from .seed import run_dataset
 
-	return run_dataset(_import_deals, dry_run=dry_run, limit=limit)
+	return run_dataset(_import_deals, dry_run=dry_run, limit=limit, profile=profile)

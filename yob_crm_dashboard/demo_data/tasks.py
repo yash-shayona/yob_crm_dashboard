@@ -7,6 +7,7 @@ from datetime import datetime, time, timedelta
 import frappe
 from frappe.utils import get_datetime, now_datetime
 
+from . import profiles
 from .safety import SeedResult, refuse_mixed_seed, require_no_assignment_email
 
 OPEN_TASK_STATUSES = {"Backlog", "Todo", "In Progress"}
@@ -19,16 +20,14 @@ def _check(condition, message):
 
 
 def _load():
-	path = frappe.get_app_path("yob_crm_dashboard", "demo_data", "manufacturing", "tasks.json")
-	with open(path, encoding="utf-8") as file:
-		data = json.load(file)
+	data = profiles.load("tasks")
 	rows = data["tasks"]
 	_check(
-		data["profile"] == "manufacturing"
+		data["profile"] == profiles.get().key
 		and data["schema_version"] == 1
-		and len(rows) == 360
-		and len({row["id"] for row in rows}) == 360
-		and len({(row["reference_doctype"], row["lead_email"], row["title"]) for row in rows}) == 360,
+		and bool(rows)
+		and len({row["id"] for row in rows}) == len(rows)
+		and len({(row["reference_doctype"], row["lead_email"], row["title"]) for row in rows}) == len(rows),
 		"Invalid task dataset.",
 	)
 	return rows
@@ -328,7 +327,7 @@ def _import_tasks(*, dry_run, limit=None):
 	return SeedResult(planned, created, skipped)
 
 
-def import_tasks(limit=None, dry_run=True):
+def import_tasks(limit=None, dry_run=True, profile="manufacturing"):
 	from .seed import run_dataset
 
-	return run_dataset(_import_tasks, dry_run=dry_run, limit=limit)
+	return run_dataset(_import_tasks, dry_run=dry_run, limit=limit, profile=profile)

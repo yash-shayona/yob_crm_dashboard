@@ -11,6 +11,7 @@ from . import (
 	bootstrap,
 	deals,
 	loader,
+	profiles,
 	quotation_tracking,
 	quotations,
 	sales_activity,
@@ -47,23 +48,27 @@ BUSINESS_WRITES = {
 }
 
 
-def run(dry_run=True, hsn_codes=None):
+def run(dry_run=True, hsn_codes=None, profile="manufacturing"):
 	"""Preview the available preflights, or explicitly prepare and seed the site."""
 	require_boolean(dry_run)
+	require_profile(profile)
 	frappe.only_for("System Manager")
 	if bootstrap.APP not in frappe.get_installed_apps():
 		frappe.throw("Install yob_crm_dashboard on this site before importing.")
 
 	def seed():
 		def step(label, importer, *dependencies):
-			print(f"Manufacturing demo on {frappe.local.site} — {label}", flush=True)
+			print(
+				f"{profiles.get().key} demo on {frappe.local.site} — {label}",
+				flush=True,
+			)
 			if dry_run and not all(dependencies):
 				print("Preflight deferred until the preceding fixture data is available.")
 				return False
 			try:
 				result = importer(dry_run=dry_run)
 			except Exception as error:
-				error.add_note(f"Manufacturing dataset: {label}.")
+				error.add_note(f"{profiles.get().key} dataset: {label}.")
 				raise
 			print(
 				f"Planned {result.planned}, created or updated {result.created}, existing {result.existing}."
@@ -93,22 +98,26 @@ def run(dry_run=True, hsn_codes=None):
 		step("Sales targets", sales_targets._import_sales_targets, users)
 
 	def preflight():
+		profiles.validate()
+		profiles.require_single_site_profile()
 		loader._product_hsn_codes(loader.load_products()["products"], hsn_codes)
 
-	if dry_run:
-		with frappe.db.read_only():
-			preflight()
-			bootstrap.verify(bootstrap.item_group())
-			seed()
-		return
+	with profiles.selected(profile):
+		if dry_run:
+			with frappe.db.read_only():
+				preflight()
+				if not frappe.db.exists("Company", {}):
+					print(
+						"Native INR company and profile prerequisites will be prepared during explicit apply."
+					)
+					return
+				bootstrap.verify(bootstrap.item_group())
+				seed()
+			return
 
-	_apply(
-		seed,
-		prepare=True,
-		preflight=preflight,
-	)
-	print(f"Manufacturing demo import complete on {frappe.local.site}.")
-	bootstrap.print_cleanup_commands()
+		_apply(seed, prepare=True, preflight=preflight)
+		print(f"{profiles.get().key.replace('_', ' ').title()} demo import complete on {frappe.local.site}.")
+		bootstrap.print_cleanup_commands()
 
 
 def run_dataset(importer, *, dry_run, profile="manufacturing", limit=None, **kwargs):
@@ -123,10 +132,16 @@ def run_dataset(importer, *, dry_run, profile="manufacturing", limit=None, **kwa
 	def seed():
 		return importer(dry_run=dry_run, **kwargs).__dict__
 
-	if dry_run:
-		with frappe.db.read_only():
-			return seed()
-	return _apply(seed, prepare=False)
+	def preflight():
+		profiles.validate()
+		profiles.require_single_site_profile()
+
+	with profiles.selected(profile):
+		if dry_run:
+			with frappe.db.read_only():
+				preflight()
+				return seed()
+		return _apply(seed, prepare=False, preflight=preflight)
 
 
 def _apply(importer, *, prepare, preflight=None):
@@ -160,14 +175,12 @@ def write_transaction(operation, *, prepare=False, write_types=(), preflight=Non
 		or frappe.flags.in_install
 		or frappe.flags.in_migrate
 	):
-		frappe.throw("Run manufacturing import or cleanup from Bench in a fresh MariaDB transaction.")
+		frappe.throw("Run demo import or cleanup from Bench in a fresh MariaDB transaction.")
 
 	# MariaDB owns this lock across the setup commit and the seed transaction.
 	lock = "yob_manufacturing_" + sha256(frappe.conf.db_name.encode()).hexdigest()[:32]
 	if not db.sql("SELECT GET_LOCK(%s, 0)", lock)[0][0]:
-		frappe.throw(
-			"Another manufacturing import or cleanup is active on this site. Retry after it finishes."
-		)
+		frappe.throw("Another demo import or cleanup is active on this site. Retry after it finishes.")
 
 	ready = False
 
@@ -201,7 +214,7 @@ def write_transaction(operation, *, prepare=False, write_types=(), preflight=Non
 			return result
 	except Exception as error:
 		db.rollback()
-		error.add_note(f"Manufacturing operation stopped during {phase} on {frappe.local.site}.")
+		error.add_note(f"Demo operation stopped during {phase} on {frappe.local.site}.")
 		raise
 	finally:
 		db.sql("SELECT RELEASE_LOCK(%s)", lock)

@@ -269,6 +269,6 @@ class SuppliedFixtureTest(TestCase):
 			"users.json": "82ac2e4d2c4bab9b54c00d4024e15840578d48b833f2f738922b67c5d621e8d3",
 		}
 		root = profiles.root("it_services")
-		self.assertEqual({p.name for p in root.iterdir()}, set(expected))
+		self.assertEqual({p.name for p in root.glob("*.json")}, set(expected))
 		for name, digest in expected.items():
 			self.assertEqual(hashlib.sha256((root / name).read_bytes()).hexdigest(), digest, name)

@@ -3,7 +3,7 @@
 ## Baseline and scope
 
 Branch `main`, starting HEAD `babbabc7622866145b02df198ba9861ad7ed339f` (ITS01 report correction), following ITS01 implementation `007b6ef20a483ebf5016e9c4b18426a42a12b5e6`.
-Initially no tracked changes; task document, its Zone.Identifier companion, supplied bundle directory and destination `it_services/` were untracked. The destination already held exactly the 11 supplied JSONs. Each SHA-256 matched `validation-summary.json` before implementation, so no copy, overwrite or regeneration was necessary. The task document is included unchanged; bundle support files are retained outside the commit. The Zone.Identifier companion is excluded.
+Initially no tracked changes; task document, its Zone.Identifier companion, supplied bundle directory and destination `it_services/` were untracked. The destination already held exactly the 11 supplied JSONs. Each SHA-256 matched `validation-summary.json` before implementation, so no copy, overwrite or regeneration was necessary. The task document is included unchanged; bundle support files were used for verification and excluded from the commit. The Zone.Identifier companion is excluded.
 
 Installed bench source versions: Frappe 16.65.0, ERPNext 16.63.0, CRM 16.8.0, Insights 3.52.1, India Compliance 16.12.0, this app 0.0.1. Versions were read from local package sources; no site configuration or installed-site records were queried.
 
@@ -100,7 +100,7 @@ These manifest digests use an explicitly stated serialization and should not be 
 
 ## Native-live status, deviations and handoff
 
-Implementation is locally verified, pending reviewer acceptance. No site was created, installed, migrated, seeded, cleaned or configured. No live business data was read or written. No production tests, builds or services were run. No task-owned background processes remain; no user-owned processes were stopped. The supplied support bundle remains intact and uncommitted. The temporary pre-change hash manifest is removed after reporting.
+Implementation is locally verified, pending reviewer acceptance. No site was created, installed, migrated, seeded, cleaned or configured. No live business data was read or written. No production tests, builds or services were run. No task-owned background processes remain; no user-owned processes were stopped. The supplied support bundle was excluded from the implementation commit. A post-commit workspace check found that untracked bundle and the Zone.Identifier companion were no longer present; no removal command was issued for those supplied paths. The committed regression retains every supplied fixture digest, and this report retains the verified summary results. The temporary pre-change hash manifest is removed after reporting.
 
 No local test blockers remain. The pre-existing fixture destination made copying unnecessary; the validator required a temporary adjacent-directory layout; formatter differences are documented above. D09 conversion still uses manufacturing-specific stage expressions, unchanged by this task. ITS03 requires owner-authorized dedicated fresh IT site import, native graph/count and repeat-apply verification, D09 compatibility review, all 14 dashboard checks and direct-access permission checks for owner, manager and salesperson. Local tests do not establish these live outcomes.
 

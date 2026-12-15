@@ -123,6 +123,7 @@ def run(dry_run=True, hsn_codes=None, profile="manufacturing"):
 		bootstrap.print_cleanup_commands()
 
 
+@console.pretty_result
 def run_dataset(importer, *, dry_run, profile="manufacturing", limit=None, **kwargs):
 	"""Keep the individual Bench entry points available with their native preflights."""
 	require_boolean(dry_run)

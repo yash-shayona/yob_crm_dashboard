@@ -9,7 +9,7 @@ import frappe
 from frappe.model.dynamic_links import get_dynamic_links
 from frappe.model.rename_doc import get_link_fields
 
-from . import ownership, profiles, seed
+from . import console, ownership, profiles, seed
 
 # The ERPNext integration and Frappe timeline also store references in Data
 # fields. Native Link validation alone does not cover those.
@@ -164,6 +164,7 @@ def _plan(*, lock_rows=False):
 	return result, ordered, targets
 
 
+@console.pretty_result
 def preview():
 	"""Summarize the tracked cleanup plan and show its confirmation value."""
 	frappe.only_for("System Manager")
@@ -196,6 +197,7 @@ def preview():
 	return result
 
 
+@console.pretty_result
 def diagnose_task(name):
 	"""Explain a flagged CRM Task without writing or returning its contents."""
 	frappe.only_for("System Manager")
@@ -255,6 +257,7 @@ def _backup():
 	return backup.backup_path_db
 
 
+@console.pretty_result
 def apply(confirmation=None):
 	"""Revalidate the exact preview, back up the database and delete atomically."""
 	print("Demo cleanup: validating tracked records...", flush=True)

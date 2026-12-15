@@ -1,0 +1,2406 @@
+{
+  "profile": "it_services",
+  "currency": "INR",
+  "organizations": [
+    {
+      "id": "ITS-ORG-001",
+      "organization_name": "Aarvexa Precision Works",
+      "industry": "Manufacturing",
+      "territory": "North India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 231840000,
+      "currency": "INR",
+      "company_description": "Fictional manufacturing prospect exploring software and digital operations improvements in North India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-001",
+          "first_name": "Aanya",
+          "last_name": "Bhat",
+          "email": "yob.its.contact001@example.com",
+          "designation": "IT Manager",
+          "department": "IT"
+        },
+        {
+          "id": "ITS-CON-151",
+          "first_name": "Aanya",
+          "last_name": "Kulkarni",
+          "email": "yob.its.contact151@example.com",
+          "designation": "HR Manager",
+          "department": "Human Resources"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-002",
+      "organization_name": "Aarvexa Retail Collective",
+      "industry": "Retail",
+      "territory": "South India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 111610000,
+      "currency": "INR",
+      "company_description": "Fictional retail prospect exploring software and digital operations improvements in South India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-002",
+          "first_name": "Aditya",
+          "last_name": "Gandhi",
+          "email": "yob.its.contact002@example.com",
+          "designation": "Operations Head",
+          "department": "Operations"
+        },
+        {
+          "id": "ITS-CON-152",
+          "first_name": "Aditya",
+          "last_name": "Mishra",
+          "email": "yob.its.contact152@example.com",
+          "designation": "Project Manager",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-003",
+      "organization_name": "Aarvexa Supply Network",
+      "industry": "Wholesale",
+      "territory": "East India",
+      "no_of_employees": "201-500",
+      "annual_revenue": 262890000,
+      "currency": "INR",
+      "company_description": "Fictional wholesale prospect exploring software and digital operations improvements in East India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-003",
+          "first_name": "Anika",
+          "last_name": "Kulkarni",
+          "email": "yob.its.contact003@example.com",
+          "designation": "Finance Manager",
+          "department": "Finance"
+        },
+        {
+          "id": "ITS-CON-153",
+          "first_name": "Anika",
+          "last_name": "Sen",
+          "email": "yob.its.contact153@example.com",
+          "designation": "IT Manager",
+          "department": "IT"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-004",
+      "organization_name": "Aarvexa Care Systems",
+      "industry": "Healthcare",
+      "territory": "Central India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 234790000,
+      "currency": "INR",
+      "company_description": "Fictional healthcare prospect exploring software and digital operations improvements in Central India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-004",
+          "first_name": "Dhruv",
+          "last_name": "Mishra",
+          "email": "yob.its.contact004@example.com",
+          "designation": "Business Owner",
+          "department": "Management"
+        },
+        {
+          "id": "ITS-CON-154",
+          "first_name": "Dhruv",
+          "last_name": "Vora",
+          "email": "yob.its.contact154@example.com",
+          "designation": "Operations Head",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-005",
+      "organization_name": "Aarvexa Learning Ventures",
+      "industry": "Education",
+      "territory": "West India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 217460000,
+      "currency": "INR",
+      "company_description": "Fictional education prospect exploring software and digital operations improvements in West India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-005",
+          "first_name": "Diya",
+          "last_name": "Sen",
+          "email": "yob.its.contact005@example.com",
+          "designation": "Procurement Manager",
+          "department": "Procurement"
+        },
+        {
+          "id": "ITS-CON-155",
+          "first_name": "Diya",
+          "last_name": "Jain",
+          "email": "yob.its.contact155@example.com",
+          "designation": "Finance Manager",
+          "department": "Finance"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-006",
+      "organization_name": "Aarvexa Property Services",
+      "industry": "Real Estate",
+      "territory": "North India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 34040000,
+      "currency": "INR",
+      "company_description": "Fictional real estate prospect exploring software and digital operations improvements in North India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-006",
+          "first_name": "Harsh",
+          "last_name": "Vora",
+          "email": "yob.its.contact006@example.com",
+          "designation": "Digital Transformation Lead",
+          "department": "IT"
+        },
+        {
+          "id": "ITS-CON-156",
+          "first_name": "Harsh",
+          "last_name": "Chauhan",
+          "email": "yob.its.contact156@example.com",
+          "designation": "Business Owner",
+          "department": "Management"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-007",
+      "organization_name": "Aarvexa Freight Solutions",
+      "industry": "Logistics",
+      "territory": "South India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 42660000,
+      "currency": "INR",
+      "company_description": "Fictional logistics prospect exploring software and digital operations improvements in South India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-007",
+          "first_name": "Ishaan",
+          "last_name": "Jain",
+          "email": "yob.its.contact007@example.com",
+          "designation": "HR Manager",
+          "department": "Human Resources"
+        },
+        {
+          "id": "ITS-CON-157",
+          "first_name": "Ishaan",
+          "last_name": "Ghosh",
+          "email": "yob.its.contact157@example.com",
+          "designation": "Procurement Manager",
+          "department": "Procurement"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-008",
+      "organization_name": "Aarvexa Advisory Group",
+      "industry": "Professional Services",
+      "territory": "East India",
+      "no_of_employees": "201-500",
+      "annual_revenue": 306840000,
+      "currency": "INR",
+      "company_description": "Fictional professional services prospect exploring software and digital operations improvements in East India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-008",
+          "first_name": "Jiya",
+          "last_name": "Chauhan",
+          "email": "yob.its.contact008@example.com",
+          "designation": "Project Manager",
+          "department": "Operations"
+        },
+        {
+          "id": "ITS-CON-158",
+          "first_name": "Jiya",
+          "last_name": "Malhotra",
+          "email": "yob.its.contact158@example.com",
+          "designation": "Digital Transformation Lead",
+          "department": "IT"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-009",
+      "organization_name": "Aarvexa Hospitality Ventures",
+      "industry": "Hospitality",
+      "territory": "Central India",
+      "no_of_employees": "201-500",
+      "annual_revenue": 234870000,
+      "currency": "INR",
+      "company_description": "Fictional hospitality prospect exploring software and digital operations improvements in Central India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-009",
+          "first_name": "Kiran",
+          "last_name": "Ghosh",
+          "email": "yob.its.contact009@example.com",
+          "designation": "IT Manager",
+          "department": "IT"
+        },
+        {
+          "id": "ITS-CON-159",
+          "first_name": "Kiran",
+          "last_name": "Pillai",
+          "email": "yob.its.contact159@example.com",
+          "designation": "HR Manager",
+          "department": "Human Resources"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-010",
+      "organization_name": "Aarvexa Digital Systems",
+      "industry": "Information Technology",
+      "territory": "North India",
+      "no_of_employees": "201-500",
+      "annual_revenue": 237090000,
+      "currency": "INR",
+      "company_description": "Fictional information technology prospect exploring software and digital operations improvements in North India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-010",
+          "first_name": "Leena",
+          "last_name": "Malhotra",
+          "email": "yob.its.contact010@example.com",
+          "designation": "Operations Head",
+          "department": "Operations"
+        },
+        {
+          "id": "ITS-CON-160",
+          "first_name": "Leena",
+          "last_name": "Singh",
+          "email": "yob.its.contact160@example.com",
+          "designation": "Project Manager",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-011",
+      "organization_name": "Nimvora Precision Works",
+      "industry": "Manufacturing",
+      "territory": "South India",
+      "no_of_employees": "201-500",
+      "annual_revenue": 379290000,
+      "currency": "INR",
+      "company_description": "Fictional manufacturing prospect exploring software and digital operations improvements in South India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-011",
+          "first_name": "Manav",
+          "last_name": "Pillai",
+          "email": "yob.its.contact011@example.com",
+          "designation": "Finance Manager",
+          "department": "Finance"
+        },
+        {
+          "id": "ITS-CON-161",
+          "first_name": "Manav",
+          "last_name": "Saxena",
+          "email": "yob.its.contact161@example.com",
+          "designation": "IT Manager",
+          "department": "IT"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-012",
+      "organization_name": "Nimvora Retail Collective",
+      "industry": "Retail",
+      "territory": "East India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 368800000,
+      "currency": "INR",
+      "company_description": "Fictional retail prospect exploring software and digital operations improvements in East India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-012",
+          "first_name": "Maya",
+          "last_name": "Singh",
+          "email": "yob.its.contact012@example.com",
+          "designation": "Business Owner",
+          "department": "Management"
+        },
+        {
+          "id": "ITS-CON-162",
+          "first_name": "Maya",
+          "last_name": "Trivedi",
+          "email": "yob.its.contact162@example.com",
+          "designation": "Operations Head",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-013",
+      "organization_name": "Nimvora Supply Network",
+      "industry": "Wholesale",
+      "territory": "Central India",
+      "no_of_employees": "201-500",
+      "annual_revenue": 199550000,
+      "currency": "INR",
+      "company_description": "Fictional wholesale prospect exploring software and digital operations improvements in Central India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-013",
+          "first_name": "Neel",
+          "last_name": "Saxena",
+          "email": "yob.its.contact013@example.com",
+          "designation": "Procurement Manager",
+          "department": "Procurement"
+        },
+        {
+          "id": "ITS-CON-163",
+          "first_name": "Neel",
+          "last_name": "Das",
+          "email": "yob.its.contact163@example.com",
+          "designation": "Finance Manager",
+          "department": "Finance"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-014",
+      "organization_name": "Nimvora Care Systems",
+      "industry": "Healthcare",
+      "territory": "West India",
+      "no_of_employees": "201-500",
+      "annual_revenue": 306370000,
+      "currency": "INR",
+      "company_description": "Fictional healthcare prospect exploring software and digital operations improvements in West India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-014",
+          "first_name": "Nidhi",
+          "last_name": "Trivedi",
+          "email": "yob.its.contact014@example.com",
+          "designation": "Digital Transformation Lead",
+          "department": "IT"
+        },
+        {
+          "id": "ITS-CON-164",
+          "first_name": "Nidhi",
+          "last_name": "Kapoor",
+          "email": "yob.its.contact164@example.com",
+          "designation": "Business Owner",
+          "department": "Management"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-015",
+      "organization_name": "Nimvora Learning Ventures",
+      "industry": "Education",
+      "territory": "North India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 228200000,
+      "currency": "INR",
+      "company_description": "Fictional education prospect exploring software and digital operations improvements in North India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-015",
+          "first_name": "Om",
+          "last_name": "Das",
+          "email": "yob.its.contact015@example.com",
+          "designation": "HR Manager",
+          "department": "Human Resources"
+        },
+        {
+          "id": "ITS-CON-165",
+          "first_name": "Om",
+          "last_name": "Menon",
+          "email": "yob.its.contact165@example.com",
+          "designation": "Procurement Manager",
+          "department": "Procurement"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-016",
+      "organization_name": "Nimvora Property Services",
+      "industry": "Real Estate",
+      "territory": "South India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 266180000,
+      "currency": "INR",
+      "company_description": "Fictional real estate prospect exploring software and digital operations improvements in South India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-016",
+          "first_name": "Pooja",
+          "last_name": "Kapoor",
+          "email": "yob.its.contact016@example.com",
+          "designation": "Project Manager",
+          "department": "Operations"
+        },
+        {
+          "id": "ITS-CON-166",
+          "first_name": "Pooja",
+          "last_name": "Reddy",
+          "email": "yob.its.contact166@example.com",
+          "designation": "Digital Transformation Lead",
+          "department": "IT"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-017",
+      "organization_name": "Nimvora Freight Solutions",
+      "industry": "Logistics",
+      "territory": "East India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 278200000,
+      "currency": "INR",
+      "company_description": "Fictional logistics prospect exploring software and digital operations improvements in East India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-017",
+          "first_name": "Reyansh",
+          "last_name": "Menon",
+          "email": "yob.its.contact017@example.com",
+          "designation": "IT Manager",
+          "department": "IT"
+        },
+        {
+          "id": "ITS-CON-167",
+          "first_name": "Reyansh",
+          "last_name": "Verma",
+          "email": "yob.its.contact167@example.com",
+          "designation": "HR Manager",
+          "department": "Human Resources"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-018",
+      "organization_name": "Nimvora Advisory Group",
+      "industry": "Professional Services",
+      "territory": "Central India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 399730000,
+      "currency": "INR",
+      "company_description": "Fictional professional services prospect exploring software and digital operations improvements in Central India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-018",
+          "first_name": "Riya",
+          "last_name": "Reddy",
+          "email": "yob.its.contact018@example.com",
+          "designation": "Operations Head",
+          "department": "Operations"
+        },
+        {
+          "id": "ITS-CON-168",
+          "first_name": "Riya",
+          "last_name": "Naik",
+          "email": "yob.its.contact168@example.com",
+          "designation": "Project Manager",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-019",
+      "organization_name": "Nimvora Hospitality Ventures",
+      "industry": "Hospitality",
+      "territory": "West India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 315590000,
+      "currency": "INR",
+      "company_description": "Fictional hospitality prospect exploring software and digital operations improvements in West India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-019",
+          "first_name": "Samar",
+          "last_name": "Verma",
+          "email": "yob.its.contact019@example.com",
+          "designation": "Finance Manager",
+          "department": "Finance"
+        },
+        {
+          "id": "ITS-CON-169",
+          "first_name": "Samar",
+          "last_name": "Bhat",
+          "email": "yob.its.contact169@example.com",
+          "designation": "IT Manager",
+          "department": "IT"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-020",
+      "organization_name": "Nimvora Digital Systems",
+      "industry": "Information Technology",
+      "territory": "South India",
+      "no_of_employees": "501-1000",
+      "annual_revenue": 398470000,
+      "currency": "INR",
+      "company_description": "Fictional information technology prospect exploring software and digital operations improvements in South India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-020",
+          "first_name": "Sara",
+          "last_name": "Naik",
+          "email": "yob.its.contact020@example.com",
+          "designation": "Business Owner",
+          "department": "Management"
+        },
+        {
+          "id": "ITS-CON-170",
+          "first_name": "Sara",
+          "last_name": "Gandhi",
+          "email": "yob.its.contact170@example.com",
+          "designation": "Operations Head",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-021",
+      "organization_name": "Veltrika Precision Works",
+      "industry": "Manufacturing",
+      "territory": "East India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 390500000,
+      "currency": "INR",
+      "company_description": "Fictional manufacturing prospect exploring software and digital operations improvements in East India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-021",
+          "first_name": "Tanvi",
+          "last_name": "Bhat",
+          "email": "yob.its.contact021@example.com",
+          "designation": "Procurement Manager",
+          "department": "Procurement"
+        },
+        {
+          "id": "ITS-CON-171",
+          "first_name": "Tanvi",
+          "last_name": "Kulkarni",
+          "email": "yob.its.contact171@example.com",
+          "designation": "Finance Manager",
+          "department": "Finance"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-022",
+      "organization_name": "Veltrika Retail Collective",
+      "industry": "Retail",
+      "territory": "Central India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 307650000,
+      "currency": "INR",
+      "company_description": "Fictional retail prospect exploring software and digital operations improvements in Central India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-022",
+          "first_name": "Veer",
+          "last_name": "Gandhi",
+          "email": "yob.its.contact022@example.com",
+          "designation": "Digital Transformation Lead",
+          "department": "IT"
+        },
+        {
+          "id": "ITS-CON-172",
+          "first_name": "Veer",
+          "last_name": "Mishra",
+          "email": "yob.its.contact172@example.com",
+          "designation": "Business Owner",
+          "department": "Management"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-023",
+      "organization_name": "Veltrika Supply Network",
+      "industry": "Wholesale",
+      "territory": "West India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 178350000,
+      "currency": "INR",
+      "company_description": "Fictional wholesale prospect exploring software and digital operations improvements in West India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-023",
+          "first_name": "Yashvi",
+          "last_name": "Kulkarni",
+          "email": "yob.its.contact023@example.com",
+          "designation": "HR Manager",
+          "department": "Human Resources"
+        },
+        {
+          "id": "ITS-CON-173",
+          "first_name": "Yashvi",
+          "last_name": "Sen",
+          "email": "yob.its.contact173@example.com",
+          "designation": "Procurement Manager",
+          "department": "Procurement"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-024",
+      "organization_name": "Veltrika Care Systems",
+      "industry": "Healthcare",
+      "territory": "North India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 29170000,
+      "currency": "INR",
+      "company_description": "Fictional healthcare prospect exploring software and digital operations improvements in North India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-024",
+          "first_name": "Zoya",
+          "last_name": "Mishra",
+          "email": "yob.its.contact024@example.com",
+          "designation": "Project Manager",
+          "department": "Operations"
+        },
+        {
+          "id": "ITS-CON-174",
+          "first_name": "Zoya",
+          "last_name": "Vora",
+          "email": "yob.its.contact174@example.com",
+          "designation": "Digital Transformation Lead",
+          "department": "IT"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-025",
+      "organization_name": "Veltrika Learning Ventures",
+      "industry": "Education",
+      "territory": "South India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 104170000,
+      "currency": "INR",
+      "company_description": "Fictional education prospect exploring software and digital operations improvements in South India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-025",
+          "first_name": "Aditi",
+          "last_name": "Sen",
+          "email": "yob.its.contact025@example.com",
+          "designation": "IT Manager",
+          "department": "IT"
+        },
+        {
+          "id": "ITS-CON-175",
+          "first_name": "Aditi",
+          "last_name": "Jain",
+          "email": "yob.its.contact175@example.com",
+          "designation": "HR Manager",
+          "department": "Human Resources"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-026",
+      "organization_name": "Veltrika Property Services",
+      "industry": "Real Estate",
+      "territory": "East India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 37730000,
+      "currency": "INR",
+      "company_description": "Fictional real estate prospect exploring software and digital operations improvements in East India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-026",
+          "first_name": "Aanya",
+          "last_name": "Chauhan",
+          "email": "yob.its.contact026@example.com",
+          "designation": "Operations Head",
+          "department": "Operations"
+        },
+        {
+          "id": "ITS-CON-176",
+          "first_name": "Aanya",
+          "last_name": "Malhotra",
+          "email": "yob.its.contact176@example.com",
+          "designation": "Project Manager",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-027",
+      "organization_name": "Veltrika Freight Solutions",
+      "industry": "Logistics",
+      "territory": "Central India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 156720000,
+      "currency": "INR",
+      "company_description": "Fictional logistics prospect exploring software and digital operations improvements in Central India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-027",
+          "first_name": "Aditya",
+          "last_name": "Ghosh",
+          "email": "yob.its.contact027@example.com",
+          "designation": "Finance Manager",
+          "department": "Finance"
+        },
+        {
+          "id": "ITS-CON-177",
+          "first_name": "Aditya",
+          "last_name": "Pillai",
+          "email": "yob.its.contact177@example.com",
+          "designation": "IT Manager",
+          "department": "IT"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-028",
+      "organization_name": "Veltrika Advisory Group",
+      "industry": "Professional Services",
+      "territory": "West India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 256230000,
+      "currency": "INR",
+      "company_description": "Fictional professional services prospect exploring software and digital operations improvements in West India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-028",
+          "first_name": "Anika",
+          "last_name": "Malhotra",
+          "email": "yob.its.contact028@example.com",
+          "designation": "Business Owner",
+          "department": "Management"
+        },
+        {
+          "id": "ITS-CON-178",
+          "first_name": "Anika",
+          "last_name": "Singh",
+          "email": "yob.its.contact178@example.com",
+          "designation": "Operations Head",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-029",
+      "organization_name": "Veltrika Hospitality Ventures",
+      "industry": "Hospitality",
+      "territory": "North India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 24570000,
+      "currency": "INR",
+      "company_description": "Fictional hospitality prospect exploring software and digital operations improvements in North India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-029",
+          "first_name": "Dhruv",
+          "last_name": "Pillai",
+          "email": "yob.its.contact029@example.com",
+          "designation": "Procurement Manager",
+          "department": "Procurement"
+        },
+        {
+          "id": "ITS-CON-179",
+          "first_name": "Dhruv",
+          "last_name": "Saxena",
+          "email": "yob.its.contact179@example.com",
+          "designation": "Finance Manager",
+          "department": "Finance"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-030",
+      "organization_name": "Veltrika Digital Systems",
+      "industry": "Information Technology",
+      "territory": "East India",
+      "no_of_employees": "501-1000",
+      "annual_revenue": 438450000,
+      "currency": "INR",
+      "company_description": "Fictional information technology prospect exploring software and digital operations improvements in East India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-030",
+          "first_name": "Diya",
+          "last_name": "Singh",
+          "email": "yob.its.contact030@example.com",
+          "designation": "Digital Transformation Lead",
+          "department": "IT"
+        },
+        {
+          "id": "ITS-CON-180",
+          "first_name": "Diya",
+          "last_name": "Trivedi",
+          "email": "yob.its.contact180@example.com",
+          "designation": "Business Owner",
+          "department": "Management"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-031",
+      "organization_name": "Orynvia Precision Works",
+      "industry": "Manufacturing",
+      "territory": "Central India",
+      "no_of_employees": "501-1000",
+      "annual_revenue": 39550000,
+      "currency": "INR",
+      "company_description": "Fictional manufacturing prospect exploring software and digital operations improvements in Central India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-031",
+          "first_name": "Harsh",
+          "last_name": "Saxena",
+          "email": "yob.its.contact031@example.com",
+          "designation": "HR Manager",
+          "department": "Human Resources"
+        },
+        {
+          "id": "ITS-CON-181",
+          "first_name": "Harsh",
+          "last_name": "Das",
+          "email": "yob.its.contact181@example.com",
+          "designation": "Procurement Manager",
+          "department": "Procurement"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-032",
+      "organization_name": "Orynvia Retail Collective",
+      "industry": "Retail",
+      "territory": "West India",
+      "no_of_employees": "501-1000",
+      "annual_revenue": 213530000,
+      "currency": "INR",
+      "company_description": "Fictional retail prospect exploring software and digital operations improvements in West India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-032",
+          "first_name": "Ishaan",
+          "last_name": "Trivedi",
+          "email": "yob.its.contact032@example.com",
+          "designation": "Project Manager",
+          "department": "Operations"
+        },
+        {
+          "id": "ITS-CON-182",
+          "first_name": "Ishaan",
+          "last_name": "Kapoor",
+          "email": "yob.its.contact182@example.com",
+          "designation": "Digital Transformation Lead",
+          "department": "IT"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-033",
+      "organization_name": "Orynvia Supply Network",
+      "industry": "Wholesale",
+      "territory": "North India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 25410000,
+      "currency": "INR",
+      "company_description": "Fictional wholesale prospect exploring software and digital operations improvements in North India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-033",
+          "first_name": "Jiya",
+          "last_name": "Das",
+          "email": "yob.its.contact033@example.com",
+          "designation": "IT Manager",
+          "department": "IT"
+        },
+        {
+          "id": "ITS-CON-183",
+          "first_name": "Jiya",
+          "last_name": "Menon",
+          "email": "yob.its.contact183@example.com",
+          "designation": "HR Manager",
+          "department": "Human Resources"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-034",
+      "organization_name": "Orynvia Care Systems",
+      "industry": "Healthcare",
+      "territory": "South India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 191750000,
+      "currency": "INR",
+      "company_description": "Fictional healthcare prospect exploring software and digital operations improvements in South India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-034",
+          "first_name": "Kiran",
+          "last_name": "Kapoor",
+          "email": "yob.its.contact034@example.com",
+          "designation": "Operations Head",
+          "department": "Operations"
+        },
+        {
+          "id": "ITS-CON-184",
+          "first_name": "Kiran",
+          "last_name": "Reddy",
+          "email": "yob.its.contact184@example.com",
+          "designation": "Project Manager",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-035",
+      "organization_name": "Orynvia Learning Ventures",
+      "industry": "Education",
+      "territory": "East India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 375110000,
+      "currency": "INR",
+      "company_description": "Fictional education prospect exploring software and digital operations improvements in East India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-035",
+          "first_name": "Leena",
+          "last_name": "Menon",
+          "email": "yob.its.contact035@example.com",
+          "designation": "Finance Manager",
+          "department": "Finance"
+        },
+        {
+          "id": "ITS-CON-185",
+          "first_name": "Leena",
+          "last_name": "Verma",
+          "email": "yob.its.contact185@example.com",
+          "designation": "IT Manager",
+          "department": "IT"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-036",
+      "organization_name": "Orynvia Property Services",
+      "industry": "Real Estate",
+      "territory": "Central India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 320600000,
+      "currency": "INR",
+      "company_description": "Fictional real estate prospect exploring software and digital operations improvements in Central India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-036",
+          "first_name": "Manav",
+          "last_name": "Reddy",
+          "email": "yob.its.contact036@example.com",
+          "designation": "Business Owner",
+          "department": "Management"
+        },
+        {
+          "id": "ITS-CON-186",
+          "first_name": "Manav",
+          "last_name": "Naik",
+          "email": "yob.its.contact186@example.com",
+          "designation": "Operations Head",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-037",
+      "organization_name": "Orynvia Freight Solutions",
+      "industry": "Logistics",
+      "territory": "West India",
+      "no_of_employees": "201-500",
+      "annual_revenue": 58910000,
+      "currency": "INR",
+      "company_description": "Fictional logistics prospect exploring software and digital operations improvements in West India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-037",
+          "first_name": "Maya",
+          "last_name": "Verma",
+          "email": "yob.its.contact037@example.com",
+          "designation": "Procurement Manager",
+          "department": "Procurement"
+        },
+        {
+          "id": "ITS-CON-187",
+          "first_name": "Maya",
+          "last_name": "Bhat",
+          "email": "yob.its.contact187@example.com",
+          "designation": "Finance Manager",
+          "department": "Finance"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-038",
+      "organization_name": "Orynvia Advisory Group",
+      "industry": "Professional Services",
+      "territory": "North India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 217710000,
+      "currency": "INR",
+      "company_description": "Fictional professional services prospect exploring software and digital operations improvements in North India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-038",
+          "first_name": "Neel",
+          "last_name": "Naik",
+          "email": "yob.its.contact038@example.com",
+          "designation": "Digital Transformation Lead",
+          "department": "IT"
+        },
+        {
+          "id": "ITS-CON-188",
+          "first_name": "Neel",
+          "last_name": "Gandhi",
+          "email": "yob.its.contact188@example.com",
+          "designation": "Business Owner",
+          "department": "Management"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-039",
+      "organization_name": "Orynvia Hospitality Ventures",
+      "industry": "Hospitality",
+      "territory": "South India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 297670000,
+      "currency": "INR",
+      "company_description": "Fictional hospitality prospect exploring software and digital operations improvements in South India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-039",
+          "first_name": "Nidhi",
+          "last_name": "Bhat",
+          "email": "yob.its.contact039@example.com",
+          "designation": "HR Manager",
+          "department": "Human Resources"
+        },
+        {
+          "id": "ITS-CON-189",
+          "first_name": "Nidhi",
+          "last_name": "Kulkarni",
+          "email": "yob.its.contact189@example.com",
+          "designation": "Procurement Manager",
+          "department": "Procurement"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-040",
+      "organization_name": "Orynvia Digital Systems",
+      "industry": "Information Technology",
+      "territory": "Central India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 381810000,
+      "currency": "INR",
+      "company_description": "Fictional information technology prospect exploring software and digital operations improvements in Central India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-040",
+          "first_name": "Om",
+          "last_name": "Gandhi",
+          "email": "yob.its.contact040@example.com",
+          "designation": "Project Manager",
+          "department": "Operations"
+        },
+        {
+          "id": "ITS-CON-190",
+          "first_name": "Om",
+          "last_name": "Mishra",
+          "email": "yob.its.contact190@example.com",
+          "designation": "Digital Transformation Lead",
+          "department": "IT"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-041",
+      "organization_name": "Kaventa Precision Works",
+      "industry": "Manufacturing",
+      "territory": "West India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 419030000,
+      "currency": "INR",
+      "company_description": "Fictional manufacturing prospect exploring software and digital operations improvements in West India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-041",
+          "first_name": "Pooja",
+          "last_name": "Kulkarni",
+          "email": "yob.its.contact041@example.com",
+          "designation": "IT Manager",
+          "department": "IT"
+        },
+        {
+          "id": "ITS-CON-191",
+          "first_name": "Pooja",
+          "last_name": "Sen",
+          "email": "yob.its.contact191@example.com",
+          "designation": "HR Manager",
+          "department": "Human Resources"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-042",
+      "organization_name": "Kaventa Retail Collective",
+      "industry": "Retail",
+      "territory": "North India",
+      "no_of_employees": "501-1000",
+      "annual_revenue": 77940000,
+      "currency": "INR",
+      "company_description": "Fictional retail prospect exploring software and digital operations improvements in North India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-042",
+          "first_name": "Reyansh",
+          "last_name": "Mishra",
+          "email": "yob.its.contact042@example.com",
+          "designation": "Operations Head",
+          "department": "Operations"
+        },
+        {
+          "id": "ITS-CON-192",
+          "first_name": "Reyansh",
+          "last_name": "Vora",
+          "email": "yob.its.contact192@example.com",
+          "designation": "Project Manager",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-043",
+      "organization_name": "Kaventa Supply Network",
+      "industry": "Wholesale",
+      "territory": "South India",
+      "no_of_employees": "501-1000",
+      "annual_revenue": 172950000,
+      "currency": "INR",
+      "company_description": "Fictional wholesale prospect exploring software and digital operations improvements in South India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-043",
+          "first_name": "Riya",
+          "last_name": "Sen",
+          "email": "yob.its.contact043@example.com",
+          "designation": "Finance Manager",
+          "department": "Finance"
+        },
+        {
+          "id": "ITS-CON-193",
+          "first_name": "Riya",
+          "last_name": "Jain",
+          "email": "yob.its.contact193@example.com",
+          "designation": "IT Manager",
+          "department": "IT"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-044",
+      "organization_name": "Kaventa Care Systems",
+      "industry": "Healthcare",
+      "territory": "East India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 433640000,
+      "currency": "INR",
+      "company_description": "Fictional healthcare prospect exploring software and digital operations improvements in East India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-044",
+          "first_name": "Samar",
+          "last_name": "Vora",
+          "email": "yob.its.contact044@example.com",
+          "designation": "Business Owner",
+          "department": "Management"
+        },
+        {
+          "id": "ITS-CON-194",
+          "first_name": "Samar",
+          "last_name": "Chauhan",
+          "email": "yob.its.contact194@example.com",
+          "designation": "Operations Head",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-045",
+      "organization_name": "Kaventa Learning Ventures",
+      "industry": "Education",
+      "territory": "Central India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 176310000,
+      "currency": "INR",
+      "company_description": "Fictional education prospect exploring software and digital operations improvements in Central India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-045",
+          "first_name": "Sara",
+          "last_name": "Jain",
+          "email": "yob.its.contact045@example.com",
+          "designation": "Procurement Manager",
+          "department": "Procurement"
+        },
+        {
+          "id": "ITS-CON-195",
+          "first_name": "Sara",
+          "last_name": "Ghosh",
+          "email": "yob.its.contact195@example.com",
+          "designation": "Finance Manager",
+          "department": "Finance"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-046",
+      "organization_name": "Kaventa Property Services",
+      "industry": "Real Estate",
+      "territory": "West India",
+      "no_of_employees": "501-1000",
+      "annual_revenue": 186700000,
+      "currency": "INR",
+      "company_description": "Fictional real estate prospect exploring software and digital operations improvements in West India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-046",
+          "first_name": "Tanvi",
+          "last_name": "Chauhan",
+          "email": "yob.its.contact046@example.com",
+          "designation": "Digital Transformation Lead",
+          "department": "IT"
+        },
+        {
+          "id": "ITS-CON-196",
+          "first_name": "Tanvi",
+          "last_name": "Malhotra",
+          "email": "yob.its.contact196@example.com",
+          "designation": "Business Owner",
+          "department": "Management"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-047",
+      "organization_name": "Kaventa Freight Solutions",
+      "industry": "Logistics",
+      "territory": "North India",
+      "no_of_employees": "501-1000",
+      "annual_revenue": 228900000,
+      "currency": "INR",
+      "company_description": "Fictional logistics prospect exploring software and digital operations improvements in North India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-047",
+          "first_name": "Veer",
+          "last_name": "Ghosh",
+          "email": "yob.its.contact047@example.com",
+          "designation": "HR Manager",
+          "department": "Human Resources"
+        },
+        {
+          "id": "ITS-CON-197",
+          "first_name": "Veer",
+          "last_name": "Pillai",
+          "email": "yob.its.contact197@example.com",
+          "designation": "Procurement Manager",
+          "department": "Procurement"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-048",
+      "organization_name": "Kaventa Advisory Group",
+      "industry": "Professional Services",
+      "territory": "South India",
+      "no_of_employees": "501-1000",
+      "annual_revenue": 38250000,
+      "currency": "INR",
+      "company_description": "Fictional professional services prospect exploring software and digital operations improvements in South India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-048",
+          "first_name": "Yashvi",
+          "last_name": "Malhotra",
+          "email": "yob.its.contact048@example.com",
+          "designation": "Project Manager",
+          "department": "Operations"
+        },
+        {
+          "id": "ITS-CON-198",
+          "first_name": "Yashvi",
+          "last_name": "Singh",
+          "email": "yob.its.contact198@example.com",
+          "designation": "Digital Transformation Lead",
+          "department": "IT"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-049",
+      "organization_name": "Kaventa Hospitality Ventures",
+      "industry": "Hospitality",
+      "territory": "East India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 382830000,
+      "currency": "INR",
+      "company_description": "Fictional hospitality prospect exploring software and digital operations improvements in East India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-049",
+          "first_name": "Zoya",
+          "last_name": "Pillai",
+          "email": "yob.its.contact049@example.com",
+          "designation": "IT Manager",
+          "department": "IT"
+        },
+        {
+          "id": "ITS-CON-199",
+          "first_name": "Zoya",
+          "last_name": "Saxena",
+          "email": "yob.its.contact199@example.com",
+          "designation": "HR Manager",
+          "department": "Human Resources"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-050",
+      "organization_name": "Kaventa Digital Systems",
+      "industry": "Information Technology",
+      "territory": "West India",
+      "no_of_employees": "501-1000",
+      "annual_revenue": 404000000,
+      "currency": "INR",
+      "company_description": "Fictional information technology prospect exploring software and digital operations improvements in West India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-050",
+          "first_name": "Aditi",
+          "last_name": "Singh",
+          "email": "yob.its.contact050@example.com",
+          "designation": "Operations Head",
+          "department": "Operations"
+        },
+        {
+          "id": "ITS-CON-200",
+          "first_name": "Aditi",
+          "last_name": "Trivedi",
+          "email": "yob.its.contact200@example.com",
+          "designation": "Project Manager",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-051",
+      "organization_name": "Tavronix Precision Works",
+      "industry": "Manufacturing",
+      "territory": "North India",
+      "no_of_employees": "201-500",
+      "annual_revenue": 208630000,
+      "currency": "INR",
+      "company_description": "Fictional manufacturing prospect exploring software and digital operations improvements in North India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-051",
+          "first_name": "Aanya",
+          "last_name": "Das",
+          "email": "yob.its.contact051@example.com",
+          "designation": "Finance Manager",
+          "department": "Finance"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-052",
+      "organization_name": "Tavronix Retail Collective",
+      "industry": "Retail",
+      "territory": "South India",
+      "no_of_employees": "201-500",
+      "annual_revenue": 339520000,
+      "currency": "INR",
+      "company_description": "Fictional retail prospect exploring software and digital operations improvements in South India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-052",
+          "first_name": "Aditya",
+          "last_name": "Kapoor",
+          "email": "yob.its.contact052@example.com",
+          "designation": "Business Owner",
+          "department": "Management"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-053",
+      "organization_name": "Tavronix Supply Network",
+      "industry": "Wholesale",
+      "territory": "East India",
+      "no_of_employees": "201-500",
+      "annual_revenue": 261990000,
+      "currency": "INR",
+      "company_description": "Fictional wholesale prospect exploring software and digital operations improvements in East India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-053",
+          "first_name": "Anika",
+          "last_name": "Menon",
+          "email": "yob.its.contact053@example.com",
+          "designation": "Procurement Manager",
+          "department": "Procurement"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-054",
+      "organization_name": "Tavronix Care Systems",
+      "industry": "Healthcare",
+      "territory": "Central India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 379280000,
+      "currency": "INR",
+      "company_description": "Fictional healthcare prospect exploring software and digital operations improvements in Central India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-054",
+          "first_name": "Dhruv",
+          "last_name": "Reddy",
+          "email": "yob.its.contact054@example.com",
+          "designation": "Digital Transformation Lead",
+          "department": "IT"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-055",
+      "organization_name": "Tavronix Learning Ventures",
+      "industry": "Education",
+      "territory": "West India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 261770000,
+      "currency": "INR",
+      "company_description": "Fictional education prospect exploring software and digital operations improvements in West India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-055",
+          "first_name": "Diya",
+          "last_name": "Verma",
+          "email": "yob.its.contact055@example.com",
+          "designation": "HR Manager",
+          "department": "Human Resources"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-056",
+      "organization_name": "Tavronix Property Services",
+      "industry": "Real Estate",
+      "territory": "North India",
+      "no_of_employees": "201-500",
+      "annual_revenue": 111210000,
+      "currency": "INR",
+      "company_description": "Fictional real estate prospect exploring software and digital operations improvements in North India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-056",
+          "first_name": "Harsh",
+          "last_name": "Naik",
+          "email": "yob.its.contact056@example.com",
+          "designation": "Project Manager",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-057",
+      "organization_name": "Tavronix Freight Solutions",
+      "industry": "Logistics",
+      "territory": "South India",
+      "no_of_employees": "501-1000",
+      "annual_revenue": 350370000,
+      "currency": "INR",
+      "company_description": "Fictional logistics prospect exploring software and digital operations improvements in South India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-057",
+          "first_name": "Ishaan",
+          "last_name": "Bhat",
+          "email": "yob.its.contact057@example.com",
+          "designation": "IT Manager",
+          "department": "IT"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-058",
+      "organization_name": "Tavronix Advisory Group",
+      "industry": "Professional Services",
+      "territory": "East India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 231130000,
+      "currency": "INR",
+      "company_description": "Fictional professional services prospect exploring software and digital operations improvements in East India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-058",
+          "first_name": "Jiya",
+          "last_name": "Gandhi",
+          "email": "yob.its.contact058@example.com",
+          "designation": "Operations Head",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-059",
+      "organization_name": "Tavronix Hospitality Ventures",
+      "industry": "Hospitality",
+      "territory": "Central India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 155810000,
+      "currency": "INR",
+      "company_description": "Fictional hospitality prospect exploring software and digital operations improvements in Central India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-059",
+          "first_name": "Kiran",
+          "last_name": "Kulkarni",
+          "email": "yob.its.contact059@example.com",
+          "designation": "Finance Manager",
+          "department": "Finance"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-060",
+      "organization_name": "Tavronix Digital Systems",
+      "industry": "Information Technology",
+      "territory": "North India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 328090000,
+      "currency": "INR",
+      "company_description": "Fictional information technology prospect exploring software and digital operations improvements in North India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-060",
+          "first_name": "Leena",
+          "last_name": "Mishra",
+          "email": "yob.its.contact060@example.com",
+          "designation": "Business Owner",
+          "department": "Management"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-061",
+      "organization_name": "Mirevanta Precision Works",
+      "industry": "Manufacturing",
+      "territory": "South India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 397190000,
+      "currency": "INR",
+      "company_description": "Fictional manufacturing prospect exploring software and digital operations improvements in South India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-061",
+          "first_name": "Manav",
+          "last_name": "Sen",
+          "email": "yob.its.contact061@example.com",
+          "designation": "Procurement Manager",
+          "department": "Procurement"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-062",
+      "organization_name": "Mirevanta Retail Collective",
+      "industry": "Retail",
+      "territory": "East India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 395180000,
+      "currency": "INR",
+      "company_description": "Fictional retail prospect exploring software and digital operations improvements in East India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-062",
+          "first_name": "Maya",
+          "last_name": "Vora",
+          "email": "yob.its.contact062@example.com",
+          "designation": "Digital Transformation Lead",
+          "department": "IT"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-063",
+      "organization_name": "Mirevanta Supply Network",
+      "industry": "Wholesale",
+      "territory": "Central India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 311910000,
+      "currency": "INR",
+      "company_description": "Fictional wholesale prospect exploring software and digital operations improvements in Central India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-063",
+          "first_name": "Neel",
+          "last_name": "Jain",
+          "email": "yob.its.contact063@example.com",
+          "designation": "HR Manager",
+          "department": "Human Resources"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-064",
+      "organization_name": "Mirevanta Care Systems",
+      "industry": "Healthcare",
+      "territory": "West India",
+      "no_of_employees": "501-1000",
+      "annual_revenue": 73050000,
+      "currency": "INR",
+      "company_description": "Fictional healthcare prospect exploring software and digital operations improvements in West India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-064",
+          "first_name": "Nidhi",
+          "last_name": "Chauhan",
+          "email": "yob.its.contact064@example.com",
+          "designation": "Project Manager",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-065",
+      "organization_name": "Mirevanta Learning Ventures",
+      "industry": "Education",
+      "territory": "North India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 230880000,
+      "currency": "INR",
+      "company_description": "Fictional education prospect exploring software and digital operations improvements in North India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-065",
+          "first_name": "Om",
+          "last_name": "Ghosh",
+          "email": "yob.its.contact065@example.com",
+          "designation": "IT Manager",
+          "department": "IT"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-066",
+      "organization_name": "Mirevanta Property Services",
+      "industry": "Real Estate",
+      "territory": "South India",
+      "no_of_employees": "1000+",
+      "annual_revenue": 29700000,
+      "currency": "INR",
+      "company_description": "Fictional real estate prospect exploring software and digital operations improvements in South India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-066",
+          "first_name": "Pooja",
+          "last_name": "Malhotra",
+          "email": "yob.its.contact066@example.com",
+          "designation": "Operations Head",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-067",
+      "organization_name": "Mirevanta Freight Solutions",
+      "industry": "Logistics",
+      "territory": "East India",
+      "no_of_employees": "501-1000",
+      "annual_revenue": 252880000,
+      "currency": "INR",
+      "company_description": "Fictional logistics prospect exploring software and digital operations improvements in East India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-067",
+          "first_name": "Reyansh",
+          "last_name": "Pillai",
+          "email": "yob.its.contact067@example.com",
+          "designation": "Finance Manager",
+          "department": "Finance"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-068",
+      "organization_name": "Mirevanta Advisory Group",
+      "industry": "Professional Services",
+      "territory": "Central India",
+      "no_of_employees": "201-500",
+      "annual_revenue": 377220000,
+      "currency": "INR",
+      "company_description": "Fictional professional services prospect exploring software and digital operations improvements in Central India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-068",
+          "first_name": "Riya",
+          "last_name": "Singh",
+          "email": "yob.its.contact068@example.com",
+          "designation": "Business Owner",
+          "department": "Management"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-069",
+      "organization_name": "Mirevanta Hospitality Ventures",
+      "industry": "Hospitality",
+      "territory": "West India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 408950000,
+      "currency": "INR",
+      "company_description": "Fictional hospitality prospect exploring software and digital operations improvements in West India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-069",
+          "first_name": "Samar",
+          "last_name": "Saxena",
+          "email": "yob.its.contact069@example.com",
+          "designation": "Procurement Manager",
+          "department": "Procurement"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-070",
+      "organization_name": "Mirevanta Digital Systems",
+      "industry": "Information Technology",
+      "territory": "South India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 343170000,
+      "currency": "INR",
+      "company_description": "Fictional information technology prospect exploring software and digital operations improvements in South India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-070",
+          "first_name": "Sara",
+          "last_name": "Trivedi",
+          "email": "yob.its.contact070@example.com",
+          "designation": "Digital Transformation Lead",
+          "department": "IT"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-071",
+      "organization_name": "Sorevia Precision Works",
+      "industry": "Manufacturing",
+      "territory": "East India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 40910000,
+      "currency": "INR",
+      "company_description": "Fictional manufacturing prospect exploring software and digital operations improvements in East India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-071",
+          "first_name": "Tanvi",
+          "last_name": "Das",
+          "email": "yob.its.contact071@example.com",
+          "designation": "HR Manager",
+          "department": "Human Resources"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-072",
+      "organization_name": "Sorevia Retail Collective",
+      "industry": "Retail",
+      "territory": "Central India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 48990000,
+      "currency": "INR",
+      "company_description": "Fictional retail prospect exploring software and digital operations improvements in Central India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-072",
+          "first_name": "Veer",
+          "last_name": "Kapoor",
+          "email": "yob.its.contact072@example.com",
+          "designation": "Project Manager",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-073",
+      "organization_name": "Sorevia Supply Network",
+      "industry": "Wholesale",
+      "territory": "West India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 355960000,
+      "currency": "INR",
+      "company_description": "Fictional wholesale prospect exploring software and digital operations improvements in West India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-073",
+          "first_name": "Yashvi",
+          "last_name": "Menon",
+          "email": "yob.its.contact073@example.com",
+          "designation": "IT Manager",
+          "department": "IT"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-074",
+      "organization_name": "Sorevia Care Systems",
+      "industry": "Healthcare",
+      "territory": "North India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 102640000,
+      "currency": "INR",
+      "company_description": "Fictional healthcare prospect exploring software and digital operations improvements in North India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-074",
+          "first_name": "Zoya",
+          "last_name": "Reddy",
+          "email": "yob.its.contact074@example.com",
+          "designation": "Operations Head",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-075",
+      "organization_name": "Sorevia Learning Ventures",
+      "industry": "Education",
+      "territory": "South India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 396210000,
+      "currency": "INR",
+      "company_description": "Fictional education prospect exploring software and digital operations improvements in South India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-075",
+          "first_name": "Aditi",
+          "last_name": "Verma",
+          "email": "yob.its.contact075@example.com",
+          "designation": "Finance Manager",
+          "department": "Finance"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-076",
+      "organization_name": "Sorevia Property Services",
+      "industry": "Real Estate",
+      "territory": "East India",
+      "no_of_employees": "201-500",
+      "annual_revenue": 231780000,
+      "currency": "INR",
+      "company_description": "Fictional real estate prospect exploring software and digital operations improvements in East India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-076",
+          "first_name": "Aanya",
+          "last_name": "Gandhi",
+          "email": "yob.its.contact076@example.com",
+          "designation": "Business Owner",
+          "department": "Management"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-077",
+      "organization_name": "Sorevia Freight Solutions",
+      "industry": "Logistics",
+      "territory": "Central India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 75050000,
+      "currency": "INR",
+      "company_description": "Fictional logistics prospect exploring software and digital operations improvements in Central India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-077",
+          "first_name": "Aditya",
+          "last_name": "Kulkarni",
+          "email": "yob.its.contact077@example.com",
+          "designation": "Procurement Manager",
+          "department": "Procurement"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-078",
+      "organization_name": "Sorevia Advisory Group",
+      "industry": "Professional Services",
+      "territory": "West India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 287270000,
+      "currency": "INR",
+      "company_description": "Fictional professional services prospect exploring software and digital operations improvements in West India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-078",
+          "first_name": "Anika",
+          "last_name": "Mishra",
+          "email": "yob.its.contact078@example.com",
+          "designation": "Digital Transformation Lead",
+          "department": "IT"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-079",
+      "organization_name": "Sorevia Hospitality Ventures",
+      "industry": "Hospitality",
+      "territory": "North India",
+      "no_of_employees": "501-1000",
+      "annual_revenue": 162640000,
+      "currency": "INR",
+      "company_description": "Fictional hospitality prospect exploring software and digital operations improvements in North India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-079",
+          "first_name": "Dhruv",
+          "last_name": "Sen",
+          "email": "yob.its.contact079@example.com",
+          "designation": "HR Manager",
+          "department": "Human Resources"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-080",
+      "organization_name": "Sorevia Digital Systems",
+      "industry": "Information Technology",
+      "territory": "East India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 431290000,
+      "currency": "INR",
+      "company_description": "Fictional information technology prospect exploring software and digital operations improvements in East India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-080",
+          "first_name": "Diya",
+          "last_name": "Vora",
+          "email": "yob.its.contact080@example.com",
+          "designation": "Project Manager",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-081",
+      "organization_name": "Navirek Precision Works",
+      "industry": "Manufacturing",
+      "territory": "Central India",
+      "no_of_employees": "1000+",
+      "annual_revenue": 52900000,
+      "currency": "INR",
+      "company_description": "Fictional manufacturing prospect exploring software and digital operations improvements in Central India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-081",
+          "first_name": "Harsh",
+          "last_name": "Jain",
+          "email": "yob.its.contact081@example.com",
+          "designation": "IT Manager",
+          "department": "IT"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-082",
+      "organization_name": "Navirek Retail Collective",
+      "industry": "Retail",
+      "territory": "West India",
+      "no_of_employees": "501-1000",
+      "annual_revenue": 279900000,
+      "currency": "INR",
+      "company_description": "Fictional retail prospect exploring software and digital operations improvements in West India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-082",
+          "first_name": "Ishaan",
+          "last_name": "Chauhan",
+          "email": "yob.its.contact082@example.com",
+          "designation": "Operations Head",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-083",
+      "organization_name": "Navirek Supply Network",
+      "industry": "Wholesale",
+      "territory": "North India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 368780000,
+      "currency": "INR",
+      "company_description": "Fictional wholesale prospect exploring software and digital operations improvements in North India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-083",
+          "first_name": "Jiya",
+          "last_name": "Ghosh",
+          "email": "yob.its.contact083@example.com",
+          "designation": "Finance Manager",
+          "department": "Finance"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-084",
+      "organization_name": "Navirek Care Systems",
+      "industry": "Healthcare",
+      "territory": "South India",
+      "no_of_employees": "201-500",
+      "annual_revenue": 446300000,
+      "currency": "INR",
+      "company_description": "Fictional healthcare prospect exploring software and digital operations improvements in South India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-084",
+          "first_name": "Kiran",
+          "last_name": "Malhotra",
+          "email": "yob.its.contact084@example.com",
+          "designation": "Business Owner",
+          "department": "Management"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-085",
+      "organization_name": "Navirek Learning Ventures",
+      "industry": "Education",
+      "territory": "East India",
+      "no_of_employees": "201-500",
+      "annual_revenue": 27350000,
+      "currency": "INR",
+      "company_description": "Fictional education prospect exploring software and digital operations improvements in East India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-085",
+          "first_name": "Leena",
+          "last_name": "Pillai",
+          "email": "yob.its.contact085@example.com",
+          "designation": "Procurement Manager",
+          "department": "Procurement"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-086",
+      "organization_name": "Navirek Property Services",
+      "industry": "Real Estate",
+      "territory": "Central India",
+      "no_of_employees": "201-500",
+      "annual_revenue": 317190000,
+      "currency": "INR",
+      "company_description": "Fictional real estate prospect exploring software and digital operations improvements in Central India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-086",
+          "first_name": "Manav",
+          "last_name": "Singh",
+          "email": "yob.its.contact086@example.com",
+          "designation": "Digital Transformation Lead",
+          "department": "IT"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-087",
+      "organization_name": "Navirek Freight Solutions",
+      "industry": "Logistics",
+      "territory": "West India",
+      "no_of_employees": "201-500",
+      "annual_revenue": 179940000,
+      "currency": "INR",
+      "company_description": "Fictional logistics prospect exploring software and digital operations improvements in West India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-087",
+          "first_name": "Maya",
+          "last_name": "Saxena",
+          "email": "yob.its.contact087@example.com",
+          "designation": "HR Manager",
+          "department": "Human Resources"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-088",
+      "organization_name": "Navirek Advisory Group",
+      "industry": "Professional Services",
+      "territory": "North India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 188450000,
+      "currency": "INR",
+      "company_description": "Fictional professional services prospect exploring software and digital operations improvements in North India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-088",
+          "first_name": "Neel",
+          "last_name": "Trivedi",
+          "email": "yob.its.contact088@example.com",
+          "designation": "Project Manager",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-089",
+      "organization_name": "Navirek Hospitality Ventures",
+      "industry": "Hospitality",
+      "territory": "South India",
+      "no_of_employees": "501-1000",
+      "annual_revenue": 77510000,
+      "currency": "INR",
+      "company_description": "Fictional hospitality prospect exploring software and digital operations improvements in South India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-089",
+          "first_name": "Nidhi",
+          "last_name": "Das",
+          "email": "yob.its.contact089@example.com",
+          "designation": "IT Manager",
+          "department": "IT"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-090",
+      "organization_name": "Navirek Digital Systems",
+      "industry": "Information Technology",
+      "territory": "Central India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 213910000,
+      "currency": "INR",
+      "company_description": "Fictional information technology prospect exploring software and digital operations improvements in Central India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-090",
+          "first_name": "Om",
+          "last_name": "Kapoor",
+          "email": "yob.its.contact090@example.com",
+          "designation": "Operations Head",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-091",
+      "organization_name": "Iraventra Precision Works",
+      "industry": "Manufacturing",
+      "territory": "West India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 380690000,
+      "currency": "INR",
+      "company_description": "Fictional manufacturing prospect exploring software and digital operations improvements in West India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-091",
+          "first_name": "Pooja",
+          "last_name": "Menon",
+          "email": "yob.its.contact091@example.com",
+          "designation": "Finance Manager",
+          "department": "Finance"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-092",
+      "organization_name": "Iraventra Retail Collective",
+      "industry": "Retail",
+      "territory": "North India",
+      "no_of_employees": "1000+",
+      "annual_revenue": 295200000,
+      "currency": "INR",
+      "company_description": "Fictional retail prospect exploring software and digital operations improvements in North India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-092",
+          "first_name": "Reyansh",
+          "last_name": "Reddy",
+          "email": "yob.its.contact092@example.com",
+          "designation": "Business Owner",
+          "department": "Management"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-093",
+      "organization_name": "Iraventra Supply Network",
+      "industry": "Wholesale",
+      "territory": "South India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 127530000,
+      "currency": "INR",
+      "company_description": "Fictional wholesale prospect exploring software and digital operations improvements in South India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-093",
+          "first_name": "Riya",
+          "last_name": "Verma",
+          "email": "yob.its.contact093@example.com",
+          "designation": "Procurement Manager",
+          "department": "Procurement"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-094",
+      "organization_name": "Iraventra Care Systems",
+      "industry": "Healthcare",
+      "territory": "East India",
+      "no_of_employees": "201-500",
+      "annual_revenue": 351680000,
+      "currency": "INR",
+      "company_description": "Fictional healthcare prospect exploring software and digital operations improvements in East India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-094",
+          "first_name": "Samar",
+          "last_name": "Naik",
+          "email": "yob.its.contact094@example.com",
+          "designation": "Digital Transformation Lead",
+          "department": "IT"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-095",
+      "organization_name": "Iraventra Learning Ventures",
+      "industry": "Education",
+      "territory": "Central India",
+      "no_of_employees": "51-200",
+      "annual_revenue": 204960000,
+      "currency": "INR",
+      "company_description": "Fictional education prospect exploring software and digital operations improvements in Central India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-095",
+          "first_name": "Sara",
+          "last_name": "Bhat",
+          "email": "yob.its.contact095@example.com",
+          "designation": "HR Manager",
+          "department": "Human Resources"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-096",
+      "organization_name": "Iraventra Property Services",
+      "industry": "Real Estate",
+      "territory": "West India",
+      "no_of_employees": "201-500",
+      "annual_revenue": 206560000,
+      "currency": "INR",
+      "company_description": "Fictional real estate prospect exploring software and digital operations improvements in West India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-096",
+          "first_name": "Tanvi",
+          "last_name": "Gandhi",
+          "email": "yob.its.contact096@example.com",
+          "designation": "Project Manager",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-097",
+      "organization_name": "Iraventra Freight Solutions",
+      "industry": "Logistics",
+      "territory": "North India",
+      "no_of_employees": "501-1000",
+      "annual_revenue": 294150000,
+      "currency": "INR",
+      "company_description": "Fictional logistics prospect exploring software and digital operations improvements in North India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-097",
+          "first_name": "Veer",
+          "last_name": "Kulkarni",
+          "email": "yob.its.contact097@example.com",
+          "designation": "IT Manager",
+          "department": "IT"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-098",
+      "organization_name": "Iraventra Advisory Group",
+      "industry": "Professional Services",
+      "territory": "South India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 114230000,
+      "currency": "INR",
+      "company_description": "Fictional professional services prospect exploring software and digital operations improvements in South India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-098",
+          "first_name": "Yashvi",
+          "last_name": "Mishra",
+          "email": "yob.its.contact098@example.com",
+          "designation": "Operations Head",
+          "department": "Operations"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-099",
+      "organization_name": "Iraventra Hospitality Ventures",
+      "industry": "Hospitality",
+      "territory": "East India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 144150000,
+      "currency": "INR",
+      "company_description": "Fictional hospitality prospect exploring software and digital operations improvements in East India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-099",
+          "first_name": "Zoya",
+          "last_name": "Sen",
+          "email": "yob.its.contact099@example.com",
+          "designation": "Finance Manager",
+          "department": "Finance"
+        }
+      ]
+    },
+    {
+      "id": "ITS-ORG-100",
+      "organization_name": "Iraventra Digital Systems",
+      "industry": "Information Technology",
+      "territory": "West India",
+      "no_of_employees": "11-50",
+      "annual_revenue": 128880000,
+      "currency": "INR",
+      "company_description": "Fictional information technology prospect exploring software and digital operations improvements in West India.",
+      "contacts": [
+        {
+          "id": "ITS-CON-100",
+          "first_name": "Aditi",
+          "last_name": "Vora",
+          "email": "yob.its.contact100@example.com",
+          "designation": "Business Owner",
+          "department": "Management"
+        }
+      ]
+    }
+  ]
+}

@@ -104,6 +104,20 @@ def status_types(profile=None):
 	return {name: kind for name, kind, _ in get(profile).stages}
 
 
+def proposal_stage(profile=None):
+	"""Return the exact proposal label for the selected registered profile."""
+	return {
+		"manufacturing": "Proposal/Quotation",
+		"it_services": "Proposal / Quotation",
+	}[get(profile).key]
+
+
+def quotation_stages(profile=None):
+	"""Open/ongoing stages at or after the selected profile's proposal."""
+	progress = tuple(name for name, kind, _ in get(profile).stages if kind in ("Open", "Ongoing"))
+	return progress[progress.index(proposal_stage(profile)) :]
+
+
 def stage_paths(profile=None):
 	"""Progress through open stages; terminal stages retain their history."""
 	stages = get(profile).stages

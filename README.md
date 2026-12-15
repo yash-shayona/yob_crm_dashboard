@@ -50,13 +50,24 @@ The default profile is `manufacturing`; an explicit selection is equivalent:
 bench --site manufacturing-demo.localhost execute yob_crm_dashboard.demo_data.seed.run --kwargs '{"profile": "manufacturing", "dry_run": False}'
 ```
 
-`it_services` is registered but its full fixture set is pending ITS02. These
-commands will reject it as incomplete until that dataset ships:
+`it_services` ships all 11 fixtures: 250 leads, 150 deals, 25 service products,
+450 tasks, 60 ordinary quotations, 38 tracking cases and 24 sales targets.
+Tracking expands to 40 quotations and 30 orders; together with ordinary
+quotations, the expected total is 100 physical Quotation documents. These are
+fixture expectations, not observed live counts. On an owner-authorized, dedicated
+IT demo site with the compatible apps installed, preview first, then explicitly
+apply:
 
 ```bash
 bench --site it-services.localhost execute yob_crm_dashboard.demo_data.seed.run --kwargs '{"profile": "it_services"}'
 bench --site it-services.localhost execute yob_crm_dashboard.demo_data.seed.run --kwargs '{"profile": "it_services", "dry_run": False}'
 ```
+
+The command arguments are verified against the installed seed signature and
+Bench parser; neither command was executed against a site during ITS02. A fresh
+preview can defer native checks until apply creates the company and preceding
+fixtures. Native import, repeat-apply behavior, permissions and all 14 dashboards
+require ITS03 verification. D09 still contains manufacturing-specific stage logic.
 
 Use one profile per demo site. The importer checks retained demo users,
 fixture identities and tracked ownership before native setup. It refuses

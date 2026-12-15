@@ -1,0 +1,87 @@
+[
+  {
+    "email": "yob.its.aarav@example.com",
+    "first_name": "Aarav",
+    "last_name": "Mehta",
+    "roles": [
+      "Sales Manager",
+      "Sales User",
+      "CRM Business Owner"
+    ],
+    "reports_to": null
+  },
+  {
+    "email": "yob.its.ishita@example.com",
+    "first_name": "Ishita",
+    "last_name": "Shah",
+    "roles": [
+      "Sales Manager",
+      "Sales User"
+    ],
+    "reports_to": "yob.its.aarav@example.com"
+  },
+  {
+    "email": "yob.its.rohan@example.com",
+    "first_name": "Rohan",
+    "last_name": "Desai",
+    "roles": [
+      "Sales Manager",
+      "Sales User"
+    ],
+    "reports_to": "yob.its.aarav@example.com"
+  },
+  {
+    "email": "yob.its.nisha@example.com",
+    "first_name": "Nisha",
+    "last_name": "Patel",
+    "roles": [
+      "Sales User"
+    ],
+    "reports_to": "yob.its.ishita@example.com"
+  },
+  {
+    "email": "yob.its.dev@example.com",
+    "first_name": "Dev",
+    "last_name": "Joshi",
+    "roles": [
+      "Sales User"
+    ],
+    "reports_to": "yob.its.ishita@example.com"
+  },
+  {
+    "email": "yob.its.kavya@example.com",
+    "first_name": "Kavya",
+    "last_name": "Iyer",
+    "roles": [
+      "Sales User"
+    ],
+    "reports_to": "yob.its.ishita@example.com"
+  },
+  {
+    "email": "yob.its.arjun@example.com",
+    "first_name": "Arjun",
+    "last_name": "Rao",
+    "roles": [
+      "Sales User"
+    ],
+    "reports_to": "yob.its.rohan@example.com"
+  },
+  {
+    "email": "yob.its.meera@example.com",
+    "first_name": "Meera",
+    "last_name": "Nair",
+    "roles": [
+      "Sales User"
+    ],
+    "reports_to": "yob.its.rohan@example.com"
+  },
+  {
+    "email": "yob.its.vivaan@example.com",
+    "first_name": "Vivaan",
+    "last_name": "Sethi",
+    "roles": [
+      "Sales User"
+    ],
+    "reports_to": "yob.its.rohan@example.com"
+  }
+]

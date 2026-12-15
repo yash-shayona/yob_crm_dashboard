@@ -1,0 +1,5497 @@
+{
+  "schema_version": 1,
+  "profile": "it_services",
+  "currency": "INR",
+  "deals": [
+    {
+      "lead_id": "ITS-L-001",
+      "lead_email": "yob.its.contact001@example.com",
+      "organization": "Aarvexa Precision Works",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": true,
+      "status": "Won",
+      "stage_days_ago": 48,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 63,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S15",
+          "qty": 1,
+          "rate": 175000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S24",
+          "qty": 1,
+          "rate": 65000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S17",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 360000,
+      "expected_deal_value": 354000,
+      "deal_value": 354000
+    },
+    {
+      "lead_id": "ITS-L-002",
+      "lead_email": "yob.its.contact002@example.com",
+      "organization": "Aarvexa Retail Collective",
+      "deal_owner": "yob.its.dev@example.com",
+      "existing_contact": true,
+      "status": "Won",
+      "stage_days_ago": 49,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 68,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S07",
+          "qty": 1,
+          "rate": 180000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S23",
+          "qty": 1,
+          "rate": 80000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S21",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 380000,
+      "expected_deal_value": 374000,
+      "deal_value": 374000
+    },
+    {
+      "lead_id": "ITS-L-003",
+      "lead_email": "yob.its.contact003@example.com",
+      "organization": "Aarvexa Supply Network",
+      "deal_owner": "yob.its.kavya@example.com",
+      "existing_contact": true,
+      "status": "Won",
+      "stage_days_ago": 38,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 50,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S02",
+          "qty": 1,
+          "rate": 150000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 15
+        }
+      ],
+      "total": 425000,
+      "expected_deal_value": 392000,
+      "deal_value": 392000
+    },
+    {
+      "lead_id": "ITS-L-004",
+      "lead_email": "yob.its.contact004@example.com",
+      "organization": "Aarvexa Care Systems",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": true,
+      "status": "Won",
+      "stage_days_ago": 46,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 68,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S08",
+          "qty": 1,
+          "rate": 220000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 15
+        }
+      ],
+      "total": 475000,
+      "expected_deal_value": 431250,
+      "deal_value": 431250
+    },
+    {
+      "lead_id": "ITS-L-005",
+      "lead_email": "yob.its.contact005@example.com",
+      "organization": "Aarvexa Learning Ventures",
+      "deal_owner": "yob.its.meera@example.com",
+      "existing_contact": true,
+      "status": "Won",
+      "stage_days_ago": 47,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 62,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S06",
+          "qty": 1,
+          "rate": 75000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S05",
+          "qty": 1,
+          "rate": 85000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 160000,
+      "expected_deal_value": 151500,
+      "deal_value": 151500
+    },
+    {
+      "lead_id": "ITS-L-006",
+      "lead_email": "yob.its.contact006@example.com",
+      "organization": "Aarvexa Property Services",
+      "deal_owner": "yob.its.vivaan@example.com",
+      "existing_contact": true,
+      "status": "Won",
+      "stage_days_ago": 34,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 47,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S08",
+          "qty": 1,
+          "rate": 220000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S25",
+          "qty": 1,
+          "rate": 55000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 385000,
+      "expected_deal_value": 382250,
+      "deal_value": 382250
+    },
+    {
+      "lead_id": "ITS-L-007",
+      "lead_email": "yob.its.contact007@example.com",
+      "organization": "Aarvexa Freight Solutions",
+      "deal_owner": "yob.its.ishita@example.com",
+      "existing_contact": true,
+      "status": "Won",
+      "stage_days_ago": 45,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 67,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S04",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 15
+        }
+      ],
+      "total": 275000,
+      "expected_deal_value": 255250,
+      "deal_value": 255250
+    },
+    {
+      "lead_id": "ITS-L-008",
+      "lead_email": "yob.its.contact008@example.com",
+      "organization": "Aarvexa Advisory Group",
+      "deal_owner": "yob.its.vivaan@example.com",
+      "existing_contact": true,
+      "status": "Won",
+      "stage_days_ago": 14,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 32,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S15",
+          "qty": 1,
+          "rate": 175000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S04",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S23",
+          "qty": 1,
+          "rate": 80000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 350000,
+      "expected_deal_value": 336500,
+      "deal_value": 336500
+    },
+    {
+      "lead_id": "ITS-L-009",
+      "lead_email": "yob.its.contact009@example.com",
+      "organization": "Aarvexa Hospitality Ventures",
+      "deal_owner": "yob.its.vivaan@example.com",
+      "existing_contact": true,
+      "status": "Won",
+      "stage_days_ago": 17,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 32,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S17",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 375000,
+      "expected_deal_value": 363000,
+      "deal_value": 363000
+    },
+    {
+      "lead_id": "ITS-L-010",
+      "lead_email": "yob.its.contact010@example.com",
+      "organization": "Aarvexa Digital Systems",
+      "deal_owner": "yob.its.aarav@example.com",
+      "existing_contact": true,
+      "status": "Won",
+      "stage_days_ago": 67,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 69,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S20",
+          "qty": 1,
+          "rate": 60000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S23",
+          "qty": 1,
+          "rate": 80000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 230000,
+      "expected_deal_value": 220000,
+      "deal_value": 220000
+    },
+    {
+      "lead_id": "ITS-L-011",
+      "lead_email": "yob.its.contact011@example.com",
+      "organization": "Nimvora Precision Works",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": true,
+      "status": "Won",
+      "stage_days_ago": 77,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 94,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S01",
+          "qty": 1,
+          "rate": 320000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S22",
+          "qty": 1,
+          "rate": 45000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S17",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 485000,
+      "expected_deal_value": 453000,
+      "deal_value": 453000
+    },
+    {
+      "lead_id": "ITS-L-012",
+      "lead_email": "yob.its.contact012@example.com",
+      "organization": "Nimvora Retail Collective",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": true,
+      "status": "Won",
+      "stage_days_ago": 43,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 50,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S09",
+          "qty": 1,
+          "rate": 285000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S24",
+          "qty": 1,
+          "rate": 65000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S21",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 15
+        }
+      ],
+      "total": 470000,
+      "expected_deal_value": 417000,
+      "deal_value": 417000
+    },
+    {
+      "lead_id": "ITS-L-013",
+      "lead_email": "yob.its.contact013@example.com",
+      "organization": "Nimvora Supply Network",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": true,
+      "status": "Won",
+      "stage_days_ago": 55,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 57,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S07",
+          "qty": 1,
+          "rate": 180000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 270000,
+      "expected_deal_value": 270000,
+      "deal_value": 270000
+    },
+    {
+      "lead_id": "ITS-L-014",
+      "lead_email": "yob.its.contact014@example.com",
+      "organization": "Nimvora Care Systems",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": true,
+      "status": "Won",
+      "stage_days_ago": 65,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 80,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S15",
+          "qty": 1,
+          "rate": 175000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S17",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 295000,
+      "expected_deal_value": 280250,
+      "deal_value": 280250
+    },
+    {
+      "lead_id": "ITS-L-015",
+      "lead_email": "yob.its.contact015@example.com",
+      "organization": "Nimvora Learning Ventures",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": true,
+      "status": "Won",
+      "stage_days_ago": 63,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 65,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S08",
+          "qty": 1,
+          "rate": 220000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S05",
+          "qty": 1,
+          "rate": 85000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S25",
+          "qty": 1,
+          "rate": 55000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 470000,
+      "expected_deal_value": 450500,
+      "deal_value": 450500
+    },
+    {
+      "lead_id": "ITS-L-016",
+      "lead_email": "yob.its.contact016@example.com",
+      "organization": "Nimvora Property Services",
+      "deal_owner": "yob.its.meera@example.com",
+      "existing_contact": true,
+      "status": "Won",
+      "stage_days_ago": 66,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 85,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S06",
+          "qty": 1,
+          "rate": 75000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S05",
+          "qty": 1,
+          "rate": 85000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 160000,
+      "expected_deal_value": 156250,
+      "deal_value": 156250
+    },
+    {
+      "lead_id": "ITS-L-017",
+      "lead_email": "yob.its.contact017@example.com",
+      "organization": "Nimvora Freight Solutions",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": true,
+      "status": "Won",
+      "stage_days_ago": 35,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 40,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S09",
+          "qty": 1,
+          "rate": 285000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 430000,
+      "expected_deal_value": 430000,
+      "deal_value": 430000
+    },
+    {
+      "lead_id": "ITS-L-018",
+      "lead_email": "yob.its.contact018@example.com",
+      "organization": "Nimvora Advisory Group",
+      "deal_owner": "yob.its.ishita@example.com",
+      "existing_contact": true,
+      "status": "Won",
+      "stage_days_ago": 64,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 86,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S15",
+          "qty": 1,
+          "rate": 175000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S04",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 365000,
+      "expected_deal_value": 350750,
+      "deal_value": 350750
+    },
+    {
+      "lead_id": "ITS-L-019",
+      "lead_email": "yob.its.contact019@example.com",
+      "organization": "Nimvora Hospitality Ventures",
+      "deal_owner": "yob.its.aarav@example.com",
+      "existing_contact": true,
+      "status": "Won",
+      "stage_days_ago": 13,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 55,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S21",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S04",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 325000,
+      "expected_deal_value": 319500,
+      "deal_value": 319500
+    },
+    {
+      "lead_id": "ITS-L-020",
+      "lead_email": "yob.its.contact020@example.com",
+      "organization": "Nimvora Digital Systems",
+      "deal_owner": "yob.its.meera@example.com",
+      "existing_contact": true,
+      "status": "Won",
+      "stage_days_ago": 16,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 60,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 365000,
+      "expected_deal_value": 346500,
+      "deal_value": 346500
+    },
+    {
+      "lead_id": "ITS-L-021",
+      "lead_email": "yob.its.contact021@example.com",
+      "organization": "Veltrika Precision Works",
+      "deal_owner": "yob.its.dev@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 22,
+      "forecast_bucket": "this_month",
+      "forecast_day": 7,
+      "last_contact_days_ago": 36,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S15",
+          "qty": 1,
+          "rate": 175000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S25",
+          "qty": 1,
+          "rate": 55000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 410000,
+      "expected_deal_value": 395500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-022",
+      "lead_email": "yob.its.contact022@example.com",
+      "organization": "Veltrika Retail Collective",
+      "deal_owner": "yob.its.dev@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 9,
+      "forecast_bucket": "this_month",
+      "forecast_day": 19,
+      "last_contact_days_ago": 36,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S04",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 205000,
+      "expected_deal_value": 205000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-023",
+      "lead_email": "yob.its.contact023@example.com",
+      "organization": "Veltrika Supply Network",
+      "deal_owner": "yob.its.vivaan@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 17,
+      "forecast_bucket": "this_month",
+      "forecast_day": 4,
+      "last_contact_days_ago": 31,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S07",
+          "qty": 1,
+          "rate": 180000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 15
+        }
+      ],
+      "total": 325000,
+      "expected_deal_value": 303250,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-024",
+      "lead_email": "yob.its.contact024@example.com",
+      "organization": "Veltrika Care Systems",
+      "deal_owner": "yob.its.kavya@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 28,
+      "forecast_bucket": "next_month",
+      "forecast_day": 19,
+      "last_contact_days_ago": 16,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S12",
+          "qty": 1,
+          "rate": 340000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S17",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 460000,
+      "expected_deal_value": 426000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-025",
+      "lead_email": "yob.its.contact025@example.com",
+      "organization": "Veltrika Learning Ventures",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 30,
+      "forecast_bucket": "next_month",
+      "forecast_day": 2,
+      "last_contact_days_ago": 7,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S03",
+          "qty": 1,
+          "rate": 135000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S04",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 230000,
+      "expected_deal_value": 230000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-026",
+      "lead_email": "yob.its.contact026@example.com",
+      "organization": "Veltrika Property Services",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 21,
+      "forecast_bucket": "this_month",
+      "forecast_day": 4,
+      "last_contact_days_ago": 37,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S10",
+          "qty": 1,
+          "rate": 240000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S25",
+          "qty": 1,
+          "rate": 55000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 390000,
+      "expected_deal_value": 358500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-027",
+      "lead_email": "yob.its.contact027@example.com",
+      "organization": "Veltrika Freight Solutions",
+      "deal_owner": "yob.its.dev@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 28,
+      "forecast_bucket": "this_month",
+      "forecast_day": 4,
+      "last_contact_days_ago": 30,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 185000,
+      "expected_deal_value": 171250,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-028",
+      "lead_email": "yob.its.contact028@example.com",
+      "organization": "Veltrika Advisory Group",
+      "deal_owner": "yob.its.kavya@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 21,
+      "forecast_bucket": "this_month",
+      "forecast_day": 20,
+      "last_contact_days_ago": 36,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S06",
+          "qty": 1,
+          "rate": 75000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S25",
+          "qty": 1,
+          "rate": 55000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 130000,
+      "expected_deal_value": 130000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-029",
+      "lead_email": "yob.its.contact029@example.com",
+      "organization": "Veltrika Hospitality Ventures",
+      "deal_owner": "yob.its.kavya@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 21,
+      "forecast_bucket": "next_month",
+      "forecast_day": 2,
+      "last_contact_days_ago": 25,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S20",
+          "qty": 1,
+          "rate": 60000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 170000,
+      "expected_deal_value": 164500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-030",
+      "lead_email": "yob.its.contact030@example.com",
+      "organization": "Veltrika Digital Systems",
+      "deal_owner": "yob.its.meera@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 22,
+      "forecast_bucket": "next_month",
+      "forecast_day": 5,
+      "last_contact_days_ago": 7,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S17",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S25",
+          "qty": 1,
+          "rate": 55000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 175000,
+      "expected_deal_value": 175000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-031",
+      "lead_email": "yob.its.contact031@example.com",
+      "organization": "Orynvia Precision Works",
+      "deal_owner": "yob.its.ishita@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 25,
+      "forecast_bucket": "this_month",
+      "forecast_day": 5,
+      "last_contact_days_ago": 15,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S03",
+          "qty": 1,
+          "rate": 135000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S04",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 300000,
+      "expected_deal_value": 300000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-032",
+      "lead_email": "yob.its.contact032@example.com",
+      "organization": "Orynvia Retail Collective",
+      "deal_owner": "yob.its.kavya@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 30,
+      "forecast_bucket": "this_month",
+      "forecast_day": 9,
+      "last_contact_days_ago": 31,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S07",
+          "qty": 1,
+          "rate": 180000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 275000,
+      "expected_deal_value": 275000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-033",
+      "lead_email": "yob.its.contact033@example.com",
+      "organization": "Orynvia Supply Network",
+      "deal_owner": "yob.its.kavya@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 15,
+      "forecast_bucket": "this_month",
+      "forecast_day": 20,
+      "last_contact_days_ago": 8,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S02",
+          "qty": 1,
+          "rate": 150000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S25",
+          "qty": 1,
+          "rate": 55000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 205000,
+      "expected_deal_value": 205000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-034",
+      "lead_email": "yob.its.contact034@example.com",
+      "organization": "Orynvia Care Systems",
+      "deal_owner": "yob.its.vivaan@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 26,
+      "forecast_bucket": "this_month",
+      "forecast_day": 17,
+      "last_contact_days_ago": 28,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S09",
+          "qty": 1,
+          "rate": 285000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 450000,
+      "expected_deal_value": 427500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-035",
+      "lead_email": "yob.its.contact035@example.com",
+      "organization": "Orynvia Learning Ventures",
+      "deal_owner": "yob.its.dev@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 12,
+      "forecast_bucket": "next_month",
+      "forecast_day": 19,
+      "last_contact_days_ago": 11,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S06",
+          "qty": 1,
+          "rate": 75000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S25",
+          "qty": 1,
+          "rate": 55000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 130000,
+      "expected_deal_value": 126250,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-036",
+      "lead_email": "yob.its.contact036@example.com",
+      "organization": "Orynvia Property Services",
+      "deal_owner": "yob.its.rohan@example.com",
+      "existing_contact": true,
+      "status": "Lost",
+      "stage_days_ago": 47,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 57,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": "Security Requirements",
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S08",
+          "qty": 1,
+          "rate": 220000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S22",
+          "qty": 2,
+          "rate": 45000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 400000,
+      "expected_deal_value": 369000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-037",
+      "lead_email": "yob.its.contact037@example.com",
+      "organization": "Orynvia Freight Solutions",
+      "deal_owner": "yob.its.kavya@example.com",
+      "existing_contact": true,
+      "status": "Ready to Close",
+      "stage_days_ago": 25,
+      "forecast_bucket": "this_month",
+      "forecast_day": 4,
+      "last_contact_days_ago": 2,
+      "hold_days_offset": null,
+      "next_step": "Obtain final approval and signed statement of work",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S10",
+          "qty": 1,
+          "rate": 240000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S23",
+          "qty": 1,
+          "rate": 80000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 430000,
+      "expected_deal_value": 399000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-038",
+      "lead_email": "yob.its.contact038@example.com",
+      "organization": "Orynvia Advisory Group",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": true,
+      "status": "Ready to Close",
+      "stage_days_ago": 29,
+      "forecast_bucket": "this_month",
+      "forecast_day": 8,
+      "last_contact_days_ago": 31,
+      "hold_days_offset": null,
+      "next_step": "Obtain final approval and signed statement of work",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S24",
+          "qty": 1,
+          "rate": 65000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S20",
+          "qty": 2,
+          "rate": 60000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 255000,
+      "expected_deal_value": 248000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-039",
+      "lead_email": "yob.its.contact039@example.com",
+      "organization": "Orynvia Hospitality Ventures",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 26,
+      "forecast_bucket": "next_month",
+      "forecast_day": 17,
+      "last_contact_days_ago": 40,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S20",
+          "qty": 1,
+          "rate": 60000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 260000,
+      "expected_deal_value": 240000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-040",
+      "lead_email": "yob.its.contact040@example.com",
+      "organization": "Orynvia Digital Systems",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 33,
+      "forecast_bucket": "overdue",
+      "forecast_day": 19,
+      "last_contact_days_ago": 15,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S25",
+          "qty": 1,
+          "rate": 55000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 200000,
+      "expected_deal_value": 200000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-041",
+      "lead_email": "yob.its.contact041@example.com",
+      "organization": "Kaventa Precision Works",
+      "deal_owner": "yob.its.aarav@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 20,
+      "forecast_bucket": "overdue",
+      "forecast_day": 20,
+      "last_contact_days_ago": 17,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S03",
+          "qty": 1,
+          "rate": 135000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S23",
+          "qty": 1,
+          "rate": 80000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 215000,
+      "expected_deal_value": 215000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-042",
+      "lead_email": "yob.its.contact042@example.com",
+      "organization": "Kaventa Retail Collective",
+      "deal_owner": "yob.its.dev@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 27,
+      "forecast_bucket": "overdue",
+      "forecast_day": 1,
+      "last_contact_days_ago": 26,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S12",
+          "qty": 1,
+          "rate": 340000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 450000,
+      "expected_deal_value": 433000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-043",
+      "lead_email": "yob.its.contact043@example.com",
+      "organization": "Kaventa Supply Network",
+      "deal_owner": "yob.its.kavya@example.com",
+      "existing_contact": true,
+      "status": "Ready to Close",
+      "stage_days_ago": 22,
+      "forecast_bucket": "this_month",
+      "forecast_day": 4,
+      "last_contact_days_ago": 11,
+      "hold_days_offset": null,
+      "next_step": "Obtain final approval and signed statement of work",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S07",
+          "qty": 1,
+          "rate": 180000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 420000,
+      "expected_deal_value": 420000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-044",
+      "lead_email": "yob.its.contact044@example.com",
+      "organization": "Kaventa Care Systems",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 10,
+      "forecast_bucket": "next_month",
+      "forecast_day": 15,
+      "last_contact_days_ago": 27,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S09",
+          "qty": 1,
+          "rate": 285000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S24",
+          "qty": 1,
+          "rate": 65000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S05",
+          "qty": 1,
+          "rate": 85000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S17",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 15
+        }
+      ],
+      "total": 555000,
+      "expected_deal_value": 533750,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-045",
+      "lead_email": "yob.its.contact045@example.com",
+      "organization": "Kaventa Learning Ventures",
+      "deal_owner": "yob.its.meera@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 27,
+      "forecast_bucket": "this_month",
+      "forecast_day": 14,
+      "last_contact_days_ago": 6,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S12",
+          "qty": 1,
+          "rate": 340000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S20",
+          "qty": 2,
+          "rate": 60000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S21",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 650000,
+      "expected_deal_value": 650000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-046",
+      "lead_email": "yob.its.contact046@example.com",
+      "organization": "Kaventa Property Services",
+      "deal_owner": "yob.its.ishita@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 28,
+      "forecast_bucket": "this_month",
+      "forecast_day": 4,
+      "last_contact_days_ago": 11,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S08",
+          "qty": 1,
+          "rate": 220000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S04",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S05",
+          "qty": 1,
+          "rate": 85000,
+          "discount_percentage": 15
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 470000,
+      "expected_deal_value": 429750,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-047",
+      "lead_email": "yob.its.contact047@example.com",
+      "organization": "Kaventa Freight Solutions",
+      "deal_owner": "yob.its.kavya@example.com",
+      "existing_contact": true,
+      "status": "Ready to Close",
+      "stage_days_ago": 9,
+      "forecast_bucket": "this_month",
+      "forecast_day": 15,
+      "last_contact_days_ago": 11,
+      "hold_days_offset": null,
+      "next_step": "Obtain final approval and signed statement of work",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S10",
+          "qty": 1,
+          "rate": 240000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S17",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 455000,
+      "expected_deal_value": 455000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-048",
+      "lead_email": "yob.its.contact048@example.com",
+      "organization": "Kaventa Advisory Group",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": true,
+      "status": "Ready to Close",
+      "stage_days_ago": 29,
+      "forecast_bucket": "this_month",
+      "forecast_day": 11,
+      "last_contact_days_ago": 2,
+      "hold_days_offset": null,
+      "next_step": "Obtain final approval and signed statement of work",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S24",
+          "qty": 1,
+          "rate": 65000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 155000,
+      "expected_deal_value": 150500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-049",
+      "lead_email": "yob.its.contact049@example.com",
+      "organization": "Kaventa Hospitality Ventures",
+      "deal_owner": "yob.its.kavya@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 31,
+      "forecast_bucket": "this_month",
+      "forecast_day": 3,
+      "last_contact_days_ago": 22,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S07",
+          "qty": 1,
+          "rate": 180000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S17",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 390000,
+      "expected_deal_value": 370500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-050",
+      "lead_email": "yob.its.contact050@example.com",
+      "organization": "Kaventa Digital Systems",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 19,
+      "forecast_bucket": "next_month",
+      "forecast_day": 2,
+      "last_contact_days_ago": 38,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S04",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 240000,
+      "expected_deal_value": 216000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-051",
+      "lead_email": "yob.its.contact051@example.com",
+      "organization": "Tavronix Precision Works",
+      "deal_owner": "yob.its.aarav@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 28,
+      "forecast_bucket": "next_month",
+      "forecast_day": 11,
+      "last_contact_days_ago": 27,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S04",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S17",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S22",
+          "qty": 1,
+          "rate": 45000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 260000,
+      "expected_deal_value": 253000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-052",
+      "lead_email": "yob.its.contact052@example.com",
+      "organization": "Tavronix Retail Collective",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 21,
+      "forecast_bucket": "this_month",
+      "forecast_day": 9,
+      "last_contact_days_ago": 35,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S02",
+          "qty": 1,
+          "rate": 150000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S24",
+          "qty": 1,
+          "rate": 65000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 215000,
+      "expected_deal_value": 215000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-053",
+      "lead_email": "yob.its.contact053@example.com",
+      "organization": "Tavronix Supply Network",
+      "deal_owner": "yob.its.rohan@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 19,
+      "forecast_bucket": "overdue",
+      "forecast_day": 14,
+      "last_contact_days_ago": 10,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S07",
+          "qty": 1,
+          "rate": 180000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S20",
+          "qty": 3,
+          "rate": 60000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 455000,
+      "expected_deal_value": 436500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-054",
+      "lead_email": "yob.its.contact054@example.com",
+      "organization": "Tavronix Care Systems",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 24,
+      "forecast_bucket": "this_month",
+      "forecast_day": 14,
+      "last_contact_days_ago": 30,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S12",
+          "qty": 1,
+          "rate": 340000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 595000,
+      "expected_deal_value": 578000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-055",
+      "lead_email": "yob.its.contact055@example.com",
+      "organization": "Tavronix Learning Ventures",
+      "deal_owner": "yob.its.kavya@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 16,
+      "forecast_bucket": "this_month",
+      "forecast_day": 16,
+      "last_contact_days_ago": 2,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S11",
+          "qty": 1,
+          "rate": 275000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S23",
+          "qty": 1,
+          "rate": 80000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 355000,
+      "expected_deal_value": 355000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-056",
+      "lead_email": "yob.its.contact056@example.com",
+      "organization": "Tavronix Property Services",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": true,
+      "status": "Ready to Close",
+      "stage_days_ago": 25,
+      "forecast_bucket": "overdue",
+      "forecast_day": 14,
+      "last_contact_days_ago": 15,
+      "hold_days_offset": null,
+      "next_step": "Obtain final approval and signed statement of work",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S06",
+          "qty": 1,
+          "rate": 75000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 310000,
+      "expected_deal_value": 291000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-057",
+      "lead_email": "yob.its.contact057@example.com",
+      "organization": "Tavronix Freight Solutions",
+      "deal_owner": "yob.its.ishita@example.com",
+      "existing_contact": true,
+      "status": "Ready to Close",
+      "stage_days_ago": 19,
+      "forecast_bucket": "this_month",
+      "forecast_day": 7,
+      "last_contact_days_ago": 40,
+      "hold_days_offset": null,
+      "next_step": "Obtain final approval and signed statement of work",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S23",
+          "qty": 1,
+          "rate": 80000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S24",
+          "qty": 1,
+          "rate": 65000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 345000,
+      "expected_deal_value": 326000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-058",
+      "lead_email": "yob.its.contact058@example.com",
+      "organization": "Tavronix Advisory Group",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": true,
+      "status": "Ready to Close",
+      "stage_days_ago": 13,
+      "forecast_bucket": "this_month",
+      "forecast_day": 13,
+      "last_contact_days_ago": 31,
+      "hold_days_offset": null,
+      "next_step": "Obtain final approval and signed statement of work",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S06",
+          "qty": 1,
+          "rate": 75000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S20",
+          "qty": 1,
+          "rate": 60000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 280000,
+      "expected_deal_value": 270250,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-059",
+      "lead_email": "yob.its.contact059@example.com",
+      "organization": "Tavronix Hospitality Ventures",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 11,
+      "forecast_bucket": "next_month",
+      "forecast_day": 13,
+      "last_contact_days_ago": 10,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S12",
+          "qty": 1,
+          "rate": 340000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S22",
+          "qty": 1,
+          "rate": 45000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 385000,
+      "expected_deal_value": 368000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-060",
+      "lead_email": "yob.its.contact060@example.com",
+      "organization": "Tavronix Digital Systems",
+      "deal_owner": "yob.its.dev@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 27,
+      "forecast_bucket": "next_month",
+      "forecast_day": 15,
+      "last_contact_days_ago": 8,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S25",
+          "qty": 1,
+          "rate": 55000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 150000,
+      "expected_deal_value": 145250,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-061",
+      "lead_email": "yob.its.contact061@example.com",
+      "organization": "Mirevanta Precision Works",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 24,
+      "forecast_bucket": "this_month",
+      "forecast_day": 9,
+      "last_contact_days_ago": 22,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S15",
+          "qty": 1,
+          "rate": 175000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S04",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 525000,
+      "expected_deal_value": 517750,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-062",
+      "lead_email": "yob.its.contact062@example.com",
+      "organization": "Mirevanta Retail Collective",
+      "deal_owner": "yob.its.vivaan@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 15,
+      "forecast_bucket": "next_month",
+      "forecast_day": 18,
+      "last_contact_days_ago": 19,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S09",
+          "qty": 1,
+          "rate": 285000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S24",
+          "qty": 1,
+          "rate": 65000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S05",
+          "qty": 1,
+          "rate": 85000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 505000,
+      "expected_deal_value": 505000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-063",
+      "lead_email": "yob.its.contact063@example.com",
+      "organization": "Mirevanta Supply Network",
+      "deal_owner": "yob.its.dev@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 17,
+      "forecast_bucket": "next_month",
+      "forecast_day": 17,
+      "last_contact_days_ago": 17,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S01",
+          "qty": 1,
+          "rate": 320000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S17",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 440000,
+      "expected_deal_value": 428000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-064",
+      "lead_email": "yob.its.contact064@example.com",
+      "organization": "Mirevanta Care Systems",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 29,
+      "forecast_bucket": "next_month",
+      "forecast_day": 16,
+      "last_contact_days_ago": 33,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S08",
+          "qty": 1,
+          "rate": 220000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S25",
+          "qty": 1,
+          "rate": 55000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 420000,
+      "expected_deal_value": 412750,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-065",
+      "lead_email": "yob.its.contact065@example.com",
+      "organization": "Mirevanta Learning Ventures",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 9,
+      "forecast_bucket": "next_month",
+      "forecast_day": 5,
+      "last_contact_days_ago": 14,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S06",
+          "qty": 1,
+          "rate": 75000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S04",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 15
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S20",
+          "qty": 1,
+          "rate": 60000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 325000,
+      "expected_deal_value": 307750,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-066",
+      "lead_email": "yob.its.contact066@example.com",
+      "organization": "Mirevanta Property Services",
+      "deal_owner": "yob.its.ishita@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 25,
+      "forecast_bucket": "next_month",
+      "forecast_day": 13,
+      "last_contact_days_ago": 34,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S06",
+          "qty": 1,
+          "rate": 75000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S17",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S04",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 290000,
+      "expected_deal_value": 273250,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-067",
+      "lead_email": "yob.its.contact067@example.com",
+      "organization": "Mirevanta Freight Solutions",
+      "deal_owner": "yob.its.vivaan@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 21,
+      "forecast_bucket": "this_month",
+      "forecast_day": 1,
+      "last_contact_days_ago": 23,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S24",
+          "qty": 1,
+          "rate": 65000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S23",
+          "qty": 1,
+          "rate": 80000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 255000,
+      "expected_deal_value": 248500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-068",
+      "lead_email": "yob.its.contact068@example.com",
+      "organization": "Mirevanta Advisory Group",
+      "deal_owner": "yob.its.aarav@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 10,
+      "forecast_bucket": "next_month",
+      "forecast_day": 18,
+      "last_contact_days_ago": 20,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S02",
+          "qty": 1,
+          "rate": 150000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 245000,
+      "expected_deal_value": 220500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-069",
+      "lead_email": "yob.its.contact069@example.com",
+      "organization": "Mirevanta Hospitality Ventures",
+      "deal_owner": "yob.its.meera@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 21,
+      "forecast_bucket": "next_month",
+      "forecast_day": 17,
+      "last_contact_days_ago": 16,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S12",
+          "qty": 1,
+          "rate": 340000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S21",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 605000,
+      "expected_deal_value": 588000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-070",
+      "lead_email": "yob.its.contact070@example.com",
+      "organization": "Mirevanta Digital Systems",
+      "deal_owner": "yob.its.dev@example.com",
+      "existing_contact": true,
+      "status": "Ready to Close",
+      "stage_days_ago": 9,
+      "forecast_bucket": "this_month",
+      "forecast_day": 17,
+      "last_contact_days_ago": 10,
+      "hold_days_offset": null,
+      "next_step": "Obtain final approval and signed statement of work",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S09",
+          "qty": 1,
+          "rate": 285000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 395000,
+      "expected_deal_value": 366500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-071",
+      "lead_email": "yob.its.contact071@example.com",
+      "organization": "Sorevia Precision Works",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 34,
+      "forecast_bucket": "next_month",
+      "forecast_day": 19,
+      "last_contact_days_ago": 34,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S01",
+          "qty": 1,
+          "rate": 320000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S05",
+          "qty": 1,
+          "rate": 85000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 550000,
+      "expected_deal_value": 531250,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-072",
+      "lead_email": "yob.its.contact072@example.com",
+      "organization": "Sorevia Retail Collective",
+      "deal_owner": "yob.its.vivaan@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 17,
+      "forecast_bucket": "next_month",
+      "forecast_day": 4,
+      "last_contact_days_ago": 36,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S22",
+          "qty": 3,
+          "rate": 45000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 245000,
+      "expected_deal_value": 220500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-073",
+      "lead_email": "yob.its.contact073@example.com",
+      "organization": "Sorevia Supply Network",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 22,
+      "forecast_bucket": "next_month",
+      "forecast_day": 11,
+      "last_contact_days_ago": 23,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S01",
+          "qty": 1,
+          "rate": 320000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S24",
+          "qty": 1,
+          "rate": 65000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 455000,
+      "expected_deal_value": 413000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-074",
+      "lead_email": "yob.its.contact074@example.com",
+      "organization": "Sorevia Care Systems",
+      "deal_owner": "yob.its.vivaan@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 32,
+      "forecast_bucket": "next_month",
+      "forecast_day": 3,
+      "last_contact_days_ago": 24,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S15",
+          "qty": 1,
+          "rate": 175000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S20",
+          "qty": 1,
+          "rate": 60000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 15
+        }
+      ],
+      "total": 305000,
+      "expected_deal_value": 282750,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-075",
+      "lead_email": "yob.its.contact075@example.com",
+      "organization": "Sorevia Learning Ventures",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": true,
+      "status": "Ready to Close",
+      "stage_days_ago": 24,
+      "forecast_bucket": "next_month",
+      "forecast_day": 9,
+      "last_contact_days_ago": 19,
+      "hold_days_offset": null,
+      "next_step": "Obtain final approval and signed statement of work",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S11",
+          "qty": 1,
+          "rate": 275000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S23",
+          "qty": 1,
+          "rate": 80000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 500000,
+      "expected_deal_value": 471000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-076",
+      "lead_email": "yob.its.contact076@example.com",
+      "organization": "Sorevia Property Services",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 15,
+      "forecast_bucket": "this_month",
+      "forecast_day": 2,
+      "last_contact_days_ago": 24,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S09",
+          "qty": 1,
+          "rate": 285000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S24",
+          "qty": 1,
+          "rate": 65000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 350000,
+      "expected_deal_value": 335750,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-077",
+      "lead_email": "yob.its.contact077@example.com",
+      "organization": "Sorevia Freight Solutions",
+      "deal_owner": "yob.its.dev@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 9,
+      "forecast_bucket": "overdue",
+      "forecast_day": 19,
+      "last_contact_days_ago": 27,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S04",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 185000,
+      "expected_deal_value": 171250,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-078",
+      "lead_email": "yob.its.contact078@example.com",
+      "organization": "Sorevia Advisory Group",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 13,
+      "forecast_bucket": "next_month",
+      "forecast_day": 18,
+      "last_contact_days_ago": 29,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S04",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 15
+        }
+      ],
+      "total": 425000,
+      "expected_deal_value": 389000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-079",
+      "lead_email": "yob.its.contact079@example.com",
+      "organization": "Sorevia Hospitality Ventures",
+      "deal_owner": "yob.its.meera@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 9,
+      "forecast_bucket": "this_month",
+      "forecast_day": 17,
+      "last_contact_days_ago": 23,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S25",
+          "qty": 1,
+          "rate": 55000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 165000,
+      "expected_deal_value": 159500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-080",
+      "lead_email": "yob.its.contact080@example.com",
+      "organization": "Sorevia Digital Systems",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": true,
+      "status": "Ready to Close",
+      "stage_days_ago": 13,
+      "forecast_bucket": "next_month",
+      "forecast_day": 7,
+      "last_contact_days_ago": 28,
+      "hold_days_offset": null,
+      "next_step": "Obtain final approval and signed statement of work",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S17",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S20",
+          "qty": 3,
+          "rate": 60000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 390000,
+      "expected_deal_value": 381000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-081",
+      "lead_email": "yob.its.contact081@example.com",
+      "organization": "Navirek Precision Works",
+      "deal_owner": "yob.its.dev@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 14,
+      "forecast_bucket": "overdue",
+      "forecast_day": 20,
+      "last_contact_days_ago": 21,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S15",
+          "qty": 1,
+          "rate": 175000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S20",
+          "qty": 3,
+          "rate": 60000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S22",
+          "qty": 1,
+          "rate": 45000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 470000,
+      "expected_deal_value": 456750,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-082",
+      "lead_email": "yob.its.contact082@example.com",
+      "organization": "Navirek Retail Collective",
+      "deal_owner": "yob.its.meera@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 15,
+      "forecast_bucket": "this_month",
+      "forecast_day": 2,
+      "last_contact_days_ago": 20,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S12",
+          "qty": 1,
+          "rate": 340000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S20",
+          "qty": 1,
+          "rate": 60000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 400000,
+      "expected_deal_value": 383000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-083",
+      "lead_email": "yob.its.contact083@example.com",
+      "organization": "Navirek Supply Network",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 32,
+      "forecast_bucket": "overdue",
+      "forecast_day": 3,
+      "last_contact_days_ago": 18,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S02",
+          "qty": 1,
+          "rate": 150000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 245000,
+      "expected_deal_value": 225250,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-084",
+      "lead_email": "yob.its.contact084@example.com",
+      "organization": "Navirek Care Systems",
+      "deal_owner": "yob.its.vivaan@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 27,
+      "forecast_bucket": "next_month",
+      "forecast_day": 4,
+      "last_contact_days_ago": 29,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S12",
+          "qty": 1,
+          "rate": 340000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 410000,
+      "expected_deal_value": 376000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-085",
+      "lead_email": "yob.its.contact085@example.com",
+      "organization": "Navirek Learning Ventures",
+      "deal_owner": "yob.its.rohan@example.com",
+      "existing_contact": true,
+      "status": "Ready to Close",
+      "stage_days_ago": 29,
+      "forecast_bucket": "overdue",
+      "forecast_day": 13,
+      "last_contact_days_ago": 33,
+      "hold_days_offset": null,
+      "next_step": "Obtain final approval and signed statement of work",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S08",
+          "qty": 1,
+          "rate": 220000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S25",
+          "qty": 1,
+          "rate": 55000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 345000,
+      "expected_deal_value": 341500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-086",
+      "lead_email": "yob.its.contact086@example.com",
+      "organization": "Navirek Property Services",
+      "deal_owner": "yob.its.meera@example.com",
+      "existing_contact": true,
+      "status": "Ready to Close",
+      "stage_days_ago": 33,
+      "forecast_bucket": "this_month",
+      "forecast_day": 9,
+      "last_contact_days_ago": 7,
+      "hold_days_offset": null,
+      "next_step": "Obtain final approval and signed statement of work",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S09",
+          "qty": 1,
+          "rate": 285000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S23",
+          "qty": 1,
+          "rate": 80000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S24",
+          "qty": 1,
+          "rate": 65000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S05",
+          "qty": 1,
+          "rate": 85000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 515000,
+      "expected_deal_value": 511750,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-087",
+      "lead_email": "yob.its.contact087@example.com",
+      "organization": "Navirek Freight Solutions",
+      "deal_owner": "yob.its.dev@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 32,
+      "forecast_bucket": "this_month",
+      "forecast_day": 15,
+      "last_contact_days_ago": 14,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S17",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 325000,
+      "expected_deal_value": 319500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-088",
+      "lead_email": "yob.its.contact088@example.com",
+      "organization": "Navirek Advisory Group",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": true,
+      "status": "Proposal / Quotation",
+      "stage_days_ago": 12,
+      "forecast_bucket": "this_month",
+      "forecast_day": 19,
+      "last_contact_days_ago": 38,
+      "hold_days_offset": null,
+      "next_step": "Review proposal, deliverables and acceptance criteria",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S15",
+          "qty": 1,
+          "rate": 175000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 410000,
+      "expected_deal_value": 395500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-089",
+      "lead_email": "yob.its.contact089@example.com",
+      "organization": "Navirek Hospitality Ventures",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 21,
+      "forecast_bucket": "overdue",
+      "forecast_day": 8,
+      "last_contact_days_ago": 15,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S07",
+          "qty": 1,
+          "rate": 180000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S21",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 370000,
+      "expected_deal_value": 361000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-090",
+      "lead_email": "yob.its.contact090@example.com",
+      "organization": "Navirek Digital Systems",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": true,
+      "status": "Ready to Close",
+      "stage_days_ago": 26,
+      "forecast_bucket": "next_month",
+      "forecast_day": 1,
+      "last_contact_days_ago": 26,
+      "hold_days_offset": null,
+      "next_step": "Obtain final approval and signed statement of work",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S25",
+          "qty": 1,
+          "rate": 55000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S05",
+          "qty": 1,
+          "rate": 85000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 285000,
+      "expected_deal_value": 279500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-091",
+      "lead_email": "yob.its.contact091@example.com",
+      "organization": "Iraventra Precision Works",
+      "deal_owner": "yob.its.meera@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 12,
+      "forecast_bucket": "next_month",
+      "forecast_day": 20,
+      "last_contact_days_ago": 3,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S03",
+          "qty": 1,
+          "rate": 135000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S22",
+          "qty": 1,
+          "rate": 45000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 180000,
+      "expected_deal_value": 168750,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-092",
+      "lead_email": "yob.its.contact092@example.com",
+      "organization": "Iraventra Retail Collective",
+      "deal_owner": "yob.its.meera@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 21,
+      "forecast_bucket": "this_month",
+      "forecast_day": 6,
+      "last_contact_days_ago": 16,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S05",
+          "qty": 1,
+          "rate": 85000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S25",
+          "qty": 1,
+          "rate": 55000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 250000,
+      "expected_deal_value": 234750,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-093",
+      "lead_email": "yob.its.contact093@example.com",
+      "organization": "Iraventra Supply Network",
+      "deal_owner": "yob.its.ishita@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 21,
+      "forecast_bucket": "this_month",
+      "forecast_day": 16,
+      "last_contact_days_ago": 1,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S01",
+          "qty": 1,
+          "rate": 320000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 410000,
+      "expected_deal_value": 401000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-094",
+      "lead_email": "yob.its.contact094@example.com",
+      "organization": "Iraventra Care Systems",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": true,
+      "status": "Ready to Close",
+      "stage_days_ago": 23,
+      "forecast_bucket": "next_month",
+      "forecast_day": 7,
+      "last_contact_days_ago": 8,
+      "hold_days_offset": null,
+      "next_step": "Obtain final approval and signed statement of work",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S15",
+          "qty": 1,
+          "rate": 175000,
+          "discount_percentage": 15
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S04",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 435000,
+      "expected_deal_value": 405250,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-095",
+      "lead_email": "yob.its.contact095@example.com",
+      "organization": "Iraventra Learning Ventures",
+      "deal_owner": "yob.its.vivaan@example.com",
+      "existing_contact": true,
+      "status": "Ready to Close",
+      "stage_days_ago": 20,
+      "forecast_bucket": "this_month",
+      "forecast_day": 17,
+      "last_contact_days_ago": 11,
+      "hold_days_offset": null,
+      "next_step": "Obtain final approval and signed statement of work",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S12",
+          "qty": 1,
+          "rate": 340000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S21",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 530000,
+      "expected_deal_value": 496000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-096",
+      "lead_email": "yob.its.contact096@example.com",
+      "organization": "Iraventra Property Services",
+      "deal_owner": "yob.its.dev@example.com",
+      "existing_contact": true,
+      "status": "Ready to Close",
+      "stage_days_ago": 28,
+      "forecast_bucket": "this_month",
+      "forecast_day": 18,
+      "last_contact_days_ago": 16,
+      "hold_days_offset": null,
+      "next_step": "Obtain final approval and signed statement of work",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S10",
+          "qty": 1,
+          "rate": 240000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 385000,
+      "expected_deal_value": 361000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-097",
+      "lead_email": "yob.its.contact097@example.com",
+      "organization": "Iraventra Freight Solutions",
+      "deal_owner": "yob.its.meera@example.com",
+      "existing_contact": true,
+      "status": "Negotiation",
+      "stage_days_ago": 34,
+      "forecast_bucket": "this_month",
+      "forecast_day": 1,
+      "last_contact_days_ago": 31,
+      "hold_days_offset": null,
+      "next_step": "Confirm commercial terms and milestone billing",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S04",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 205000,
+      "expected_deal_value": 200250,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-098",
+      "lead_email": "yob.its.contact098@example.com",
+      "organization": "Iraventra Advisory Group",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": true,
+      "status": "Ready to Close",
+      "stage_days_ago": 16,
+      "forecast_bucket": "overdue",
+      "forecast_day": 20,
+      "last_contact_days_ago": 6,
+      "hold_days_offset": null,
+      "next_step": "Obtain final approval and signed statement of work",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S15",
+          "qty": 1,
+          "rate": 175000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S04",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 270000,
+      "expected_deal_value": 265250,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-099",
+      "lead_email": "yob.its.contact099@example.com",
+      "organization": "Iraventra Hospitality Ventures",
+      "deal_owner": "yob.its.vivaan@example.com",
+      "existing_contact": true,
+      "status": "Lost",
+      "stage_days_ago": 61,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 71,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": "Unresponsive Prospect",
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S10",
+          "qty": 1,
+          "rate": 240000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S17",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 360000,
+      "expected_deal_value": 354000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-100",
+      "lead_email": "yob.its.contact100@example.com",
+      "organization": "Iraventra Digital Systems",
+      "deal_owner": "yob.its.meera@example.com",
+      "existing_contact": true,
+      "status": "Qualification",
+      "stage_days_ago": 11,
+      "forecast_bucket": "overdue",
+      "forecast_day": 15,
+      "last_contact_days_ago": 31,
+      "hold_days_offset": null,
+      "next_step": "Confirm budget, decision maker and project scope",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S24",
+          "qty": 1,
+          "rate": 65000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 160000,
+      "expected_deal_value": 160000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-101",
+      "lead_email": "yob.its.prospect101@example.com",
+      "organization": "Aarvexa Precision Works",
+      "deal_owner": "yob.its.meera@example.com",
+      "existing_contact": false,
+      "status": "Lost",
+      "stage_days_ago": 49,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 62,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": "Pricing",
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S01",
+          "qty": 1,
+          "rate": 320000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S20",
+          "qty": 1,
+          "rate": 60000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 580000,
+      "expected_deal_value": 545000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-102",
+      "lead_email": "yob.its.prospect102@example.com",
+      "organization": "Aarvexa Retail Collective",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": false,
+      "status": "Requirement Analysis",
+      "stage_days_ago": 36,
+      "forecast_bucket": "next_month",
+      "forecast_day": 9,
+      "last_contact_days_ago": 15,
+      "hold_days_offset": null,
+      "next_step": "Review workflow requirements with the process owner",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S02",
+          "qty": 1,
+          "rate": 150000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S21",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 380000,
+      "expected_deal_value": 368000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-103",
+      "lead_email": "yob.its.prospect103@example.com",
+      "organization": "Aarvexa Supply Network",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": false,
+      "status": "Lost",
+      "stage_days_ago": 8,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 46,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": "Scope Mismatch",
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S03",
+          "qty": 1,
+          "rate": 135000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S23",
+          "qty": 1,
+          "rate": 80000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S22",
+          "qty": 2,
+          "rate": 45000,
+          "discount_percentage": 15
+        }
+      ],
+      "total": 415000,
+      "expected_deal_value": 374500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-104",
+      "lead_email": "yob.its.prospect104@example.com",
+      "organization": "Aarvexa Care Systems",
+      "deal_owner": "yob.its.dev@example.com",
+      "existing_contact": false,
+      "status": "Won",
+      "stage_days_ago": 51,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 69,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S04",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S22",
+          "qty": 1,
+          "rate": 45000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S24",
+          "qty": 1,
+          "rate": 65000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 205000,
+      "expected_deal_value": 201750,
+      "deal_value": 201750
+    },
+    {
+      "lead_id": "ITS-L-105",
+      "lead_email": "yob.its.prospect105@example.com",
+      "organization": "Aarvexa Learning Ventures",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": false,
+      "status": "Lost",
+      "stage_days_ago": 75,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 87,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": "Pricing",
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S05",
+          "qty": 1,
+          "rate": 85000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S23",
+          "qty": 1,
+          "rate": 80000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 255000,
+      "expected_deal_value": 255000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-106",
+      "lead_email": "yob.its.prospect106@example.com",
+      "organization": "Aarvexa Property Services",
+      "deal_owner": "yob.its.vivaan@example.com",
+      "existing_contact": false,
+      "status": "Lost",
+      "stage_days_ago": 65,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 71,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": "Pricing",
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S06",
+          "qty": 1,
+          "rate": 75000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S21",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S22",
+          "qty": 3,
+          "rate": 45000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 330000,
+      "expected_deal_value": 317250,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-107",
+      "lead_email": "yob.its.prospect107@example.com",
+      "organization": "Aarvexa Freight Solutions",
+      "deal_owner": "yob.its.dev@example.com",
+      "existing_contact": false,
+      "status": "Qualification",
+      "stage_days_ago": 11,
+      "forecast_bucket": "overdue",
+      "forecast_day": 17,
+      "last_contact_days_ago": 6,
+      "hold_days_offset": null,
+      "next_step": "Confirm budget, decision maker and project scope",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S07",
+          "qty": 1,
+          "rate": 180000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S05",
+          "qty": 1,
+          "rate": 85000,
+          "discount_percentage": 15
+        }
+      ],
+      "total": 355000,
+      "expected_deal_value": 337750,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-108",
+      "lead_email": "yob.its.prospect108@example.com",
+      "organization": "Aarvexa Advisory Group",
+      "deal_owner": "yob.its.meera@example.com",
+      "existing_contact": false,
+      "status": "Lost",
+      "stage_days_ago": 66,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 87,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": "Budget Deferred",
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S08",
+          "qty": 1,
+          "rate": 220000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S04",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 410000,
+      "expected_deal_value": 405250,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-109",
+      "lead_email": "yob.its.prospect109@example.com",
+      "organization": "Aarvexa Hospitality Ventures",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": false,
+      "status": "Won",
+      "stage_days_ago": 58,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 73,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S09",
+          "qty": 1,
+          "rate": 285000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 375000,
+      "expected_deal_value": 337500,
+      "deal_value": 337500
+    },
+    {
+      "lead_id": "ITS-L-110",
+      "lead_email": "yob.its.prospect110@example.com",
+      "organization": "Aarvexa Digital Systems",
+      "deal_owner": "yob.its.vivaan@example.com",
+      "existing_contact": false,
+      "status": "Qualification",
+      "stage_days_ago": 45,
+      "forecast_bucket": "this_month",
+      "forecast_day": 4,
+      "last_contact_days_ago": 36,
+      "hold_days_offset": null,
+      "next_step": "Confirm budget, decision maker and project scope",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S10",
+          "qty": 1,
+          "rate": 240000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S20",
+          "qty": 2,
+          "rate": 60000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S04",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 600000,
+      "expected_deal_value": 580750,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-111",
+      "lead_email": "yob.its.prospect111@example.com",
+      "organization": "Nimvora Precision Works",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": false,
+      "status": "Requirement Analysis",
+      "stage_days_ago": 8,
+      "forecast_bucket": "next_month",
+      "forecast_day": 15,
+      "last_contact_days_ago": 21,
+      "hold_days_offset": null,
+      "next_step": "Review workflow requirements with the process owner",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S11",
+          "qty": 1,
+          "rate": 275000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 365000,
+      "expected_deal_value": 337500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-112",
+      "lead_email": "yob.its.prospect112@example.com",
+      "organization": "Nimvora Retail Collective",
+      "deal_owner": "yob.its.vivaan@example.com",
+      "existing_contact": false,
+      "status": "Won",
+      "stage_days_ago": 55,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 60,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S12",
+          "qty": 1,
+          "rate": 340000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S25",
+          "qty": 1,
+          "rate": 55000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 395000,
+      "expected_deal_value": 389500,
+      "deal_value": 389500
+    },
+    {
+      "lead_id": "ITS-L-113",
+      "lead_email": "yob.its.prospect113@example.com",
+      "organization": "Nimvora Supply Network",
+      "deal_owner": "yob.its.dev@example.com",
+      "existing_contact": false,
+      "status": "On Hold",
+      "stage_days_ago": 37,
+      "forecast_bucket": "next_month",
+      "forecast_day": 16,
+      "last_contact_days_ago": 34,
+      "hold_days_offset": -12,
+      "next_step": "Review funding approval and revised project timeline",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S23",
+          "qty": 1,
+          "rate": 80000,
+          "discount_percentage": 15
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S21",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 310000,
+      "expected_deal_value": 298000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-114",
+      "lead_email": "yob.its.prospect114@example.com",
+      "organization": "Nimvora Care Systems",
+      "deal_owner": "yob.its.dev@example.com",
+      "existing_contact": false,
+      "status": "Lost",
+      "stage_days_ago": 52,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 71,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": "Security Requirements",
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S25",
+          "qty": 1,
+          "rate": 55000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S20",
+          "qty": 3,
+          "rate": 60000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 325000,
+      "expected_deal_value": 311500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-115",
+      "lead_email": "yob.its.prospect115@example.com",
+      "organization": "Nimvora Learning Ventures",
+      "deal_owner": "yob.its.dev@example.com",
+      "existing_contact": false,
+      "status": "Requirement Analysis",
+      "stage_days_ago": 44,
+      "forecast_bucket": "this_month",
+      "forecast_day": 10,
+      "last_contact_days_ago": 37,
+      "hold_days_offset": null,
+      "next_step": "Review workflow requirements with the process owner",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S15",
+          "qty": 1,
+          "rate": 175000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S23",
+          "qty": 1,
+          "rate": 80000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 470000,
+      "expected_deal_value": 438250,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-116",
+      "lead_email": "yob.its.prospect116@example.com",
+      "organization": "Nimvora Property Services",
+      "deal_owner": "yob.its.rohan@example.com",
+      "existing_contact": false,
+      "status": "Won",
+      "stage_days_ago": 19,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 54,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 160000,
+      "expected_deal_value": 156500,
+      "deal_value": 156500
+    },
+    {
+      "lead_id": "ITS-L-117",
+      "lead_email": "yob.its.prospect117@example.com",
+      "organization": "Nimvora Freight Solutions",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": false,
+      "status": "Qualification",
+      "stage_days_ago": 8,
+      "forecast_bucket": "this_month",
+      "forecast_day": 14,
+      "last_contact_days_ago": 2,
+      "hold_days_offset": null,
+      "next_step": "Confirm budget, decision maker and project scope",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S17",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S05",
+          "qty": 1,
+          "rate": 85000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 205000,
+      "expected_deal_value": 188750,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-118",
+      "lead_email": "yob.its.prospect118@example.com",
+      "organization": "Nimvora Advisory Group",
+      "deal_owner": "yob.its.aarav@example.com",
+      "existing_contact": false,
+      "status": "Qualification",
+      "stage_days_ago": 19,
+      "forecast_bucket": "overdue",
+      "forecast_day": 12,
+      "last_contact_days_ago": 31,
+      "hold_days_offset": null,
+      "next_step": "Confirm budget, decision maker and project scope",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S23",
+          "qty": 1,
+          "rate": 80000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 430000,
+      "expected_deal_value": 415500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-119",
+      "lead_email": "yob.its.prospect119@example.com",
+      "organization": "Nimvora Hospitality Ventures",
+      "deal_owner": "yob.its.meera@example.com",
+      "existing_contact": false,
+      "status": "Lost",
+      "stage_days_ago": 57,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 63,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": "Security Requirements",
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S22",
+          "qty": 2,
+          "rate": 45000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 330000,
+      "expected_deal_value": 325250,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-120",
+      "lead_email": "yob.its.prospect120@example.com",
+      "organization": "Nimvora Digital Systems",
+      "deal_owner": "yob.its.dev@example.com",
+      "existing_contact": false,
+      "status": "Demo / Technical Discussion",
+      "stage_days_ago": 6,
+      "forecast_bucket": "overdue",
+      "forecast_day": 11,
+      "last_contact_days_ago": 9,
+      "hold_days_offset": null,
+      "next_step": "Present solution demo and validate integration needs",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S20",
+          "qty": 2,
+          "rate": 60000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S25",
+          "qty": 1,
+          "rate": 55000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 175000,
+      "expected_deal_value": 163000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-121",
+      "lead_email": "yob.its.prospect121@example.com",
+      "organization": "Veltrika Precision Works",
+      "deal_owner": "yob.its.ishita@example.com",
+      "existing_contact": false,
+      "status": "Lost",
+      "stage_days_ago": 50,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 78,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": "Security Requirements",
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S21",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S04",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 215000,
+      "expected_deal_value": 215000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-122",
+      "lead_email": "yob.its.prospect122@example.com",
+      "organization": "Veltrika Retail Collective",
+      "deal_owner": "yob.its.kavya@example.com",
+      "existing_contact": false,
+      "status": "On Hold",
+      "stage_days_ago": 36,
+      "forecast_bucket": "next_month",
+      "forecast_day": 9,
+      "last_contact_days_ago": 2,
+      "hold_days_offset": 5,
+      "next_step": "Review funding approval and revised project timeline",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S22",
+          "qty": 2,
+          "rate": 45000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S25",
+          "qty": 1,
+          "rate": 55000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S24",
+          "qty": 1,
+          "rate": 65000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 305000,
+      "expected_deal_value": 285750,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-123",
+      "lead_email": "yob.its.prospect123@example.com",
+      "organization": "Veltrika Supply Network",
+      "deal_owner": "yob.its.vivaan@example.com",
+      "existing_contact": false,
+      "status": "Qualification",
+      "stage_days_ago": 33,
+      "forecast_bucket": "next_month",
+      "forecast_day": 20,
+      "last_contact_days_ago": 25,
+      "hold_days_offset": null,
+      "next_step": "Confirm budget, decision maker and project scope",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S23",
+          "qty": 1,
+          "rate": 80000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S22",
+          "qty": 1,
+          "rate": 45000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S17",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 245000,
+      "expected_deal_value": 234500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-124",
+      "lead_email": "yob.its.prospect124@example.com",
+      "organization": "Veltrika Care Systems",
+      "deal_owner": "yob.its.kavya@example.com",
+      "existing_contact": false,
+      "status": "On Hold",
+      "stage_days_ago": 12,
+      "forecast_bucket": "next_month",
+      "forecast_day": 9,
+      "last_contact_days_ago": 5,
+      "hold_days_offset": 20,
+      "next_step": "Review funding approval and revised project timeline",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S24",
+          "qty": 1,
+          "rate": 65000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S22",
+          "qty": 1,
+          "rate": 45000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 15
+        }
+      ],
+      "total": 220000,
+      "expected_deal_value": 203500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-125",
+      "lead_email": "yob.its.prospect125@example.com",
+      "organization": "Veltrika Learning Ventures",
+      "deal_owner": "yob.its.meera@example.com",
+      "existing_contact": false,
+      "status": "Won",
+      "stage_days_ago": 47,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 62,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S25",
+          "qty": 1,
+          "rate": 55000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S22",
+          "qty": 2,
+          "rate": 45000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S17",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 265000,
+      "expected_deal_value": 250250,
+      "deal_value": 250250
+    },
+    {
+      "lead_id": "ITS-L-126",
+      "lead_email": "yob.its.prospect126@example.com",
+      "organization": "Veltrika Property Services",
+      "deal_owner": "yob.its.dev@example.com",
+      "existing_contact": false,
+      "status": "Won",
+      "stage_days_ago": 53,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 55,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S08",
+          "qty": 1,
+          "rate": 220000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 400000,
+      "expected_deal_value": 389000,
+      "deal_value": 389000
+    },
+    {
+      "lead_id": "ITS-L-127",
+      "lead_email": "yob.its.prospect127@example.com",
+      "organization": "Veltrika Freight Solutions",
+      "deal_owner": "yob.its.vivaan@example.com",
+      "existing_contact": false,
+      "status": "Demo / Technical Discussion",
+      "stage_days_ago": 7,
+      "forecast_bucket": "next_month",
+      "forecast_day": 1,
+      "last_contact_days_ago": 7,
+      "hold_days_offset": null,
+      "next_step": "Present solution demo and validate integration needs",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S09",
+          "qty": 1,
+          "rate": 285000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S25",
+          "qty": 1,
+          "rate": 55000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 500000,
+      "expected_deal_value": 469750,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-128",
+      "lead_email": "yob.its.prospect128@example.com",
+      "organization": "Veltrika Advisory Group",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": false,
+      "status": "Requirement Analysis",
+      "stage_days_ago": 49,
+      "forecast_bucket": "this_month",
+      "forecast_day": 12,
+      "last_contact_days_ago": 6,
+      "hold_days_offset": null,
+      "next_step": "Review workflow requirements with the process owner",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S02",
+          "qty": 1,
+          "rate": 150000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S04",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 335000,
+      "expected_deal_value": 320000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-129",
+      "lead_email": "yob.its.prospect129@example.com",
+      "organization": "Veltrika Hospitality Ventures",
+      "deal_owner": "yob.its.ishita@example.com",
+      "existing_contact": false,
+      "status": "Won",
+      "stage_days_ago": 58,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 69,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S06",
+          "qty": 1,
+          "rate": 75000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S22",
+          "qty": 3,
+          "rate": 45000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 210000,
+      "expected_deal_value": 206250,
+      "deal_value": 206250
+    },
+    {
+      "lead_id": "ITS-L-130",
+      "lead_email": "yob.its.prospect130@example.com",
+      "organization": "Veltrika Digital Systems",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": false,
+      "status": "Won",
+      "stage_days_ago": 28,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 52,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S17",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 210000,
+      "expected_deal_value": 198000,
+      "deal_value": 198000
+    },
+    {
+      "lead_id": "ITS-L-131",
+      "lead_email": "yob.its.prospect131@example.com",
+      "organization": "Orynvia Precision Works",
+      "deal_owner": "yob.its.dev@example.com",
+      "existing_contact": false,
+      "status": "Lost",
+      "stage_days_ago": 43,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 43,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": "Internal Development",
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S15",
+          "qty": 1,
+          "rate": 175000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S04",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 365000,
+      "expected_deal_value": 351500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-132",
+      "lead_email": "yob.its.prospect132@example.com",
+      "organization": "Orynvia Retail Collective",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": false,
+      "status": "Lost",
+      "stage_days_ago": 65,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 79,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": "Pricing",
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 15
+        }
+      ],
+      "total": 205000,
+      "expected_deal_value": 179750,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-133",
+      "lead_email": "yob.its.prospect133@example.com",
+      "organization": "Orynvia Supply Network",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": false,
+      "status": "Lost",
+      "stage_days_ago": 54,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 81,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": "Unresponsive Prospect",
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S01",
+          "qty": 1,
+          "rate": 320000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S24",
+          "qty": 1,
+          "rate": 65000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 385000,
+      "expected_deal_value": 362500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-134",
+      "lead_email": "yob.its.prospect134@example.com",
+      "organization": "Orynvia Care Systems",
+      "deal_owner": "yob.its.vivaan@example.com",
+      "existing_contact": false,
+      "status": "Qualification",
+      "stage_days_ago": 5,
+      "forecast_bucket": "this_month",
+      "forecast_day": 17,
+      "last_contact_days_ago": 23,
+      "hold_days_offset": null,
+      "next_step": "Confirm budget, decision maker and project scope",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S09",
+          "qty": 1,
+          "rate": 285000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 450000,
+      "expected_deal_value": 445250,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-135",
+      "lead_email": "yob.its.prospect135@example.com",
+      "organization": "Orynvia Learning Ventures",
+      "deal_owner": "yob.its.vivaan@example.com",
+      "existing_contact": false,
+      "status": "On Hold",
+      "stage_days_ago": 4,
+      "forecast_bucket": "next_month",
+      "forecast_day": 8,
+      "last_contact_days_ago": 30,
+      "hold_days_offset": -12,
+      "next_step": "Review funding approval and revised project timeline",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S08",
+          "qty": 1,
+          "rate": 220000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S24",
+          "qty": 1,
+          "rate": 65000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 285000,
+      "expected_deal_value": 285000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-136",
+      "lead_email": "yob.its.prospect136@example.com",
+      "organization": "Orynvia Property Services",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": false,
+      "status": "Won",
+      "stage_days_ago": 23,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 69,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S08",
+          "qty": 1,
+          "rate": 220000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 315000,
+      "expected_deal_value": 305500,
+      "deal_value": 305500
+    },
+    {
+      "lead_id": "ITS-L-137",
+      "lead_email": "yob.its.prospect137@example.com",
+      "organization": "Orynvia Freight Solutions",
+      "deal_owner": "yob.its.dev@example.com",
+      "existing_contact": false,
+      "status": "Demo / Technical Discussion",
+      "stage_days_ago": 26,
+      "forecast_bucket": "this_month",
+      "forecast_day": 1,
+      "last_contact_days_ago": 18,
+      "hold_days_offset": null,
+      "next_step": "Present solution demo and validate integration needs",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S09",
+          "qty": 1,
+          "rate": 285000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S05",
+          "qty": 1,
+          "rate": 85000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 550000,
+      "expected_deal_value": 534750,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-138",
+      "lead_email": "yob.its.prospect138@example.com",
+      "organization": "Orynvia Advisory Group",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": false,
+      "status": "Won",
+      "stage_days_ago": 62,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 69,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S24",
+          "qty": 1,
+          "rate": 65000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S25",
+          "qty": 1,
+          "rate": 55000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 210000,
+      "expected_deal_value": 198000,
+      "deal_value": 198000
+    },
+    {
+      "lead_id": "ITS-L-139",
+      "lead_email": "yob.its.prospect139@example.com",
+      "organization": "Orynvia Hospitality Ventures",
+      "deal_owner": "yob.its.ishita@example.com",
+      "existing_contact": false,
+      "status": "Lost",
+      "stage_days_ago": 40,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 50,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": "Timeline Mismatch",
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S10",
+          "qty": 1,
+          "rate": 240000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S20",
+          "qty": 1,
+          "rate": 60000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 300000,
+      "expected_deal_value": 288000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-140",
+      "lead_email": "yob.its.prospect140@example.com",
+      "organization": "Orynvia Digital Systems",
+      "deal_owner": "yob.its.kavya@example.com",
+      "existing_contact": false,
+      "status": "Lost",
+      "stage_days_ago": 23,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 48,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": "Competitor Selected",
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S19",
+          "qty": 1,
+          "rate": 95000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S23",
+          "qty": 1,
+          "rate": 80000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 430000,
+      "expected_deal_value": 422750,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-141",
+      "lead_email": "yob.its.prospect141@example.com",
+      "organization": "Kaventa Precision Works",
+      "deal_owner": "yob.its.kavya@example.com",
+      "existing_contact": false,
+      "status": "Lost",
+      "stage_days_ago": 33,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 55,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": "Unresponsive Prospect",
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S15",
+          "qty": 1,
+          "rate": 175000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 245000,
+      "expected_deal_value": 245000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-142",
+      "lead_email": "yob.its.prospect142@example.com",
+      "organization": "Kaventa Retail Collective",
+      "deal_owner": "yob.its.meera@example.com",
+      "existing_contact": false,
+      "status": "Qualification",
+      "stage_days_ago": 26,
+      "forecast_bucket": "next_month",
+      "forecast_day": 16,
+      "last_contact_days_ago": 32,
+      "hold_days_offset": null,
+      "next_step": "Confirm budget, decision maker and project scope",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S09",
+          "qty": 1,
+          "rate": 285000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S22",
+          "qty": 1,
+          "rate": 45000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S23",
+          "qty": 1,
+          "rate": 80000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 500000,
+      "expected_deal_value": 487500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-143",
+      "lead_email": "yob.its.prospect143@example.com",
+      "organization": "Kaventa Supply Network",
+      "deal_owner": "yob.its.vivaan@example.com",
+      "existing_contact": false,
+      "status": "Demo / Technical Discussion",
+      "stage_days_ago": 35,
+      "forecast_bucket": "overdue",
+      "forecast_day": 11,
+      "last_contact_days_ago": 30,
+      "hold_days_offset": null,
+      "next_step": "Present solution demo and validate integration needs",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S01",
+          "qty": 1,
+          "rate": 320000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S17",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S13",
+          "qty": 1,
+          "rate": 110000,
+          "discount_percentage": 10
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S22",
+          "qty": 3,
+          "rate": 45000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 685000,
+      "expected_deal_value": 667250,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-144",
+      "lead_email": "yob.its.prospect144@example.com",
+      "organization": "Kaventa Care Systems",
+      "deal_owner": "yob.its.dev@example.com",
+      "existing_contact": false,
+      "status": "On Hold",
+      "stage_days_ago": 38,
+      "forecast_bucket": "overdue",
+      "forecast_day": 15,
+      "last_contact_days_ago": 13,
+      "hold_days_offset": 20,
+      "next_step": "Review funding approval and revised project timeline",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S15",
+          "qty": 1,
+          "rate": 175000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S23",
+          "qty": 1,
+          "rate": 80000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 255000,
+      "expected_deal_value": 251000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-145",
+      "lead_email": "yob.its.prospect145@example.com",
+      "organization": "Kaventa Learning Ventures",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": false,
+      "status": "On Hold",
+      "stage_days_ago": 11,
+      "forecast_bucket": "next_month",
+      "forecast_day": 9,
+      "last_contact_days_ago": 14,
+      "hold_days_offset": 12,
+      "next_step": "Review funding approval and revised project timeline",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S11",
+          "qty": 1,
+          "rate": 275000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S17",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 395000,
+      "expected_deal_value": 383000,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-146",
+      "lead_email": "yob.its.prospect146@example.com",
+      "organization": "Kaventa Property Services",
+      "deal_owner": "yob.its.vivaan@example.com",
+      "existing_contact": false,
+      "status": "Lost",
+      "stage_days_ago": 50,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 64,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": "Security Requirements",
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S09",
+          "qty": 1,
+          "rate": 285000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S05",
+          "qty": 1,
+          "rate": 85000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S16",
+          "qty": 1,
+          "rate": 70000,
+          "discount_percentage": 5
+        }
+      ],
+      "total": 440000,
+      "expected_deal_value": 422250,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-147",
+      "lead_email": "yob.its.prospect147@example.com",
+      "organization": "Kaventa Freight Solutions",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": false,
+      "status": "Won",
+      "stage_days_ago": 11,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 36,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S10",
+          "qty": 1,
+          "rate": 240000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S21",
+          "qty": 1,
+          "rate": 120000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 360000,
+      "expected_deal_value": 360000,
+      "deal_value": 360000
+    },
+    {
+      "lead_id": "ITS-L-148",
+      "lead_email": "yob.its.prospect148@example.com",
+      "organization": "Kaventa Advisory Group",
+      "deal_owner": "yob.its.meera@example.com",
+      "existing_contact": false,
+      "status": "Demo / Technical Discussion",
+      "stage_days_ago": 25,
+      "forecast_bucket": "overdue",
+      "forecast_day": 6,
+      "last_contact_days_ago": 32,
+      "hold_days_offset": null,
+      "next_step": "Present solution demo and validate integration needs",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S02",
+          "qty": 1,
+          "rate": 150000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S05",
+          "qty": 1,
+          "rate": 85000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 380000,
+      "expected_deal_value": 372500,
+      "deal_value": 0
+    },
+    {
+      "lead_id": "ITS-L-149",
+      "lead_email": "yob.its.prospect149@example.com",
+      "organization": "Kaventa Hospitality Ventures",
+      "deal_owner": "yob.its.arjun@example.com",
+      "existing_contact": false,
+      "status": "Won",
+      "stage_days_ago": 46,
+      "forecast_bucket": "closed",
+      "forecast_day": 0,
+      "last_contact_days_ago": 58,
+      "hold_days_offset": null,
+      "next_step": "",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S12",
+          "qty": 1,
+          "rate": 340000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S18",
+          "qty": 1,
+          "rate": 145000,
+          "discount_percentage": 0
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S24",
+          "qty": 1,
+          "rate": 65000,
+          "discount_percentage": 10
+        }
+      ],
+      "total": 550000,
+      "expected_deal_value": 526500,
+      "deal_value": 526500
+    },
+    {
+      "lead_id": "ITS-L-150",
+      "lead_email": "yob.its.prospect150@example.com",
+      "organization": "Kaventa Digital Systems",
+      "deal_owner": "yob.its.nisha@example.com",
+      "existing_contact": false,
+      "status": "Requirement Analysis",
+      "stage_days_ago": 54,
+      "forecast_bucket": "overdue",
+      "forecast_day": 8,
+      "last_contact_days_ago": 9,
+      "hold_days_offset": null,
+      "next_step": "Review workflow requirements with the process owner",
+      "lost_reason": null,
+      "products": [
+        {
+          "item_code": "YOB-DEMO-ITS-S14",
+          "qty": 1,
+          "rate": 90000,
+          "discount_percentage": 5
+        },
+        {
+          "item_code": "YOB-DEMO-ITS-S22",
+          "qty": 1,
+          "rate": 45000,
+          "discount_percentage": 0
+        }
+      ],
+      "total": 135000,
+      "expected_deal_value": 130500,
+      "deal_value": 0
+    }
+  ]
+}

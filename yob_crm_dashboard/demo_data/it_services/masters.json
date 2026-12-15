@@ -1,0 +1,42 @@
+{
+  "sources": [
+    "Website",
+    "Referral",
+    "LinkedIn",
+    "Cold Outreach",
+    "Partner Referral",
+    "Webinar",
+    "Existing Customer",
+    "Digital Campaign"
+  ],
+  "industries": [
+    "Manufacturing",
+    "Retail",
+    "Wholesale",
+    "Healthcare",
+    "Education",
+    "Real Estate",
+    "Logistics",
+    "Professional Services",
+    "Hospitality",
+    "Information Technology"
+  ],
+  "territory_root": "YOB Demo India",
+  "territories": [
+    "West India",
+    "North India",
+    "South India",
+    "East India",
+    "Central India"
+  ],
+  "lost_reasons": [
+    "Pricing",
+    "Budget Deferred",
+    "Competitor Selected",
+    "Scope Mismatch",
+    "Timeline Mismatch",
+    "Unresponsive Prospect",
+    "Internal Development",
+    "Security Requirements"
+  ]
+}

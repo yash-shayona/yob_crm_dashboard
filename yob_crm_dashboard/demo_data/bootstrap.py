@@ -334,7 +334,10 @@ def after_sync():
 	print(f"  {command}.seed.run")
 	print("Import manufacturing demo data:")
 	print(f"""  {command}.seed.run --kwargs '{{"dry_run": False}}'""")
-	print("IT Services fixture set pending ITS02; preview and apply are unavailable until it ships.")
+	if all((profiles.root("it_services") / f"{name}.json").is_file() for name in profiles.REQUIRED):
+		print("IT Services demo: preview and explicitly import using the commands below:")
+	else:
+		print("IT Services fixture set pending ITS02; preview and apply are unavailable until it ships.")
 	print(f"""  {command}.seed.run --kwargs '{{"profile": "it_services"}}'""")
 	print(f"""  {command}.seed.run --kwargs '{{"profile": "it_services", "dry_run": False}}'""")
 	print_cleanup_commands()

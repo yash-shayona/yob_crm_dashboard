@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "profile": "it_services",
+  "currency": "INR",
+  "quotation_lost_reason": "Price",
+  "cases": [
+    {
+      "case": "full_order",
+      "lead_id": "ITS-L-001",
+      "quotation_day": -51,
+      "valid_until_day": 28
+    },
+    {
+      "case": "full_order",
+      "lead_id": "ITS-L-002",
+      "quotation_day": -52,
+      "valid_until_day": 28
+    },
+    {
+      "case": "full_order",
+      "lead_id": "ITS-L-003",
+      "quotation_day": -41,
+      "valid_until_day": 25
+    },
+    {
+      "case": "full_order",
+      "lead_id": "ITS-L-004",
+      "quotation_day": -49,
+      "valid_until_day": 24
+    },
+    {
+      "case": "full_order",
+      "lead_id": "ITS-L-005",
+      "quotation_day": -50,
+      "valid_until_day": 28
+    },
+    {
+      "case": "full_order",
+      "lead_id": "ITS-L-006",
+      "quotation_day": -37,
+      "valid_until_day": 22
+    },
+    {
+      "case": "full_order",
+      "lead_id": "ITS-L-007",
+      "quotation_day": -48,
+      "valid_until_day": 22
+    },
+    {
+      "case": "full_order",
+      "lead_id": "ITS-L-008",
+      "quotation_day": -17,
+      "valid_until_day": 14
+    },
+    {
+      "case": "full_order",
+      "lead_id": "ITS-L-009",
+      "quotation_day": -20,
+      "valid_until_day": 15
+    },
+    {
+      "case": "full_order",
+      "lead_id": "ITS-L-010",
+      "quotation_day": -70,
+      "valid_until_day": 20
+    },
+    {
+      "case": "full_order",
+      "lead_id": "ITS-L-011",
+      "quotation_day": -80,
+      "valid_until_day": 24
+    },
+    {
+      "case": "full_order",
+      "lead_id": "ITS-L-012",
+      "quotation_day": -46,
+      "valid_until_day": 25
+    },
+    {
+      "case": "full_order",
+      "lead_id": "ITS-L-013",
+      "quotation_day": -58,
+      "valid_until_day": 28
+    },
+    {
+      "case": "full_order",
+      "lead_id": "ITS-L-014",
+      "quotation_day": -68,
+      "valid_until_day": 26
+    },
+    {
+      "case": "full_order",
+      "lead_id": "ITS-L-015",
+      "quotation_day": -66,
+      "valid_until_day": 26
+    },
+    {
+      "case": "full_order",
+      "lead_id": "ITS-L-016",
+      "quotation_day": -69,
+      "valid_until_day": 14
+    },
+    {
+      "case": "full_order",
+      "lead_id": "ITS-L-017",
+      "quotation_day": -38,
+      "valid_until_day": 22
+    },
+    {
+      "case": "full_order",
+      "lead_id": "ITS-L-018",
+      "quotation_day": -67,
+      "valid_until_day": 16
+    },
+    {
+      "case": "full_order",
+      "lead_id": "ITS-L-019",
+      "quotation_day": -16,
+      "valid_until_day": 28
+    },
+    {
+      "case": "full_order",
+      "lead_id": "ITS-L-020",
+      "quotation_day": -19,
+      "valid_until_day": 22
+    },
+    {
+      "case": "partial_order",
+      "lead_id": "ITS-L-021",
+      "quotation_day": -3,
+      "valid_until_day": 16,
+      "order_items": [
+        "YOB-DEMO-ITS-S15"
+      ]
+    },
+    {
+      "case": "partial_order",
+      "lead_id": "ITS-L-022",
+      "quotation_day": -3,
+      "valid_until_day": 24,
+      "order_items": [
+        "YOB-DEMO-ITS-S13"
+      ]
+    },
+    {
+      "case": "partial_order",
+      "lead_id": "ITS-L-023",
+      "quotation_day": -8,
+      "valid_until_day": 27,
+      "order_items": [
+        "YOB-DEMO-ITS-S07"
+      ]
+    },
+    {
+      "case": "partial_order",
+      "lead_id": "ITS-L-024",
+      "quotation_day": -6,
+      "valid_until_day": 28,
+      "order_items": [
+        "YOB-DEMO-ITS-S12"
+      ]
+    },
+    {
+      "case": "partial_order",
+      "lead_id": "ITS-L-025",
+      "quotation_day": -3,
+      "valid_until_day": 28,
+      "order_items": [
+        "YOB-DEMO-ITS-S03"
+      ]
+    },
+    {
+      "case": "partial_order",
+      "lead_id": "ITS-L-026",
+      "quotation_day": -3,
+      "valid_until_day": 23,
+      "order_items": [
+        "YOB-DEMO-ITS-S10"
+      ]
+    },
+    {
+      "case": "partial_order",
+      "lead_id": "ITS-L-027",
+      "quotation_day": -8,
+      "valid_until_day": 23,
+      "order_items": [
+        "YOB-DEMO-ITS-S14"
+      ]
+    },
+    {
+      "case": "partial_order",
+      "lead_id": "ITS-L-028",
+      "quotation_day": -5,
+      "valid_until_day": 23,
+      "order_items": [
+        "YOB-DEMO-ITS-S06"
+      ]
+    },
+    {
+      "case": "partial_order",
+      "lead_id": "ITS-L-029",
+      "quotation_day": -8,
+      "valid_until_day": 15,
+      "order_items": [
+        "YOB-DEMO-ITS-S13"
+      ]
+    },
+    {
+      "case": "partial_order",
+      "lead_id": "ITS-L-030",
+      "quotation_day": -5,
+      "valid_until_day": 17,
+      "order_items": [
+        "YOB-DEMO-ITS-S17"
+      ]
+    },
+    {
+      "case": "pending_approval",
+      "lead_id": "ITS-L-031",
+      "quotation_day": -3,
+      "valid_until_day": 24,
+      "pending_reason": "Awaiting approval"
+    },
+    {
+      "case": "pending_approval",
+      "lead_id": "ITS-L-032",
+      "quotation_day": -4,
+      "valid_until_day": 27,
+      "pending_reason": "Awaiting approval"
+    },
+    {
+      "case": "pending_price",
+      "lead_id": "ITS-L-033",
+      "quotation_day": -8,
+      "valid_until_day": 19,
+      "pending_reason": "Price"
+    },
+    {
+      "case": "pending_blank",
+      "lead_id": "ITS-L-034",
+      "quotation_day": -7,
+      "valid_until_day": 17
+    },
+    {
+      "case": "expired",
+      "lead_id": "ITS-L-035",
+      "quotation_day": -14,
+      "valid_until_day": -3,
+      "pending_reason": "No response"
+    },
+    {
+      "case": "lost",
+      "lead_id": "ITS-L-036",
+      "quotation_day": -50,
+      "valid_until_day": 18
+    },
+    {
+      "case": "amended",
+      "lead_id": "ITS-L-037",
+      "quotation_day": -4,
+      "valid_until_day": 24,
+      "pending_reason": "Budget",
+      "original_quotation_day": -9,
+      "original_pending_reason": "Technical clarification"
+    },
+    {
+      "case": "amended",
+      "lead_id": "ITS-L-038",
+      "quotation_day": -4,
+      "valid_until_day": 17,
+      "pending_reason": "Budget",
+      "original_quotation_day": -9,
+      "original_pending_reason": "Technical clarification"
+    }
+  ]
+}

@@ -360,9 +360,9 @@ def _prepare_case(spec, company, price_list, original_seeds, deal_seeds):
 	proposal_dates = [
 		getdate(row.from_date)
 		for row in deal.status_change_log
-		if row.get("from") == "Proposal/Quotation" and row.from_date
+		if row.get("from") == profiles.proposal_stage() and row.from_date
 	]
-	_check(proposal_dates, f"{deal.name}: no dated Proposal/Quotation history.")
+	_check(proposal_dates, f"{deal.name}: no dated {profiles.proposal_stage()} history.")
 	first_allowed = max(getdate(deal.creation), min(proposal_dates))
 	contact = get_primary_contact(deal.name)
 	_check(
@@ -749,8 +749,11 @@ def _print_plan(plans, anchor, reason, reason_exists):
 				f"{'reuse existing Customer' if plan.customer else 'native Customer creation and demo Deal/Contact/Address linking'}"
 			)
 		print(detail)
+	amendments = sum(plan.kind == "amended" for plan in plans)
+	orders = sum(bool(plan.order_items) for plan in plans)
 	print(
-		"Planned: 8 cases, 9 quotations (8 submitted and 1 cancelled), 2 submitted orders, "
+		f"Planned: {len(plans)} cases, {len(plans) + amendments} quotations "
+		f"({len(plans)} submitted and {amendments} cancelled), {orders} submitted orders, "
 		f"{sum(bool(plan.order_items and not plan.customer) for plan in plans)} new Customers, "
 		f"{int(not reason_exists)} new Lost Reason. Orders use non-stock items."
 	)

@@ -171,13 +171,13 @@ def _prepare(spec, company, price_list, today):
 		f"Unexpected existing ERPNext Customer: {deal.name}",
 	)
 	_check(
-		deal.status in ("Proposal/Quotation", "Negotiation", "Ready to Close"),
+		deal.status in profiles.quotation_stages(),
 		f"Deal is no longer at quotation stage: {deal.name}",
 	)
 	proposal_dates = [
 		getdate(row.from_date)
 		for row in deal.status_change_log
-		if row.get("from") == "Proposal/Quotation" and row.from_date
+		if row.get("from") == profiles.proposal_stage() and row.from_date
 	]
 	_check(proposal_dates, f"Missing proposal stage date: {deal.name}")
 	earliest = max(getdate(deal.creation), min(proposal_dates))

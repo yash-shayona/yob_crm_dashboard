@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "profile": "it_services",
+  "currency": "INR",
+  "price_basis": "pre_tax",
+  "note": "Fictional non-stock service packages. Rates are illustrative, before tax. Category is profile metadata; the shared loader uses the site Item Group. SAC values are illustrative for the described scope, subject to review on India Compliance sites.",
+  "products": [
+    {
+      "code": "YOB-DEMO-ITS-S01",
+      "name": "ERPNext Core Implementation",
+      "category": "ERP Solutions",
+      "selling_rate": 320000,
+      "uom": "Nos",
+      "description": "Configure and customize finance, buying, selling and stock workflows for a defined implementation.",
+      "gst_hsn_code": "998314"
+    },
+    {
+      "code": "YOB-DEMO-ITS-S02",
+      "name": "CRM Implementation Package",
+      "category": "ERP Solutions",
+      "selling_rate": 150000,
+      "uom": "Nos",
+      "description": "Configure CRM pipeline, roles and sales workflows with agreed customizations.",
+      "gst_hsn_code": "998314"
+    },
+    {
+      "code": "YOB-DEMO-ITS-S03",
+      "name": "HRMS Implementation Package",
+      "category": "ERP Solutions",
+      "selling_rate": 135000,
+      "uom": "Nos",
+      "description": "Configure employee, attendance, leave and payroll workflows.",
+      "gst_hsn_code": "998314"
+    },
+    {
+      "code": "YOB-DEMO-ITS-S04",
+      "name": "ERP Reporting and Dashboard Development",
+      "category": "ERP Solutions",
+      "selling_rate": 95000,
+      "uom": "Nos",
+      "description": "Build a scoped set of business reports and analytical dashboards.",
+      "gst_hsn_code": "998314"
+    },
+    {
+      "code": "YOB-DEMO-ITS-S05",
+      "name": "Legacy ERP Data Migration",
+      "category": "ERP Solutions",
+      "selling_rate": 85000,
+      "uom": "Nos",
+      "description": "Develop and validate migration tooling for agreed master and transaction data.",
+      "gst_hsn_code": "998314"
+    },
+    {
+      "code": "YOB-DEMO-ITS-S06",
+      "name": "Corporate Website Development",
+      "category": "Web Development",
+      "selling_rate": 75000,
+      "uom": "Nos",
+      "description": "Design and develop a responsive corporate website.",
+      "gst_hsn_code": "998314"
+    },
+    {
+      "code": "YOB-DEMO-ITS-S07",
+      "name": "E-commerce Store Development",
+      "category": "Web Development",
+      "selling_rate": 180000,
+      "uom": "Nos",
+      "description": "Develop a storefront, product catalogue and checkout integration.",
+      "gst_hsn_code": "998314"
+    },
+    {
+      "code": "YOB-DEMO-ITS-S08",
+      "name": "Customer Portal Development",
+      "category": "Web Development",
+      "selling_rate": 220000,
+      "uom": "Nos",
+      "description": "Develop an authenticated portal for customer requests and account information.",
+      "gst_hsn_code": "998314"
+    },
+    {
+      "code": "YOB-DEMO-ITS-S09",
+      "name": "Web Application Development",
+      "category": "Web Development",
+      "selling_rate": 285000,
+      "uom": "Nos",
+      "description": "Develop a custom business web application for an agreed scope.",
+      "gst_hsn_code": "998314"
+    },
+    {
+      "code": "YOB-DEMO-ITS-S10",
+      "name": "Android App Development",
+      "category": "Mobile Development",
+      "selling_rate": 240000,
+      "uom": "Nos",
+      "description": "Design and develop a scoped Android application.",
+      "gst_hsn_code": "998314"
+    },
+    {
+      "code": "YOB-DEMO-ITS-S11",
+      "name": "iOS App Development",
+      "category": "Mobile Development",
+      "selling_rate": 275000,
+      "uom": "Nos",
+      "description": "Design and develop a scoped iOS application.",
+      "gst_hsn_code": "998314"
+    },
+    {
+      "code": "YOB-DEMO-ITS-S12",
+      "name": "Cross-platform Mobile App Development",
+      "category": "Mobile Development",
+      "selling_rate": 340000,
+      "uom": "Nos",
+      "description": "Develop a shared mobile application for Android and iOS.",
+      "gst_hsn_code": "998314"
+    },
+    {
+      "code": "YOB-DEMO-ITS-S13",
+      "name": "Business Workflow Automation",
+      "category": "Custom Software",
+      "selling_rate": 110000,
+      "uom": "Nos",
+      "description": "Implement custom workflows, approvals and process automation.",
+      "gst_hsn_code": "998314"
+    },
+    {
+      "code": "YOB-DEMO-ITS-S14",
+      "name": "API Integration Package",
+      "category": "Custom Software",
+      "selling_rate": 90000,
+      "uom": "Nos",
+      "description": "Develop an integration between two agreed business systems.",
+      "gst_hsn_code": "998314"
+    },
+    {
+      "code": "YOB-DEMO-ITS-S15",
+      "name": "Custom Business Module Development",
+      "category": "Custom Software",
+      "selling_rate": 175000,
+      "uom": "Nos",
+      "description": "Design and develop a defined custom software module.",
+      "gst_hsn_code": "998314"
+    },
+    {
+      "code": "YOB-DEMO-ITS-S16",
+      "name": "QA and Test Automation Package",
+      "category": "Custom Software",
+      "selling_rate": 70000,
+      "uom": "Nos",
+      "description": "Develop automated tests for a defined application or release.",
+      "gst_hsn_code": "998314"
+    },
+    {
+      "code": "YOB-DEMO-ITS-S17",
+      "name": "Cloud Infrastructure Provisioning",
+      "category": "Cloud & DevOps",
+      "selling_rate": 120000,
+      "uom": "Nos",
+      "description": "Provision a defined managed cloud infrastructure environment.",
+      "gst_hsn_code": "998315"
+    },
+    {
+      "code": "YOB-DEMO-ITS-S18",
+      "name": "Cloud Migration Engineering",
+      "category": "Cloud & DevOps",
+      "selling_rate": 145000,
+      "uom": "Nos",
+      "description": "Develop and execute migration tooling for an agreed application.",
+      "gst_hsn_code": "998314"
+    },
+    {
+      "code": "YOB-DEMO-ITS-S19",
+      "name": "Container and CI/CD Implementation",
+      "category": "Cloud & DevOps",
+      "selling_rate": 95000,
+      "uom": "Nos",
+      "description": "Implement application containers and automated delivery pipelines.",
+      "gst_hsn_code": "998314"
+    },
+    {
+      "code": "YOB-DEMO-ITS-S20",
+      "name": "Managed Infrastructure Operations",
+      "category": "Cloud & DevOps",
+      "selling_rate": 60000,
+      "uom": "Nos",
+      "description": "Manage a defined infrastructure and network environment for one service period.",
+      "gst_hsn_code": "998316"
+    },
+    {
+      "code": "YOB-DEMO-ITS-S21",
+      "name": "Annual Application Maintenance",
+      "category": "Support & Maintenance",
+      "selling_rate": 120000,
+      "uom": "Nos",
+      "description": "Provide a defined annual technical support and maintenance package.",
+      "gst_hsn_code": "998313"
+    },
+    {
+      "code": "YOB-DEMO-ITS-S22",
+      "name": "Technical Support Retainer",
+      "category": "Support & Maintenance",
+      "selling_rate": 45000,
+      "uom": "Nos",
+      "description": "Provide a defined support package for one service period.",
+      "gst_hsn_code": "998313"
+    },
+    {
+      "code": "YOB-DEMO-ITS-S23",
+      "name": "Application Upgrade and Support",
+      "category": "Support & Maintenance",
+      "selling_rate": 80000,
+      "uom": "Nos",
+      "description": "Provide technical assistance with an agreed application upgrade.",
+      "gst_hsn_code": "998313"
+    },
+    {
+      "code": "YOB-DEMO-ITS-S24",
+      "name": "IT Architecture and Discovery",
+      "category": "Consulting",
+      "selling_rate": 65000,
+      "uom": "Nos",
+      "description": "Provide technical discovery and architecture advisory for a defined engagement.",
+      "gst_hsn_code": "998313"
+    },
+    {
+      "code": "YOB-DEMO-ITS-S25",
+      "name": "IT Security and Readiness Review",
+      "category": "Consulting",
+      "selling_rate": 55000,
+      "uom": "Nos",
+      "description": "Provide an advisory review of application readiness and security controls.",
+      "gst_hsn_code": "998313"
+    }
+  ]
+}

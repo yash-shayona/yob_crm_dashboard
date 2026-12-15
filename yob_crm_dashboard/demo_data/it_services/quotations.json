@@ -1,0 +1,427 @@
+{
+  "schema_version": 1,
+  "profile": "it_services",
+  "currency": "INR",
+  "quotations": [
+    {
+      "lead_id": "ITS-L-039",
+      "lead_email": "yob.its.contact039@example.com",
+      "organization": "Orynvia Hospitality Ventures",
+      "kind": "expired",
+      "expected_net_total": 240000
+    },
+    {
+      "lead_id": "ITS-L-040",
+      "lead_email": "yob.its.contact040@example.com",
+      "organization": "Orynvia Digital Systems",
+      "kind": "expired",
+      "expected_net_total": 200000
+    },
+    {
+      "lead_id": "ITS-L-041",
+      "lead_email": "yob.its.contact041@example.com",
+      "organization": "Kaventa Precision Works",
+      "kind": "pending",
+      "expected_net_total": 215000
+    },
+    {
+      "lead_id": "ITS-L-042",
+      "lead_email": "yob.its.contact042@example.com",
+      "organization": "Kaventa Retail Collective",
+      "kind": "pending",
+      "expected_net_total": 433000
+    },
+    {
+      "lead_id": "ITS-L-043",
+      "lead_email": "yob.its.contact043@example.com",
+      "organization": "Kaventa Supply Network",
+      "kind": "cancelled",
+      "expected_net_total": 420000
+    },
+    {
+      "lead_id": "ITS-L-044",
+      "lead_email": "yob.its.contact044@example.com",
+      "organization": "Kaventa Care Systems",
+      "kind": "pending",
+      "expected_net_total": 533750
+    },
+    {
+      "lead_id": "ITS-L-045",
+      "lead_email": "yob.its.contact045@example.com",
+      "organization": "Kaventa Learning Ventures",
+      "kind": "pending",
+      "expected_net_total": 650000
+    },
+    {
+      "lead_id": "ITS-L-046",
+      "lead_email": "yob.its.contact046@example.com",
+      "organization": "Kaventa Property Services",
+      "kind": "pending",
+      "expected_net_total": 429750
+    },
+    {
+      "lead_id": "ITS-L-047",
+      "lead_email": "yob.its.contact047@example.com",
+      "organization": "Kaventa Freight Solutions",
+      "kind": "pending",
+      "expected_net_total": 455000
+    },
+    {
+      "lead_id": "ITS-L-048",
+      "lead_email": "yob.its.contact048@example.com",
+      "organization": "Kaventa Advisory Group",
+      "kind": "cancelled",
+      "expected_net_total": 150500
+    },
+    {
+      "lead_id": "ITS-L-049",
+      "lead_email": "yob.its.contact049@example.com",
+      "organization": "Kaventa Hospitality Ventures",
+      "kind": "pending",
+      "expected_net_total": 370500
+    },
+    {
+      "lead_id": "ITS-L-050",
+      "lead_email": "yob.its.contact050@example.com",
+      "organization": "Kaventa Digital Systems",
+      "kind": "expired",
+      "expected_net_total": 216000
+    },
+    {
+      "lead_id": "ITS-L-051",
+      "lead_email": "yob.its.contact051@example.com",
+      "organization": "Tavronix Precision Works",
+      "kind": "pending",
+      "expected_net_total": 253000
+    },
+    {
+      "lead_id": "ITS-L-052",
+      "lead_email": "yob.its.contact052@example.com",
+      "organization": "Tavronix Retail Collective",
+      "kind": "pending",
+      "expected_net_total": 215000
+    },
+    {
+      "lead_id": "ITS-L-053",
+      "lead_email": "yob.its.contact053@example.com",
+      "organization": "Tavronix Supply Network",
+      "kind": "draft",
+      "expected_net_total": 436500
+    },
+    {
+      "lead_id": "ITS-L-054",
+      "lead_email": "yob.its.contact054@example.com",
+      "organization": "Tavronix Care Systems",
+      "kind": "pending",
+      "expected_net_total": 578000
+    },
+    {
+      "lead_id": "ITS-L-055",
+      "lead_email": "yob.its.contact055@example.com",
+      "organization": "Tavronix Learning Ventures",
+      "kind": "pending",
+      "expected_net_total": 355000
+    },
+    {
+      "lead_id": "ITS-L-056",
+      "lead_email": "yob.its.contact056@example.com",
+      "organization": "Tavronix Property Services",
+      "kind": "cancelled",
+      "expected_net_total": 291000
+    },
+    {
+      "lead_id": "ITS-L-057",
+      "lead_email": "yob.its.contact057@example.com",
+      "organization": "Tavronix Freight Solutions",
+      "kind": "expired",
+      "expected_net_total": 326000
+    },
+    {
+      "lead_id": "ITS-L-058",
+      "lead_email": "yob.its.contact058@example.com",
+      "organization": "Tavronix Advisory Group",
+      "kind": "pending",
+      "expected_net_total": 270250
+    },
+    {
+      "lead_id": "ITS-L-059",
+      "lead_email": "yob.its.contact059@example.com",
+      "organization": "Tavronix Hospitality Ventures",
+      "kind": "pending",
+      "expected_net_total": 368000
+    },
+    {
+      "lead_id": "ITS-L-060",
+      "lead_email": "yob.its.contact060@example.com",
+      "organization": "Tavronix Digital Systems",
+      "kind": "draft",
+      "expected_net_total": 145250
+    },
+    {
+      "lead_id": "ITS-L-061",
+      "lead_email": "yob.its.contact061@example.com",
+      "organization": "Mirevanta Precision Works",
+      "kind": "pending",
+      "expected_net_total": 517750
+    },
+    {
+      "lead_id": "ITS-L-062",
+      "lead_email": "yob.its.contact062@example.com",
+      "organization": "Mirevanta Retail Collective",
+      "kind": "pending",
+      "expected_net_total": 505000
+    },
+    {
+      "lead_id": "ITS-L-063",
+      "lead_email": "yob.its.contact063@example.com",
+      "organization": "Mirevanta Supply Network",
+      "kind": "pending",
+      "expected_net_total": 428000
+    },
+    {
+      "lead_id": "ITS-L-064",
+      "lead_email": "yob.its.contact064@example.com",
+      "organization": "Mirevanta Care Systems",
+      "kind": "expired",
+      "expected_net_total": 412750
+    },
+    {
+      "lead_id": "ITS-L-065",
+      "lead_email": "yob.its.contact065@example.com",
+      "organization": "Mirevanta Learning Ventures",
+      "kind": "pending",
+      "expected_net_total": 307750
+    },
+    {
+      "lead_id": "ITS-L-066",
+      "lead_email": "yob.its.contact066@example.com",
+      "organization": "Mirevanta Property Services",
+      "kind": "pending",
+      "expected_net_total": 273250
+    },
+    {
+      "lead_id": "ITS-L-067",
+      "lead_email": "yob.its.contact067@example.com",
+      "organization": "Mirevanta Freight Solutions",
+      "kind": "pending",
+      "expected_net_total": 248500
+    },
+    {
+      "lead_id": "ITS-L-068",
+      "lead_email": "yob.its.contact068@example.com",
+      "organization": "Mirevanta Advisory Group",
+      "kind": "pending",
+      "expected_net_total": 220500
+    },
+    {
+      "lead_id": "ITS-L-069",
+      "lead_email": "yob.its.contact069@example.com",
+      "organization": "Mirevanta Hospitality Ventures",
+      "kind": "pending",
+      "expected_net_total": 588000
+    },
+    {
+      "lead_id": "ITS-L-070",
+      "lead_email": "yob.its.contact070@example.com",
+      "organization": "Mirevanta Digital Systems",
+      "kind": "draft",
+      "expected_net_total": 366500
+    },
+    {
+      "lead_id": "ITS-L-071",
+      "lead_email": "yob.its.contact071@example.com",
+      "organization": "Sorevia Precision Works",
+      "kind": "expired",
+      "expected_net_total": 531250
+    },
+    {
+      "lead_id": "ITS-L-072",
+      "lead_email": "yob.its.contact072@example.com",
+      "organization": "Sorevia Retail Collective",
+      "kind": "pending",
+      "expected_net_total": 220500
+    },
+    {
+      "lead_id": "ITS-L-073",
+      "lead_email": "yob.its.contact073@example.com",
+      "organization": "Sorevia Supply Network",
+      "kind": "pending",
+      "expected_net_total": 413000
+    },
+    {
+      "lead_id": "ITS-L-074",
+      "lead_email": "yob.its.contact074@example.com",
+      "organization": "Sorevia Care Systems",
+      "kind": "expired",
+      "expected_net_total": 282750
+    },
+    {
+      "lead_id": "ITS-L-075",
+      "lead_email": "yob.its.contact075@example.com",
+      "organization": "Sorevia Learning Ventures",
+      "kind": "pending",
+      "expected_net_total": 471000
+    },
+    {
+      "lead_id": "ITS-L-076",
+      "lead_email": "yob.its.contact076@example.com",
+      "organization": "Sorevia Property Services",
+      "kind": "pending",
+      "expected_net_total": 335750
+    },
+    {
+      "lead_id": "ITS-L-077",
+      "lead_email": "yob.its.contact077@example.com",
+      "organization": "Sorevia Freight Solutions",
+      "kind": "pending",
+      "expected_net_total": 171250
+    },
+    {
+      "lead_id": "ITS-L-078",
+      "lead_email": "yob.its.contact078@example.com",
+      "organization": "Sorevia Advisory Group",
+      "kind": "expired",
+      "expected_net_total": 389000
+    },
+    {
+      "lead_id": "ITS-L-079",
+      "lead_email": "yob.its.contact079@example.com",
+      "organization": "Sorevia Hospitality Ventures",
+      "kind": "draft",
+      "expected_net_total": 159500
+    },
+    {
+      "lead_id": "ITS-L-080",
+      "lead_email": "yob.its.contact080@example.com",
+      "organization": "Sorevia Digital Systems",
+      "kind": "pending",
+      "expected_net_total": 381000
+    },
+    {
+      "lead_id": "ITS-L-081",
+      "lead_email": "yob.its.contact081@example.com",
+      "organization": "Navirek Precision Works",
+      "kind": "pending",
+      "expected_net_total": 456750
+    },
+    {
+      "lead_id": "ITS-L-082",
+      "lead_email": "yob.its.contact082@example.com",
+      "organization": "Navirek Retail Collective",
+      "kind": "pending",
+      "expected_net_total": 383000
+    },
+    {
+      "lead_id": "ITS-L-083",
+      "lead_email": "yob.its.contact083@example.com",
+      "organization": "Navirek Supply Network",
+      "kind": "cancelled",
+      "expected_net_total": 225250
+    },
+    {
+      "lead_id": "ITS-L-084",
+      "lead_email": "yob.its.contact084@example.com",
+      "organization": "Navirek Care Systems",
+      "kind": "expired",
+      "expected_net_total": 376000
+    },
+    {
+      "lead_id": "ITS-L-085",
+      "lead_email": "yob.its.contact085@example.com",
+      "organization": "Navirek Learning Ventures",
+      "kind": "expired",
+      "expected_net_total": 341500
+    },
+    {
+      "lead_id": "ITS-L-086",
+      "lead_email": "yob.its.contact086@example.com",
+      "organization": "Navirek Property Services",
+      "kind": "cancelled",
+      "expected_net_total": 511750
+    },
+    {
+      "lead_id": "ITS-L-087",
+      "lead_email": "yob.its.contact087@example.com",
+      "organization": "Navirek Freight Solutions",
+      "kind": "draft",
+      "expected_net_total": 319500
+    },
+    {
+      "lead_id": "ITS-L-088",
+      "lead_email": "yob.its.contact088@example.com",
+      "organization": "Navirek Advisory Group",
+      "kind": "cancelled",
+      "expected_net_total": 395500
+    },
+    {
+      "lead_id": "ITS-L-089",
+      "lead_email": "yob.its.contact089@example.com",
+      "organization": "Navirek Hospitality Ventures",
+      "kind": "pending",
+      "expected_net_total": 361000
+    },
+    {
+      "lead_id": "ITS-L-090",
+      "lead_email": "yob.its.contact090@example.com",
+      "organization": "Navirek Digital Systems",
+      "kind": "pending",
+      "expected_net_total": 279500
+    },
+    {
+      "lead_id": "ITS-L-091",
+      "lead_email": "yob.its.contact091@example.com",
+      "organization": "Iraventra Precision Works",
+      "kind": "draft",
+      "expected_net_total": 168750
+    },
+    {
+      "lead_id": "ITS-L-092",
+      "lead_email": "yob.its.contact092@example.com",
+      "organization": "Iraventra Retail Collective",
+      "kind": "pending",
+      "expected_net_total": 234750
+    },
+    {
+      "lead_id": "ITS-L-093",
+      "lead_email": "yob.its.contact093@example.com",
+      "organization": "Iraventra Supply Network",
+      "kind": "pending",
+      "expected_net_total": 401000
+    },
+    {
+      "lead_id": "ITS-L-094",
+      "lead_email": "yob.its.contact094@example.com",
+      "organization": "Iraventra Care Systems",
+      "kind": "expired",
+      "expected_net_total": 405250
+    },
+    {
+      "lead_id": "ITS-L-095",
+      "lead_email": "yob.its.contact095@example.com",
+      "organization": "Iraventra Learning Ventures",
+      "kind": "pending",
+      "expected_net_total": 496000
+    },
+    {
+      "lead_id": "ITS-L-096",
+      "lead_email": "yob.its.contact096@example.com",
+      "organization": "Iraventra Property Services",
+      "kind": "pending",
+      "expected_net_total": 361000
+    },
+    {
+      "lead_id": "ITS-L-097",
+      "lead_email": "yob.its.contact097@example.com",
+      "organization": "Iraventra Freight Solutions",
+      "kind": "expired",
+      "expected_net_total": 200250
+    },
+    {
+      "lead_id": "ITS-L-098",
+      "lead_email": "yob.its.contact098@example.com",
+      "organization": "Iraventra Advisory Group",
+      "kind": "pending",
+      "expected_net_total": 265250
+    }
+  ]
+}
